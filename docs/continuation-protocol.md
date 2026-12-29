@@ -59,3 +59,24 @@ CPU search, including decisions near thresholds and ties. Measure warm
 end-to-end compute with host transfers, separately from file I/O and plan
 creation. Report hardware, precision, reference implementation and any
 disagreements. This is independent of the v8 CPU client.
+
+## F22 · Follow-up after inspecting F20
+
+Interleaving recovered earlier close targets but displaced some new ones.
+Test one alternative without changing the 30-report output or the eight
+accepted spikes. Form a union of the spikes selected on the two grids,
+skip identical input indices and apply the original farthest-frequency
+rule again to the union, starting with the primary's first spike.
+Break equal distances by primary order then secondary order. Keep the
+original non-spike slots. Report losses as well as gains. Check the
+primary and interleaved lists before and after the eight-spike cut to
+distinguish displacement in the 30 from displacement by the type limit.
+
+Apply this rule to the same FG comparisons as an exploratory follow-up.
+Before reading its results, specify a separate check on all four PG
+backgrounds. Use three independent placements each, RNG seed [260220,
+PG index, placement], with boundaries at 1,700, 2,200 and 2,700 Hz.
+Use F20's ranges, alternating side by PG index plus placement. Keep
+a common restoration per stream (seed 22000 plus PG index). The PG
+samples have been used elsewhere but these placements and outputs are
+new. The 12 pairs represent four recordings. Keep both tested origins.
