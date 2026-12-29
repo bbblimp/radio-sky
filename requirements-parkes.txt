@@ -1,0 +1,5 @@
+-r requirements.txt
+# Tested on Python 3.10. FITS support is optional.
+numpy<2
+astropy==5.3.4
+pyerfa==2.0.1.1

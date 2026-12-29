@@ -1,5 +1,7 @@
 # How much of an event fits in one workunit?
 
+[Follow-up](seams.md) — the simulated boundary experiment now measures recovery and false alarms.
+
 [Korpela et al., §III.2](https://arxiv.org/html/2506.14718v1) describe 107.37 s
 workunits with about 20 s of overlap. That overlap was intentional. It protected
 the roughly 13 s features the team expected. This calculation asks what changes

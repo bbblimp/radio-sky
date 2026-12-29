@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img">
+<title>Dispersion measures from the classroom and native profiles at five epochs</title>
+<rect width="960" height="440" rx="12" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="40" fill="#ecf4fb" font-size="23" text-anchor="start">Vela   /   One pulsar, two frequency scales</text>
+<text x="930" y="40" fill="#afc6d8" font-size="15" text-anchor="end">P595    •    2026</text>
+<circle cx="37.00" cy="80" r="5" fill="#ffc372"/>
+<text x="52" y="85" fill="#ffc372" font-size="15" text-anchor="start">Classroom axes</text>
+<circle cx="246.00" cy="80" r="5" fill="#56dfcb"/>
+<text x="261" y="85" fill="#56dfcb" font-size="15" text-anchor="start">Trial axes</text>
+<circle cx="419.00" cy="80" r="5" fill="#ecf4fb"/>
+<text x="434" y="85" fill="#ecf4fb" font-size="15" text-anchor="start">Native 1 MHz (±1 row SD)</text>
+<text x="932" y="85" fill="#afc6d8" font-size="15" text-anchor="end">Trial − native</text>
+<path d="M148.0 107v234" stroke="#38526b"/>
+<text x="148.0" y="366" fill="#afc6d8" font-size="14" text-anchor="middle">67.0</text>
+<path d="M300.0 107v234" stroke="#38526b"/>
+<text x="300.00000000000216" y="366" fill="#afc6d8" font-size="14" text-anchor="middle">67.2</text>
+<path d="M452.0 107v234" stroke="#38526b"/>
+<text x="452.0000000000043" y="366" fill="#afc6d8" font-size="14" text-anchor="middle">67.4</text>
+<path d="M604.0 107v234" stroke="#38526b"/>
+<text x="603.9999999999957" y="366" fill="#afc6d8" font-size="14" text-anchor="middle">67.6</text>
+<path d="M756.0 107v234" stroke="#38526b"/>
+<text x="755.9999999999978" y="366" fill="#afc6d8" font-size="14" text-anchor="middle">67.8</text>
+<text x="30" y="133" fill="#ecf4fb" font-size="15" text-anchor="start">10 Dec</text>
+<path d="M210.09 128H705.69" stroke="#4c647b" stroke-width="2"/>
+<circle cx="210.09" cy="128" r="5" fill="#ffc372"/>
+<circle cx="705.69" cy="122" r="5" fill="#56dfcb"/>
+<path d="M704.93 134h3.50m0 -4v8M704.93 130v8" stroke="#ecf4fb" stroke-width="2"/>
+<circle cx="706.68" cy="134" r="3" fill="#ecf4fb"/>
+<text x="927" y="133" fill="#56dfcb" font-size="15" text-anchor="end">-0.0013</text>
+<text x="30" y="182" fill="#ecf4fb" font-size="15" text-anchor="start">18 Sep</text>
+<path d="M174.83 177H671.11" stroke="#4c647b" stroke-width="2"/>
+<circle cx="174.83" cy="177" r="5" fill="#ffc372"/>
+<circle cx="671.11" cy="171" r="5" fill="#56dfcb"/>
+<path d="M615.86 183h53.81m0 -4v8M615.86 179v8" stroke="#ecf4fb" stroke-width="2"/>
+<circle cx="642.76" cy="183" r="3" fill="#ecf4fb"/>
+<text x="927" y="182" fill="#56dfcb" font-size="15" text-anchor="end">+0.0373</text>
+<text x="30" y="231" fill="#ecf4fb" font-size="15" text-anchor="start">27 Aug</text>
+<path d="M159.55 226H656.44" stroke="#4c647b" stroke-width="2"/>
+<circle cx="159.55" cy="226" r="5" fill="#ffc372"/>
+<circle cx="656.44" cy="220" r="5" fill="#56dfcb"/>
+<path d="M666.62 232h1.98m0 -4v8M666.62 228v8" stroke="#ecf4fb" stroke-width="2"/>
+<circle cx="667.61" cy="232" r="3" fill="#ecf4fb"/>
+<text x="927" y="231" fill="#56dfcb" font-size="15" text-anchor="end">-0.0147</text>
+<text x="30" y="280" fill="#ecf4fb" font-size="15" text-anchor="start">06 Aug</text>
+<path d="M176.88 275H674.68" stroke="#4c647b" stroke-width="2"/>
+<circle cx="176.88" cy="275" r="5" fill="#ffc372"/>
+<circle cx="674.68" cy="269" r="5" fill="#56dfcb"/>
+<path d="M679.24 281h5.02m0 -4v8M679.24 277v8" stroke="#ecf4fb" stroke-width="2"/>
+<circle cx="681.75" cy="281" r="3" fill="#ecf4fb"/>
+<text x="927" y="280" fill="#56dfcb" font-size="15" text-anchor="end">-0.0093</text>
+<text x="30" y="329" fill="#ecf4fb" font-size="15" text-anchor="start">29 Jul</text>
+<path d="M190.56 324H688.74" stroke="#4c647b" stroke-width="2"/>
+<circle cx="190.56" cy="324" r="5" fill="#ffc372"/>
+<circle cx="688.74" cy="318" r="5" fill="#56dfcb"/>
+<path d="M691.55 330h4.26m0 -4v8M691.55 326v8" stroke="#ecf4fb" stroke-width="2"/>
+<circle cx="693.68" cy="330" r="3" fill="#ecf4fb"/>
+<text x="927" y="329" fill="#56dfcb" font-size="15" text-anchor="end">-0.0065</text>
+<text x="452" y="399" fill="#ecf4fb" font-size="15" text-anchor="middle">Apparent dispersion measure (pc cm⁻³)</text>
+<text x="30" y="425" fill="#afc6d8" font-size="13" text-anchor="start">Data from Hobbs et al. (2026), CSIRO P595 / PULSE@Parkes     •     Trial axes are a hypothesis.</text>
+</g></svg>

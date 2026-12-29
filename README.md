@@ -11,36 +11,75 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
-## First observation · Vela
+## Can one transmission hide another?
 
-Two public observations from Murriyang, CSIRO's Parkes radio telescope,
-show the same pattern. The pulse moves by about **a quarter of a rotation**
-between the outer channels of each file. Even the small changes in spacing
-between successive channels recur.
+We compiled the SETI@home v8 CPU client and replayed the Voyager 1 data-channel
+workunit. **All 30 detection records matched the supplied result byte for byte.**
+With a 10,000-record limit, 9,977 records matched the longer reference exactly.
+Only small differences in period and peak power remained.
+[Build and replay the client](docs/client.md) · [How the limits work](docs/voyager.md)
 
-[![Vela pulse lag across eight channels and the difference between observations](results/vela.svg)](docs/vela.md)
+We then generated a weak drifting tone and a stronger stationary tone. With
+the weak tone alone the 30-record search recovered it in all 11 trials.
+With both tones present, the first 30 detections all reported a single
+frequency near the stronger tone in every trial.
 
-The difference between the two lag curves is just **0.148 bins RMS** on a
-1,024-bin rotation. The classroom plots show a **22.6 ms delay** across
-112 MHz. Their apparent dispersion measures are about 1% below a catalogue
-value from another epoch. The processing history is still an open question. [Read the analysis, controls and limitations](docs/vela.md).
+| Two-tone test | Weak tone found |
+| --- | ---: |
+| Stop at the first 30 detections | 0 / 11 |
+| Complete the short drift search | 11 / 11 |
+| Complete the search, keep 30 records spread across 100 Hz intervals | 8 / 11 |
+| Same approach with 10 Hz intervals | 11 / 11 |
 
-## A known spacecraft signal · Voyager 1
+The 100 Hz rule failed when the signals started 40 Hz apart. We tested the
+10 Hz rule after seeing that failure. These examples demonstrate a selection
+effect in controlled conditions. They cannot tell us how many celestial
+signals, if any, the historical search missed. [See the injections, controls and costs](docs/injection.md).
 
-SETI@home supplied two result files for the same observation. We compared
-them record by record through the first 30 detections. Those 30 match exactly,
-all at zero trial drift. The longer run contains **1,058,290 detection records**
-and reaches many other drift trials. This gives us a way to test how processing
-order affects what gets reported. [See the comparison and the two stages of filtering](docs/voyager.md).
+### Does it work at other frequencies?
+
+We fixed the scoring rule and ran [16 new two-tone trials](docs/offsets.md)
+at different frequencies, strengths and separations. Again the first 30
+records missed the weak signal in all 16. Keeping 30 records across 10 Hz
+groups recovered it in all 16, even after applying the Voyager example's
+per-type limits offline. The 100 Hz grouping recovered 11. This costs more
+computing time because the client has to keep looking.
+
+### What if one burst spans two workunits?
+
+In a [separate simulation](docs/seams.md#searching-unknown-start-times-and-durations),
+a 60-second burst was split evenly across two overlapping windows. We
+searched eight possible start times, two durations and all frequency bins.
+Searching each window separately recovered the correct frequency **34.2%**
+of the time. Joining the samples with the overlap counted once recovered it
+**57.5%** of the time. Both searches had about 1% false alarms on independent
+noise. This tests an idealised detector in white noise.
+
+## Vela · checking five observations
+
+Public classroom profiles of the Vela pulsar showed a clear
+[quarter-rotation delay](docs/vela.md), but the magnitude of the inferred
+dispersion differed from expectations. We matched the classroom files to
+their original CSIRO P595 observations from Murriyang, the Parkes radio
+telescope. Using the archive time scale and a plausible alternative channel
+grid reduced the mean absolute difference across five dates from 0.653
+to 0.014 pc cm⁻³.
+
+[![Comparison of classroom, trial and native Vela dispersion measures](results/vela-axes.svg)](docs/p595.md)
+
+The actual conversion still needs confirmation. Even the background
+fluctuations offer a way to check which channels went into each profile.
+[Inspect the channel map and its controls](docs/p595.md#a-second-test-using-the-background)
+· [Review the unsent question for Parkes](docs/parkes-question.md).
 
 ## What we are investigating
 
 | Question | Progress | Next step |
 | --- | --- | --- |
-| Can we reproduce a known astrophysical signal? | [Two Vela observations compared](docs/vela.md) | Verify metadata against the original Parkes products. |
-| Can a long signal fall across workunit boundaries? | [Calculated coverage for seven durations](docs/time-overlap.md) | Inject signals before splitting and measure recovery. |
-| Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Build an official client from a documented deployment. |
-| What would a distant observer see of Earth's radio activity? | [Simulation and detection plan](docs/research.md#signals-worth-testing) | Compare tones, bursts and related carriers at equal received energy. |
+| Can we reproduce a known astrophysical signal? | [Five matched Vela observations](docs/p595.md) | Confirm how the teaching files were generated. |
+| Can a long signal fall across workunit boundaries? | [Searches with unknown start times](docs/seams.md) | Test phase gaps and real interference. |
+| Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Trace historic deployment and downstream filters. |
+| What would a distant observer see of Earth's radio activity? | [Virtual transmitter and controls](docs/injection.md) | Compare bursts and related carriers at equal received energy. |
 | Could a mobile telescope find a quieter view? | [H2Use SkyView feasibility study](docs/skyview.md) | Establish a ground reference with a home-built hydrogen-line receiver. |
 
 ## Run it yourself
@@ -52,7 +91,7 @@ coverage calculation needs only the standard library.
 python3 -m experiments.time_overlap
 ```
 
-For the full test suite and the Vela analysis, install NumPy in a virtual
+For the offline test suite and classroom profile analysis, install NumPy in a virtual
 environment. The tests use synthetic inputs and run offline.
 
 ```sh
@@ -72,8 +111,12 @@ python3 -m experiments.dispersion --download
 python3 -m experiments.report_limits --download
 ```
 
-The optional [Voyager experiment](docs/voyager.md#reproduce) uses a larger
-SourceForge checkout and runs entirely locally once the files are available.
+For the two boundary experiments run `python3 -m experiments.seams` and
+`python3 -m experiments.search_windows`. The other
+studies have additional requirements. The [v8 build](docs/client.md) uses
+a SourceForge checkout and Ubuntu packages. The [archive analysis](docs/p595.md#reproduce)
+uses Astropy and downloads about 550 MB of selected Parkes data. All inputs
+stay local.
 
 ## Where this leads
 

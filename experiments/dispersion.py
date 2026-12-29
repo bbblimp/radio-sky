@@ -42,20 +42,25 @@ def fit(lags, mhz, dt):
     return dm, rms(lags - (dm * x + intercept) / dt)
 
 
+def classroom(name, download):
+    profiles = observation(name, download)
+    path = Path("data") / (name + ".html")
+    if not path.exists() and download:
+        with urlopen(CHART + name, timeout=45) as response:
+            html = response.read(2_000_000).decode("utf-8")
+        axes(html, profiles)
+        with path.open("x", encoding="utf-8") as output:
+            output.write(html)
+    frequency, dt = axes(path.read_text(encoding="utf-8"), profiles)
+    return profiles, frequency, dt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="Download missing files and plots")
     args = parser.parse_args()
     for name in FILES:
-        profiles = observation(name, args.download)
-        path = Path("data") / (name + ".html")
-        if not path.exists() and args.download:
-            with urlopen(CHART + name, timeout=45) as response:
-                html = response.read(2_000_000).decode("utf-8")
-            axes(html, profiles)
-            with path.open("x", encoding="utf-8") as output:
-                output.write(html)
-        frequency, dt = axes(path.read_text(encoding="utf-8"), profiles)
+        profiles, frequency, dt = classroom(name, args.download)
         lag, _ = delays(profiles)
         dm, residual = fit(lag, frequency, dt)
         subset = [fit(np.delete(lag, i), np.delete(frequency, i), dt)[0]

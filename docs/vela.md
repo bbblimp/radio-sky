@@ -1,5 +1,7 @@
 # A quarter turn across eight channels
 
+[Follow-up](p595.md) — five matched archive observations now test the time and frequency axes.
+
 **Question.** Does a pattern measured in one Vela observation recur in a second
 one, even when the pulse falls at a different place in the folded profile?
 

@@ -2,6 +2,8 @@
 
 ## Parkes
 
+[Five matched archive observations](p595.md) now test the classroom time and frequency scales.
+
 [Initial result](vela.md) — two observations compared in phase and time. The apparent dispersion measure awaits a processing-history check.
 
 **First observation.** Can we independently estimate a known pulsar's
@@ -36,6 +38,8 @@ Preserve inconclusive cases with their limitations.
 
 ## SETI@home audit
 
+[Client replays](client.md) and [controlled injections](injection.md) now demonstrate one selection effect.
+
 [Initial source comparison](report-limits.md) — four pre-write guards checked in a historical copy. See the [official snapshot and Voyager comparison](voyager.md) for the later behaviour.
 
 Read the [front-end paper](https://arxiv.org/html/2506.14718v1) alongside the
@@ -49,7 +53,7 @@ a documented baseband example from [Breakthrough Listen](https://breakthroughini
 | Audit item | Reproducible check |
 | --- | --- |
 | Time and frequency seams | Sweep event phase and subband offset through the splitter. Include both filter generations. |
-| Early termination | Reproduce the documented limits of 8 spikes and 30 total detections. Compare default and completed runs under interference. |
+| Early termination | Distinguish the server spike limit of eight from the client total cap of 30 in the tested snapshot. Compare default and completed runs under interference. |
 | Numerical fidelity and speed | Compare scores near thresholds with a reference implementation. Record hardware, precision, elapsed time and peak memory. |
 | RFI rejection | Trace labelled injections from the input through candidate ranking. Count where and why each is lost. |
 | Information discarded | Compare raw samples, channel powers and detection lists. Record which tests become impossible at each step. |

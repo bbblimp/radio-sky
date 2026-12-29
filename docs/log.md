@@ -25,16 +25,48 @@ Arecibo archive. Use simulations with known truth before ranking anomalies.
 Keep external source and telescope data out of Git. SkyView remains a feasibility
 study. We have not contacted an observatory.
 
+## 2026-12-29 · From source review to controlled tests
+
+- [Built the CPU client](client.md) from a pinned upstream snapshot. Reproduced
+  all 30 Voyager detections byte for byte. At 10,000 records only 23 showed
+  small numerical differences. Completed the separate 22-detection
+  reference workunit after a checkpoint restart. Two much larger Voyager
+  experiments hit their time budgets and are excluded from the comparison.
+- [Ran 88 synthetic workunits](injection.md) in matched pairs. The weak
+  tone disappeared from every capped two-tone result. We tried frequency
+  grouping, recorded where 100 Hz failed and selected 10 Hz for further
+  evaluation. The [48 follow-up workunits](offsets.md) use 16 new frequencies.
+  Small output and low computation cost are separate goals. Our selector
+  still needs the longer search.
+- [Measured boundary losses](seams.md) with and without advance knowledge
+  of the event timing. Joining the overlap once helped most for the
+  evenly split 60 s tone. Results concern a simplified detector.
+- [Matched five Vela dates](p595.md) to CSIRO P595 files. The archive
+  timing and a trial +4 MHz shift in classroom centres explain most of
+  the apparent DM gap. Background correlations support the middle six
+  December groups. Cross-date controls also show structure, so we subtracted
+  their mean and repeated the test with a wider pulse mask. The exact
+  conversion is still unknown. The [question for Parkes](parkes-question.md)
+  is a draft. No message has been sent.
+
+These experiments used Python 3.10, NumPy 1.21.5 and, for PSRFITS, Astropy
+5.3.4. The [build notes](client.md) identify the compiler and libraries.
+Small derived tables and plots are under `results/`. Raw inputs, external
+source trees, checkpoints and client output stay local.
+
 ### Next work, in order
 
-- [ ] Match Vela to P595 metadata and identify the classroom conversion. If
-  provenance is incomplete, retain the classroom interpretation and choose a calibrated product.
-- [ ] Match the pinned source to a deployed release, pin BOINC, build the stock client
-  and record a reference run with a known workunit.
-- [ ] Inject a tone and a burst across block boundaries in continuous noise.
-  Keep the original samples, vary start phase, count duplicate detections once
-  and calibrate thresholds on independent noise.
-- [ ] Repeat with real background, compare runtime and false alarms per hour,
-  and release scripts and small derived tables for independent reproduction.
-- [ ] Prepare the first technical question for external review when we have a
-  validated measurement and a controlled comparison.
+1. Find several independent real backgrounds with documented provenance.
+   Add crowded bands, moving interferers and intermittent signals. Compare
+   first-30 reporting with frequency diversity at equal output size.
+   Record compute time, memory and false alarms per observing hour.
+2. Sweep the subband boundary and add timing gaps, off-grid frequencies
+   and phase uncertainty to the two-window search. Compare fixed-energy
+   bursts, FM and multiple carriers with shared timing.
+3. Resolve how PULSE@Parkes grouped and timed the profiles. Keep both
+   interpretations visible until the conversion is known. Complete the
+   catalogue and processing checks before drawing astrophysical conclusions.
+4. Trace deployed client and server versions, ingestion and RFI decisions.
+   Historical impact requires evidence of both configuration and exposure.
+5. Establish the [SkyView ground reference](skyview.md) before considering
+   mobile measurements or a new observing proposal.

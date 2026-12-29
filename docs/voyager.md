@@ -4,7 +4,9 @@
 the same Voyager 1 data-channel workunit. Here is a real spacecraft signal,
 a known source and a direct test of what survives when processing stops early.
 The paper [describes this example in §VI](https://arxiv.org/html/2506.14718v1).
-We independently counted the supplied records. We have yet to rerun the client.
+We independently counted the supplied records. Our [standalone client
+replays](client.md) reproduce all 30 standard detection records and check
+the first 10,000 detections of the long run.
 
 | Detection records | Standard output | Raised limits |
 | --- | ---: | ---: |
@@ -63,8 +65,5 @@ record types, excluding best-of summaries. This avoids requiring a closing
 XML root in the early-stopped output. Retrieved from SourceForge 2026-12-29.
 Keep the original line endings.
 
-**Next controlled test.** Build the stock client, check the reference workunit,
-then replay Voyager while varying only the total cap. Inject a weak drifting
-tone after a bright event in a separate test. Compare stopping early with
-continuing the search while retaining a bounded set of detections. Measure
-recovery, runtime and false alarms together.
+**Follow-up.** The [injection study](injection.md) tests a weak drifting tone
+together with a bright steady signal and compares two ways to retain 30 records.

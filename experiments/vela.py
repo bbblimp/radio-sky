@@ -14,6 +14,11 @@ FILES = {
     "uwl_261210_221035_b2.rf": "24101a52d89b4dbf5732feec01249072e0f86263b75cd3c6d9a9919945cceaee",
     "uwl_260918_022658_b2.rf": "ccaa39938683ec7b516b0409a8f87597fd33623405b14540f5a036fcbabc218d",
 }
+CHECKS = {
+    "uwl_260827_024155_b2.rf": "5ae6eeb7e3a6755b12d566e12267a6853d5b5cbc245132346681ce2ebd8b3186",
+    "uwl_260806_043116_b2.rf": "14fc903054f6337164b77138f23d68903ebd012a28468f3fc87a1adcdfbec860",
+    "uwl_260729_054842_b2.rf": "bdb7f207985f3e49bc6859194f20437e6651e4bf49a3e0e49208261e7be1dd61",
+}
 CHANNELS, BINS = 8, 1024
 
 
@@ -34,7 +39,7 @@ def parse(text, name):
     if not np.isfinite(samples).all():
         raise ValueError("Non-finite sample")
     canonical = "".join(" ".join(row) + "\n" for row in rows).encode("ascii")
-    if hashlib.sha256(canonical).hexdigest() != FILES[name]:
+    if hashlib.sha256(canonical).hexdigest() != {**FILES, **CHECKS}[name]:
         raise ValueError(f"Unexpected sample digest for {name}. Check the source version.")
     return samples
 
