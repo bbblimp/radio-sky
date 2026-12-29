@@ -81,3 +81,11 @@ Use the same control pairing and 40 candidates per 2,560 calibration
 groups as F24. Also compare equal load using 112 per 7,168 pooled
 evaluation controls. This second comparison is descriptive. Include
 false steps on steady signals. Treat repeated groups as dependent.
+
+### F34 extra control before scoring
+
+A fixed-centre model cannot represent a true change, and a four-bin
+bound cannot represent seven bins. Add an unrestricted pair of winners
+(one per half, any separation) at the same control load to distinguish
+the effect of limiting the search from this structural difference.
+Keep the original two methods and report both endpoints for all three.
