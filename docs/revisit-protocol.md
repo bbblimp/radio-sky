@@ -1,0 +1,82 @@
+# Before scoring the next visits and peak neighbourhoods
+
+This extends [F59](clock-motion.md) and [F60](mixture.md). We have
+seen the old outcomes. The new placements, forecasts and policy below
+are fixed before measuring them. These are sensitivity tests on reused
+backgrounds. No classification of a recorded source or estimate of
+archive losses is possible from this design.
+
+## F61 · What did the original peaks look like?
+
+Use all ten F60 evaluation workunits before injection. Independently
+measure the complex amplitude in each of 16 segments at the winning
+bin and drift by direct summation. Cross-check against the FFT and GPU
+score. Record the largest segment's power fraction and the maximum
+coherent fraction across 17 equally spaced offsets covering ±0.5 bin
+using the segment amplitudes. This is a phase diagnostic at fixed
+drift. Compare scores to **all 4,096 F33 check maxima**, and shapes
+to those check winners with total power from 46 through 52, inclusive.
+Regenerate their input signs and verify the winning powers. These are
+descriptive comparisons after a search, with no source identification
+or discovery threshold attached. Compare original and directly
+recomputed threshold crossings in the impact table.
+
+## F62 · How costly would a local exclusion be?
+
+Use FG03853 and FG04221. Take the original peak as a reference and
+inject at 0, ±0.5, ±1, ±2 and ±8 FFT bins, with drift changes of
+0 or ±0.02 Hz/s. At each position use eight phase and amplitude
+draws and pre-quantisation energy 128 for a steady tone and a
+central two-segment burst. Also inject at a reference shifted by
++512 bins on the same signs. Pair the phase, restored background
+and drift between locations. Repeat with a steady 16× energy
+neighbour 1,024 bins above the original peak, at +0.06 Hz/s.
+Keep a matching target-free control for each condition.
+
+Compare F49 shared reporting to excluding any report within half a
+bin and 0.01 Hz/s of the **actual original** peak, including primary
+reports. This is an oracle stress test. Count target matches under
+the same tolerances, with and without a matching control, and track
+which new recoveries the exclusion removes. Do not count a control
+match as a recovery under any rule. Show both sources, displacement,
+drift, duration and neighbour effects. The offsets are correlated.
+
+## F63 · Penalise duplicates without consulting the original?
+
+On F58, downweight a secondary peak by a factor of four only when
+the two measured tracks stay within 12 bins throughout the central
+half of the observation. Use circular bin distance and linear drift.
+Keep measured coordinates, primary and one extra slot. Recalibrate
+both branches on the same 840 training controls as the pooled rule,
+21 reports each in sequence. Compare held-out extra reports,
+steady and burst recoveries, with a common exclusion for control
+coincidences. Check that this does not silently sacrifice nearby
+parallel signals. Add an F62 arm with a steady 16× neighbour eight
+bins above each injection at exactly its drift, with its own matched
+control. Compare both pooled rules on this arm and the distant one.
+This check matters because F58 targets cross the neighbour steeply.
+
+## F64 · Can a third visit resolve the ambiguity?
+
+Use the first six FG recordings by time for calibration and TW1–6
+for evaluation, in consecutive triples of 128 disjoint blocks each.
+Use fresh seeds, the F59 delayed carrier at energy 48 and independent
+phases. The second frequency differs from the first by a uniform
+draw in ±8 bins. Visit times are 0, 1 and 1.5 in arbitrary units.
+Predict the third frequency by continuing that motion. Include
+stationary, reversed last displacement, absent third carrier, and
+±1/8 cycle accumulated clock error in the third block. Preserve a
+pulse-only control throughout.
+
+Use the F59 phase-averaged pair search. Compare the best pair alone,
+adding the third eight-gate spectrum at the second frequency, and
+adding it at the predicted frequency. Re-rank the same allowed
+pairs, sampling the third spectrum at the nearest quarter bin.
+Allow no independent third displacement. Measure correct pairs,
+wrong above-cut pairs, misses and accurate third positions to
+half a bin. A forecast alone is never a third detection. Record
+third support separately using a fixed score cut from pulse-only
+controls. Calibrate each score to four alerts per 256 FG controls.
+Show TW counts under those cuts and a descriptive comparison at
+four TW control alerts. Track control coincidences, and count
+spurious third support even when the first pair is correct.
