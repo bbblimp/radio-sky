@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 408" role="img">
+<title>Vela pulse lags relative to channel 7 and their repeat differences</title>
+<rect width="940" height="408" rx="14" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f4f6fb">
+<text x="32" y="40" font-size="23" text-anchor="start" fill="#f4f6fb">Vela   /   PSR J0835−4510</text>
+<text x="906" y="38" font-size="15" text-anchor="end" fill="#b7ccdf">PULSE@Parkes    •    1,024 bins per rotation</text>
+<text x="84" y="88" font-size="16" text-anchor="start" fill="#f4f6fb">Pulse lag relative to channel 7 (bins)</text>
+<text x="69" y="327.0" font-size="14" text-anchor="end" fill="#b7ccdf">0</text>
+<path d="M80 322.00 L424 322.00" stroke="#809cb2" stroke-width="1"/>
+<text x="69" y="288.0" font-size="14" text-anchor="end" fill="#b7ccdf">50</text>
+<path d="M80 283.00 L424 283.00" stroke="#33485c" stroke-width="1"/>
+<text x="69" y="249.0" font-size="14" text-anchor="end" fill="#b7ccdf">100</text>
+<path d="M80 244.00 L424 244.00" stroke="#33485c" stroke-width="1"/>
+<text x="69" y="210.0" font-size="14" text-anchor="end" fill="#b7ccdf">150</text>
+<path d="M80 205.00 L424 205.00" stroke="#33485c" stroke-width="1"/>
+<text x="69" y="171.0" font-size="14" text-anchor="end" fill="#b7ccdf">200</text>
+<path d="M80 166.00 L424 166.00" stroke="#33485c" stroke-width="1"/>
+<text x="69" y="132.0" font-size="14" text-anchor="end" fill="#b7ccdf">250</text>
+<path d="M80 127.00 L424 127.00" stroke="#33485c" stroke-width="1"/>
+<text x="84" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">0</text>
+<text x="132" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">1</text>
+<text x="180" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">2</text>
+<text x="228" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">3</text>
+<text x="276" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">4</text>
+<text x="324" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">5</text>
+<text x="372" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">6</text>
+<text x="420" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">7</text>
+<text x="252" y="379" font-size="14" text-anchor="middle" fill="#b7ccdf">Channel index</text>
+<text x="556" y="88" font-size="16" text-anchor="start" fill="#f4f6fb">Difference (Sep − Dec, bins)</text>
+<text x="541" y="326.0" font-size="14" text-anchor="end" fill="#b7ccdf">-0.3</text>
+<path d="M552 321.00 L896 321.00" stroke="#33485c" stroke-width="1"/>
+<text x="541" y="227" font-size="14" text-anchor="end" fill="#b7ccdf">0</text>
+<path d="M552 222.00 L896 222.00" stroke="#809cb2" stroke-width="1"/>
+<text x="541" y="128.0" font-size="14" text-anchor="end" fill="#b7ccdf">0.3</text>
+<path d="M552 123.00 L896 123.00" stroke="#33485c" stroke-width="1"/>
+<text x="556" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">0</text>
+<text x="604" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">1</text>
+<text x="652" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">2</text>
+<text x="700" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">3</text>
+<text x="748" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">4</text>
+<text x="796" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">5</text>
+<text x="844" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">6</text>
+<text x="892" y="348" font-size="14" text-anchor="middle" fill="#f4f6fb">7</text>
+<text x="724" y="379" font-size="14" text-anchor="middle" fill="#b7ccdf">Channel index</text>
+<circle cx="84" cy="119.97" r="5" fill="#55e1cc"/>
+<path d="M556 222.00 L556 277.79" stroke="#ffc16e" stroke-width="10"/>
+<path d="M84 119.97 L132 151.97" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="132" cy="151.97" r="5" fill="#55e1cc"/>
+<path d="M604 222.00 L604 245.77" stroke="#ffc16e" stroke-width="10"/>
+<path d="M132 151.97 L180 182.69" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="180" cy="182.69" r="5" fill="#55e1cc"/>
+<path d="M652 222.00 L652 184.81" stroke="#ffc16e" stroke-width="10"/>
+<path d="M180 182.69 L228 212.48" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="228" cy="212.48" r="5" fill="#55e1cc"/>
+<path d="M700 222.00 L700 157.53" stroke="#ffc16e" stroke-width="10"/>
+<path d="M228 212.48 L276 241.31" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="276" cy="241.31" r="5" fill="#55e1cc"/>
+<path d="M748 222.00 L748 147.16" stroke="#ffc16e" stroke-width="10"/>
+<path d="M276 241.31 L324 269.14" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="324" cy="269.14" r="5" fill="#55e1cc"/>
+<path d="M796 222.00 L796 157.82" stroke="#ffc16e" stroke-width="10"/>
+<path d="M324 269.14 L372 296.03" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="372" cy="296.03" r="5" fill="#55e1cc"/>
+<path d="M844 222.00 L844 209.62" stroke="#ffc16e" stroke-width="10"/>
+<path d="M372 296.03 L420 322.00" stroke="#55e1cc" stroke-width="2"/>
+<circle cx="420" cy="322.00" r="5" fill="#55e1cc"/>
+<path d="M892 222.00 L892 222.00" stroke="#ffc16e" stroke-width="10"/>
+<text x="420" y="118" font-size="14" text-anchor="end" fill="#55e1cc">December 2026</text>
+<text x="420" y="147" font-size="13" text-anchor="end" fill="#b7ccdf">September overlaps at this scale</text>
+</g></svg>

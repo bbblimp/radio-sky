@@ -2,6 +2,8 @@
 
 ## Parkes
 
+[Initial result](vela.md) — two observations compared in phase bins. Calibration remains open.
+
 **First observation.** Can we independently estimate a known pulsar's
 dispersion measure from a small public observation of Murriyang, the CSIRO
 Parkes radio telescope? A frequency-dependent arrival delay offers a useful
@@ -33,6 +35,8 @@ artefacts, terrestrial interference, independent detections and sky localisation
 Preserve inconclusive cases with their limitations.
 
 ## SETI@home audit
+
+[Initial source comparison](report-limits.md) — four pre-write guards checked in a historical copy.
 
 Read the [front-end paper](https://arxiv.org/html/2506.14718v1) alongside the
 [client and simulator](https://sourceforge.net/projects/seti-boinc/), and the

@@ -1,41 +1,94 @@
 # Radio Sky
 
-What could we learn from radio observations by changing how we search them?
-This independent project grew out of volunteering for SETI@home. Reproducing a
-known astrophysical measurement, characterising an unusual source and finding a
-blind spot in a search are all useful outcomes.
+**What might be hiding in radio telescope recordings because of the way we search them?**
 
-| Question | Where to start |
-| --- | --- |
-| Could splitting the recordings hide a long event? | [First calculation and results](docs/time-overlap.md) |
-| Can we recover a known pulsar's dispersion from Parkes data? | [First observational test](docs/research.md#parkes) |
-| How do we test alternative signal models and the original code? | [Research plan](docs/research.md) |
-| Would a mobile airship telescope improve the view? | [SkyView and the home-built receiver](docs/skyview.md) |
+Years ago, we lent spare computing time to SETI@home. We started Radio Sky to
+revisit that work with a different question. If we knew what was in a recording,
+which signals would the original analysis recover, and which would it miss?
 
-## Run the first calculation
+This is an independent radio astronomy project. Recovering a known pulsar,
+characterising an unusual natural source, measuring a search's blind spots and
+designing a better observation are all worthwhile outcomes. Technosignatures
+are one part of that search.
 
-From the repository root, using Python 3.8+ with the standard library only, run
+## First observation · Vela
+
+Two public observations from Murriyang, CSIRO's Parkes radio telescope,
+show the same pattern. The pulse moves by about **a quarter of a rotation**
+between the outer channels of each file. Even the small changes in spacing
+between successive channels recur.
+
+[![Vela pulse lag across eight channels and the difference between observations](results/vela.svg)](docs/vela.md)
+
+The difference between the two lag curves is just **0.148 bins RMS** on a
+1,024-bin rotation. These are folded classroom data. We need the channel
+frequencies, folding period and processing history before estimating a physical
+dispersion measure. [Read the analysis, controls and limitations](docs/vela.md).
+
+## What we are investigating
+
+| Question | Progress | Next step |
+| --- | --- | --- |
+| Can we reproduce a known astrophysical signal? | [Two Vela observations compared](docs/vela.md) | Verify metadata against the original Parkes products. |
+| Can a long signal fall across workunit boundaries? | [Calculated coverage for seven durations](docs/time-overlap.md) | Inject signals before splitting and measure recovery. |
+| Do all SETI@home reporters stop at the same count? | [Four checks compared in a 2012 source copy](docs/report-limits.md) | Build an official client from a documented deployment. |
+| What would a distant observer see of Earth's radio activity? | [Simulation and detection plan](docs/research.md#signals-worth-testing) | Compare tones, bursts and related carriers at equal received energy. |
+| Could a mobile telescope find a quieter view? | [H2Use SkyView feasibility study](docs/skyview.md) | Establish a ground reference with a home-built hydrogen-line receiver. |
+
+## Run it yourself
+
+From the repository root, Python 3.10 or later is recommended. The time
+coverage calculation needs only the standard library.
 
 ```sh
 python3 -m experiments.time_overlap
+```
+
+For the full test suite and the Vela analysis, install NumPy in a virtual
+environment. The tests use synthetic inputs and run offline.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
 ```
 
-The calculation uses published timing parameters. No historical client,
-telescope data or simulated detection pipeline is needed. A 60 s event can
-span two workunits even though all of its samples are recorded. The next
-question is whether joining the samples improves detection at a fixed
-false-alarm rate.
+The next commands download two small [PULSE@Parkes](https://research.csiro.au/pulseatparkes/data-analysis/)
+text files and one historical C++ file. Both scripts verify their inputs.
+Omit `--download` for subsequent offline runs.
 
-## Project boundaries
+```sh
+python3 -m experiments.vela --download --plot results/vela.svg
+python3 -m experiments.report_limits --download
+```
 
-Keep analysis, experiment records and observing requirements here. The
-airship design lives in the separate H2Use `assets` repository. SkyView is
-one possible observing platform. No institutional affiliation is implied.
+## Where this leads
 
-Keep original observations under ignored `data/`, external source checkouts
-under `vendor/` and generated bulk outputs under `out/`. For each real result
-commit a small manifest with the source URL or observation ID, access date,
-usage terms, checksum, data product, units, processing history and software
-revision. Record commands, configuration, random seeds and uncertainties.
-Check redistribution rights before sharing any data or third-party code.
+1. **Check what we can recover.** Validate timing on real observations and
+   establish a reproducible SETI@home baseline. Record what gets lost from
+   the original samples through to the final candidate list.
+2. **Build a virtual transmitter.** Vary modulation, relative motion, clock
+   rates, beam direction and observing gaps. Include the Dark Forest idea as
+   a scenario for limited observable emissions. Silence alone reveals no motive.
+3. **Compare search methods.** Test cross-frequency patterns, drifting signals,
+   periodic statistics and machine learning against conventional detectors at
+   equal false-alarm rates. Include terrestrial interference and natural sources.
+4. **Take a measured result to astronomers.** Prepare a reproducible example
+   and one specific question for Parkes/CSIRO. Use evidence of lost sensitivity
+   to motivate any future CSIRO or SKA observing proposal.
+5. **Build and observe.** Start on the ground. Compare sites and instrument
+   noise before testing altitude. The [SkyView airship concept](https://h2use.com/portfolio/skyview-the-radio-telescope/)
+   gives us a reason to measure when mobility helps.
+
+See the [research plan](docs/research.md) for the experiment sequence and
+the [project log](docs/log.md) for decisions, evidence and outstanding work.
+
+## Research practice
+
+Keep recordings in ignored `data/`, external source in `vendor/` and bulk
+products in `out/`. Commit small derived results with a source identifier,
+access date, digest, units, processing history, command, software version
+and uncertainty or limitations. Check redistribution terms before sharing
+third-party material. Keep original airship engineering in the separate H2Use
+project. Radio Sky has no institutional affiliation.
