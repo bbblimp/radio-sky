@@ -2,7 +2,7 @@
 
 ## Parkes
 
-[Initial result](vela.md) — two observations compared in phase bins. Calibration remains open.
+[Initial result](vela.md) — two observations compared in phase and time. The apparent dispersion measure awaits a processing-history check.
 
 **First observation.** Can we independently estimate a known pulsar's
 dispersion measure from a small public observation of Murriyang, the CSIRO
@@ -36,7 +36,7 @@ Preserve inconclusive cases with their limitations.
 
 ## SETI@home audit
 
-[Initial source comparison](report-limits.md) — four pre-write guards checked in a historical copy.
+[Initial source comparison](report-limits.md) — four pre-write guards checked in a historical copy. See the [official snapshot and Voyager comparison](voyager.md) for the later behaviour.
 
 Read the [front-end paper](https://arxiv.org/html/2506.14718v1) alongside the
 [client and simulator](https://sourceforge.net/projects/seti-boinc/), and the

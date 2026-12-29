@@ -4,6 +4,10 @@
 early stop when a workunit exceeds eight spikes or thirty detections. A useful
 first question is whether each reporter treats equality in the same way.
 
+**Update from the official snapshot.** The 2025 source has consistent
+post-write checks in all five reporters. The separate spike count is limited
+during server ingestion. [Voyager 1 results and code locations](voyager.md).
+
 ## A historical observation
 
 We examined a [2012 third-party copy of the SETI@home client](https://github.com/asimonov-im/seti_boinc/tree/2fd153d0e736142bebd3fa7539cd1fa6d5ea79a0).

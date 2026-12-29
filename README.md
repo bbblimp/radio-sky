@@ -21,9 +21,17 @@ between successive channels recur.
 [![Vela pulse lag across eight channels and the difference between observations](results/vela.svg)](docs/vela.md)
 
 The difference between the two lag curves is just **0.148 bins RMS** on a
-1,024-bin rotation. These are folded classroom data. We need the channel
-frequencies, folding period and processing history before estimating a physical
-dispersion measure. [Read the analysis, controls and limitations](docs/vela.md).
+1,024-bin rotation. The classroom plots show a **22.6 ms delay** across
+112 MHz. Their apparent dispersion measures are about 1% below a catalogue
+value from another epoch. The processing history is still an open question. [Read the analysis, controls and limitations](docs/vela.md).
+
+## A known spacecraft signal · Voyager 1
+
+SETI@home supplied two result files for the same observation. We compared
+them record by record through the first 30 detections. Those 30 match exactly,
+all at zero trial drift. The longer run contains **1,058,290 detection records**
+and reaches many other drift trials. This gives us a way to test how processing
+order affects what gets reported. [See the comparison and the two stages of filtering](docs/voyager.md).
 
 ## What we are investigating
 
@@ -31,7 +39,7 @@ dispersion measure. [Read the analysis, controls and limitations](docs/vela.md).
 | --- | --- | --- |
 | Can we reproduce a known astrophysical signal? | [Two Vela observations compared](docs/vela.md) | Verify metadata against the original Parkes products. |
 | Can a long signal fall across workunit boundaries? | [Calculated coverage for seven durations](docs/time-overlap.md) | Inject signals before splitting and measure recovery. |
-| Do all SETI@home reporters stop at the same count? | [Four checks compared in a 2012 source copy](docs/report-limits.md) | Build an official client from a documented deployment. |
+| Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Build an official client from a documented deployment. |
 | What would a distant observer see of Earth's radio activity? | [Simulation and detection plan](docs/research.md#signals-worth-testing) | Compare tones, bursts and related carriers at equal received energy. |
 | Could a mobile telescope find a quieter view? | [H2Use SkyView feasibility study](docs/skyview.md) | Establish a ground reference with a home-built hydrogen-line receiver. |
 
@@ -55,13 +63,17 @@ python3 -m unittest discover -s tests -v
 ```
 
 The next commands download two small [PULSE@Parkes](https://research.csiro.au/pulseatparkes/data-analysis/)
-text files and one historical C++ file. Both scripts verify their inputs.
+text files, their classroom plots and one historical C++ file. The scripts verify their inputs.
 Omit `--download` for subsequent offline runs.
 
 ```sh
 python3 -m experiments.vela --download --plot results/vela.svg
+python3 -m experiments.dispersion --download
 python3 -m experiments.report_limits --download
 ```
+
+The optional [Voyager experiment](docs/voyager.md#reproduce) uses a larger
+SourceForge checkout and runs entirely locally once the files are available.
 
 ## Where this leads
 
