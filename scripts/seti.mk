@@ -18,3 +18,7 @@ $(OBJ)/analyzeFuncs_sse3.o: CXXFLAGS += -msse3 -DUSE_SSE3
 $(OBJ)/%.o: %.cpp $(OBJ)/sah_config.h
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 -include $(objects:.o=.d)
+
+# Optional comparison against upstream's native XML field reader.
+$(OBJ)/decoded-lengths: scripts/decoded-lengths.cpp $(OBJ)/xml_util.o
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $^ $(LIB)/libboinc.a -o $@

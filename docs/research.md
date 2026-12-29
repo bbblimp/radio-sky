@@ -38,7 +38,11 @@ Preserve inconclusive cases with their limitations.
 
 ## SETI@home audit
 
-[Client replays](client.md) and [controlled injections](injection.md) now demonstrate one selection effect.
+[Client replays](client.md) and [controlled injections](injection.md)
+established the first selection effect. The [recorded-background tests](fields.md)
+separate losses in peak finding, early stopping and downstream counts.
+See the [Voyager sample-length audit](voyager-tail.md) for a separate
+reproducibility issue.
 
 [Initial source comparison](report-limits.md) — four pre-write guards checked in a historical copy. See the [official snapshot and Voyager comparison](voyager.md) for the later behaviour.
 

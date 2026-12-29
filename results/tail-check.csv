@@ -1,0 +1,9 @@
+source,cap,replacement,exact,power_changes,freq_changes,time_changes,drift_changes,changed_freq_record,max_freq_difference_hz
+data_channel,30,explicit,30,0,0,0,0,,0
+data_channel,30,alternate,27,3,0,0,0,,0
+data_channel,10000,explicit,10000,0,0,0,0,,0
+data_channel,10000,alternate,8578,1422,0,0,0,,0
+carrier,30,explicit,30,0,0,0,0,,0
+carrier,30,alternate,29,1,0,0,0,,0
+carrier,10000,explicit,10000,0,0,0,0,,0
+carrier,10000,alternate,9315,685,1,0,0,7886,0.1746

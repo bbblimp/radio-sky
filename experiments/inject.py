@@ -26,6 +26,11 @@ def pack(samples):
     symbols = (samples.real >= 0).astype(np.uint8)*2 + (samples.imag >= 0)
     packed = symbols.reshape(-1, 4) @ np.array([1, 4, 16, 64], dtype=np.uint8)
     raw = packed.reshape(-1, 2)[:, ::-1].ravel()
+    return armour(raw)
+
+
+def armour(raw):
+    """Wrap a byte vector as newline-delimited SETI text."""
     padded = np.pad(raw, (0, -len(raw) % 3))
     words = padded.reshape(-1, 3).astype(np.uint32) @ np.array([1, 256, 65536], np.uint32)
     codes = ((words[:, None] >> np.arange(0, 24, 6)) & 63) + 32
@@ -35,16 +40,23 @@ def pack(samples):
 
 def unpack(data, n):
     """Recover pairs of signs from a two-bit SETI payload, ignoring tail padding."""
-    chars = np.frombuffer(data.replace(b"\n", b""), np.uint8)
-    if n % 8 or (chars.size % 4) or np.any((chars < 32) | (chars > 95)):
-        raise ValueError("Invalid SETI encoding")
-    word = (chars - 32).reshape(-1, 4).astype(np.uint32) @ np.array([1, 64, 4096, 262144], np.uint32)
-    raw = ((word[:, None] >> np.arange(0, 24, 8)) & 255).ravel()[:n//4]
+    if n % 8:
+        raise ValueError("Expected whole groups of eight samples")
+    raw = unarmour(data)[:n//4]
     if len(raw) != n//4:
         raise ValueError("Missing encoded samples")
-    packed = raw.reshape(-1, 2)[:, ::-1].ravel()
+    packed = raw.reshape(-1, 2)[:, ::-1].ravel().astype(np.int64)
     symbols = ((packed[:, None] >> np.arange(0, 8, 2)) & 3).ravel()
     return (2*(symbols >> 1)-1) + 1j*(2*(symbols & 1)-1)
+
+
+def unarmour(data):
+    """Read all whole sextet groups, including any encoder padding."""
+    chars = np.frombuffer(data.replace(b"\n", b""), np.uint8)
+    if (chars.size % 4) or np.any((chars < 32) | (chars > 95)):
+        raise ValueError("Invalid SETI encoding")
+    word = (chars - 32).reshape(-1, 4).astype(np.uint32) @ np.array([1, 64, 4096, 262144], np.uint32)
+    return ((word[:, None] >> np.arange(0, 24, 8)) & 255).ravel().astype(np.uint8)
 
 
 def payload(seed, signal, interference, reference_signs=False, nearby=False):

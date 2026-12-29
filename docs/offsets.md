@@ -57,8 +57,9 @@ that approximation directly in the original [44 paired runs](injection.md).
 The injected frequencies are unknown to the selector. The scorer uses
 them, so 0/16 interference-only matches measures accidental coincidence
 with these known tracks. It says little about a search across all possible
-tracks. The next test should include independent real backgrounds and
-crowded subbands, monitoring output size, cost and false coincidences.
+tracks. We then tested the same rule on [archived workunits](fields.md) with
+added interferers. That experiment recorded costs, accidental coincidences
+and losses that a longer search alone could not fix.
 
 ## Reproduce
 

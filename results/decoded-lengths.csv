@@ -1,0 +1,4 @@
+file,required_bytes,text_bytes,reader_bytes,last_used_bytes
+reference_work_unit.sah,262144,262146,262152,247 94
+voyager_data_channel_wu.sah,524288,524286,524292,220 67
+voyager_carrier_wu.sah,524288,524286,524292,220 67

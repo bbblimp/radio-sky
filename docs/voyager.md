@@ -67,3 +67,7 @@ Keep the original line endings.
 
 **Follow-up.** The [injection study](injection.md) tests a weak drifting tone
 together with a bright steady signal and compares two ways to retain 30 records.
+
+A [later sample audit](voyager-tail.md) checked the text payload lengths
+of both Voyager workunits. The [recorded-background trials](fields.md)
+use both subbands as backgrounds for controlled injections.

@@ -11,7 +11,26 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
-## Can one transmission hide another?
+## Where can a weak signal disappear?
+
+We injected weak tones into archived SETI@home samples from Arecibo and
+Green Bank. **Finding a signal and keeping it are two separate problems.**
+In the toughest follow-up, we placed six targets among three added drifting
+tones on the two Voyager 1 subbands. The first 30 reports missed all six.
+With the client looking for up to eight peaks in each spectrum and finishing
+a short drift search, all six appeared. We kept 30 reports spread across
+frequencies. Four targets survived the simulated server count limits.
+
+[![Matching reports through each selection step](results/field-stages.svg)](docs/fields.md)
+
+Both remaining losses were close to a stronger signal. A wider search
+also costs more and can keep unrelated detections. The six placements
+share one observation. They demonstrate how losses occur under test
+conditions and give no estimate of how often this affected the archive.
+
+[Recorded-background experiment](docs/fields.md) · [Check the last four Voyager samples](docs/voyager-tail.md)
+
+## How we got here
 
 We compiled the SETI@home v8 CPU client and replayed the Voyager 1 data-channel
 workunit. **All 30 detection records matched the supplied result byte for byte.**
@@ -45,7 +64,7 @@ groups recovered it in all 16, even after applying the Voyager example's
 per-type limits offline. The 100 Hz grouping recovered 11. This costs more
 computing time because the client has to keep looking.
 
-### What if one burst spans two workunits?
+## What if one burst spans two workunits?
 
 In a [separate simulation](docs/seams.md#searching-unknown-start-times-and-durations),
 a 60-second burst was split evenly across two overlapping windows. We
@@ -79,7 +98,7 @@ fluctuations offer a way to check which channels went into each profile.
 | Can we reproduce a known astrophysical signal? | [Five matched Vela observations](docs/p595.md) | Confirm how the teaching files were generated. |
 | Can a long signal fall across workunit boundaries? | [Searches with unknown start times](docs/seams.md) | Test phase gaps and real interference. |
 | Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Trace historic deployment and downstream filters. |
-| What would a distant observer see of Earth's radio activity? | [Virtual transmitter and controls](docs/injection.md) | Compare bursts and related carriers at equal received energy. |
+| What would a distant observer see of Earth's radio activity? | [Equal-energy bursts on recorded backgrounds](docs/fields.md) | Compare FM and related carriers at equal energy. |
 | Could a mobile telescope find a quieter view? | [H2Use SkyView feasibility study](docs/skyview.md) | Establish a ground reference with a home-built hydrogen-line receiver. |
 
 ## Run it yourself
@@ -110,6 +129,10 @@ python3 -m experiments.vela --download --plot results/vela.svg
 python3 -m experiments.dispersion --download
 python3 -m experiments.report_limits --download
 ```
+
+To summarise the recorded-background experiments using the checked-in
+tables, run `python3 -m experiments.field_summary`. The [full instructions](docs/fields.md#reproduce)
+cover rebuilding and rerunning the client.
 
 For the two boundary experiments run `python3 -m experiments.seams` and
 `python3 -m experiments.search_windows`. The other

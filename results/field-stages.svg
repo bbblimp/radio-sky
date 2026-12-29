@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 544" role="img">
+<title>Matching reports for six weak tones on recorded Voyager backgrounds</title>
+<rect width="1040" height="544" rx="12" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="40" fill="#eff8ff" font-size="25" text-anchor="start">Where does a weak signal disappear?</text>
+<text x="28" y="71" fill="#b2cbdc" font-size="16" text-anchor="start">Each row tracks one injected tone. Numbers count matching reports at each step.</text>
+<text x="28" y="146" fill="#b2cbdc" font-size="14" text-anchor="start">Voyager band</text>
+<text x="183" y="146" fill="#b2cbdc" font-size="14" text-anchor="start">Offset (Hz)</text>
+<text x="462" y="112" fill="#eff8ff" font-size="17" text-anchor="middle">Up to 4 peaks per spectrum</text>
+<text x="331.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Alone</text>
+<text x="418.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Crowded</text>
+<text x="505.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Keep 30</text>
+<text x="592.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Final</text>
+<text x="28" y="186" fill="#eff8ff" font-size="15" text-anchor="start">Carrier</text>
+<text x="265" y="186" fill="#eff8ff" font-size="15" text-anchor="end">1,533.9</text>
+<rect x="291.5" y="163" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="331.5" y="187" fill="#65e2ce" font-size="17" text-anchor="middle">71</text>
+<rect x="378.5" y="163" width="80" height="36" rx="5" fill="#453934"/>
+<text x="418.5" y="187" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<rect x="465.5" y="163" width="80" height="36" rx="5" fill="#453934"/>
+<text x="505.5" y="187" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<rect x="552.5" y="163" width="80" height="36" rx="5" fill="#453934"/>
+<text x="592.5" y="187" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<text x="28" y="231" fill="#eff8ff" font-size="15" text-anchor="start">Carrier</text>
+<text x="265" y="231" fill="#eff8ff" font-size="15" text-anchor="end">2,372.5</text>
+<rect x="291.5" y="208" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="331.5" y="232" fill="#65e2ce" font-size="17" text-anchor="middle">154</text>
+<rect x="378.5" y="208" width="80" height="36" rx="5" fill="#453934"/>
+<text x="418.5" y="232" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<rect x="465.5" y="208" width="80" height="36" rx="5" fill="#453934"/>
+<text x="505.5" y="232" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<rect x="552.5" y="208" width="80" height="36" rx="5" fill="#453934"/>
+<text x="592.5" y="232" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<text x="28" y="276" fill="#eff8ff" font-size="15" text-anchor="start">Carrier</text>
+<text x="265" y="276" fill="#eff8ff" font-size="15" text-anchor="end">3,700.2</text>
+<rect x="291.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="331.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">343</text>
+<rect x="378.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="418.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">16</text>
+<rect x="465.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="505.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="552.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="592.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<text x="28" y="331" fill="#eff8ff" font-size="15" text-anchor="start">Data channel</text>
+<text x="265" y="331" fill="#eff8ff" font-size="15" text-anchor="end">1,543.8</text>
+<rect x="291.5" y="308" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="331.5" y="332" fill="#65e2ce" font-size="17" text-anchor="middle">2298</text>
+<rect x="378.5" y="308" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="418.5" y="332" fill="#65e2ce" font-size="17" text-anchor="middle">338</text>
+<rect x="465.5" y="308" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="505.5" y="332" fill="#65e2ce" font-size="17" text-anchor="middle">2</text>
+<rect x="552.5" y="308" width="80" height="36" rx="5" fill="#453934"/>
+<text x="592.5" y="332" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<text x="28" y="376" fill="#eff8ff" font-size="15" text-anchor="start">Data channel</text>
+<text x="265" y="376" fill="#eff8ff" font-size="15" text-anchor="end">2,457.5</text>
+<rect x="291.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="331.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">2034</text>
+<rect x="378.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="418.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">276</text>
+<rect x="465.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="505.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="552.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="592.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<text x="28" y="421" fill="#eff8ff" font-size="15" text-anchor="start">Data channel</text>
+<text x="265" y="421" fill="#eff8ff" font-size="15" text-anchor="end">3,898.6</text>
+<rect x="291.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="331.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">1518</text>
+<rect x="378.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="418.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">47</text>
+<rect x="465.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="505.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="552.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="592.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<text x="835" y="112" fill="#eff8ff" font-size="17" text-anchor="middle">Up to 8 peaks per spectrum</text>
+<text x="704.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Alone</text>
+<text x="791.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Crowded</text>
+<text x="878.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Keep 30</text>
+<text x="965.5" y="146" fill="#b2cbdc" font-size="14" text-anchor="middle">Final</text>
+<rect x="664.5" y="163" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="704.5" y="187" fill="#65e2ce" font-size="17" text-anchor="middle">165</text>
+<rect x="751.5" y="163" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="791.5" y="187" fill="#65e2ce" font-size="17" text-anchor="middle">18</text>
+<rect x="838.5" y="163" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="878.5" y="187" fill="#65e2ce" font-size="17" text-anchor="middle">2</text>
+<rect x="925.5" y="163" width="80" height="36" rx="5" fill="#453934"/>
+<text x="965.5" y="187" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<rect x="664.5" y="208" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="704.5" y="232" fill="#65e2ce" font-size="17" text-anchor="middle">274</text>
+<rect x="751.5" y="208" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="791.5" y="232" fill="#65e2ce" font-size="17" text-anchor="middle">32</text>
+<rect x="838.5" y="208" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="878.5" y="232" fill="#65e2ce" font-size="17" text-anchor="middle">2</text>
+<rect x="925.5" y="208" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="965.5" y="232" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="664.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="704.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">517</text>
+<rect x="751.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="791.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">188</text>
+<rect x="838.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="878.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">2</text>
+<rect x="925.5" y="253" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="965.5" y="277" fill="#65e2ce" font-size="17" text-anchor="middle">2</text>
+<rect x="664.5" y="308" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="704.5" y="332" fill="#65e2ce" font-size="17" text-anchor="middle">2623</text>
+<rect x="751.5" y="308" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="791.5" y="332" fill="#65e2ce" font-size="17" text-anchor="middle">1078</text>
+<rect x="838.5" y="308" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="878.5" y="332" fill="#65e2ce" font-size="17" text-anchor="middle">2</text>
+<rect x="925.5" y="308" width="80" height="36" rx="5" fill="#453934"/>
+<text x="965.5" y="332" fill="#ffc47c" font-size="17" text-anchor="middle">0</text>
+<rect x="664.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="704.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">2328</text>
+<rect x="751.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="791.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">975</text>
+<rect x="838.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="878.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="925.5" y="353" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="965.5" y="377" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="664.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="704.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">1742</text>
+<rect x="751.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="791.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">573</text>
+<rect x="838.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="878.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<rect x="925.5" y="398" width="80" height="36" rx="5" fill="#163e4d"/>
+<text x="965.5" y="422" fill="#65e2ce" font-size="17" text-anchor="middle">1</text>
+<text x="28" y="465" fill="#b2cbdc" font-size="15" text-anchor="start">Alone includes the recorded background. Crowded adds three drifting tones.</text>
+<text x="28" y="491" fill="#b2cbdc" font-size="15" text-anchor="start">Keep 30 spreads reports across frequencies. Final applies the simulated eight-spike limit.</text>
+<text x="28" y="518" fill="#b2cbdc" font-size="13" text-anchor="start">Radio Sky   /   SETI@home v8   •   Green Bank, 19 Sep 2016   •   Six injections on two simultaneous subbands</text>
+</g></svg>

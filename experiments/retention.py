@@ -24,14 +24,14 @@ def on_track(kind, values, target_hz=RATE/4):
             abs(float(values[b"detection_freq"]) - expected) < RATE / length)
 
 
-def diverse(frequencies, capacity=30, width=100):
+def diverse(frequencies, capacity=30, width=100, base=BASE):
     """Keep the earliest report in each new frequency interval, up to capacity."""
     # Equivalent to a bounded buffer keeping first-per-cell and evicting
     # the latest duplicate whenever a new cell needs a slot.
     seen = set()
     extra = []
     for index, frequency in enumerate(frequencies, 1):
-        cell = int((frequency - BASE) // width)
+        cell = int((frequency - base) // width)
         if cell not in seen:
             seen.add(cell)
             yield index
