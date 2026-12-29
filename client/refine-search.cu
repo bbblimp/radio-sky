@@ -147,9 +147,42 @@ void backup(TwoPass& device, std::vector<char2>& x, std::ostream& log, const std
     }
 }
 
+// F50. Measure once before either secondary pass overwrites the refined spectra.
+// Each device call ends in a synchronous host copy. Keep I/O outside the timers.
+void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
+              std::ostream& estimates, int i, double cut) {
+    using Clock = std::chrono::steady_clock;
+    auto elapsed = [](Clock::time_point start) {
+        return std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+    };
+    Winner first, a, b;
+    auto start = Clock::now();
+    device.run(x.data(), first);
+    save(log, i, "primary", first, elapsed(start));
+    if (first.refined.power <= cut) return;
+    Peak nearby[segments];
+    Positions loose{}, strict{};
+    start = Clock::now();
+    device.nearby(first, 96, nearby);
+    for (int s=0; s<segments; ++s) {
+        loose.add(s, nearby[s], 8);
+        strict.add(s, nearby[s], 12);
+    }
+    const double measure = elapsed(start);
+    start = Clock::now();
+    device.secondary(first, loose.count < 4 ? Mask::track : Mask::reach8, a, {}, loose);
+    const double time8 = elapsed(start);
+    start = Clock::now();
+    device.secondary(first, strict.count < 4 ? Mask::track : Mask::reach12, b, {}, strict);
+    const double time12 = elapsed(start);
+    estimates << i << ',' << loose.active << ',' << strict.active << ',' << measure << '\n';
+    save(log, i, "reach8", a, time8);
+    save(log, i, "reach12", b, time12);
+}
+
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             const std::string& root, const std::string& mode) {
-    const int noise_checks = (mode == "curves" || mode == "reserve") ? 0 : 4096;
+    const int noise_checks = (mode == "curves" || mode == "reserve" || mode == "transfer") ? 0 : 4096;
     const bool reach = mode == "reach" || mode == "reserve";
     const bool local = mode == "interruptions" || reach;
     const bool fit = local || mode == "fit";
@@ -160,6 +193,12 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
         throw std::runtime_error("Bad track settings");
     std::vector<unsigned char> packed(N/4);
     std::ofstream estimates;
+    if (mode == "transfer") {
+        estimates.exceptions(std::ios::badbit | std::ios::failbit);
+        estimates.open(root+"estimates.csv");
+        estimates.precision(10);
+        estimates << "id,active8,active12,ms\n";
+    }
     std::vector<Mask> masks{Mask::fixed, Mask::narrow, Mask::sweep, Mask::track};
     if (fit) {
         masks = {Mask::track, Mask::wide, Mask::fit};
@@ -187,6 +226,10 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             }
         } else {
             noise(gen,x);
+        }
+        if (mode == "transfer") {
+            transfer(device, x, log, estimates, i, cut);
+            continue;
         }
         Winner first, next;
         device.run(x.data(), first);
@@ -232,15 +275,15 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
         if (i%128 == 127) log.flush();
     }
     if (data.peek()!=EOF) throw std::runtime_error("Extra track inputs");
-    if (fit) estimates.close();
+    if (estimates.is_open()) estimates.close();
 }
 
 int main(int argc, char** argv) try {
     std::string mode = argc == 2 ? argv[1] : "";
     bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
-                  mode == "interruptions" || mode == "reach" || mode == "reserve";
+                  mode == "interruptions" || mode == "reach" || mode == "reserve" || mode == "transfer";
     if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
-        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach or reserve");
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve or transfer");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)

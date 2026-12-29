@@ -81,3 +81,37 @@ inverse nominal gate duration (about 37.5 original bins). Exclude
 paired control matches with the corresponding tolerance. Keep per-pair
 counts, alert rates, gains and losses. Never count a coarse match as a
 precise one. No inference of intentional transmission or archive rates.
+
+## F53 · Refine the clock phase around the winning peak
+
+In F51, 207 of the 369 alerts for persistent delayed carriers landed
+at clock offsets at frozen cuts. Test whether a better alignment of
+the phase window improves the frequency decision. Use the same pairs
+and blocks with new seeds 260530, 260531 and 53000 in place of 260510,
+260511 and 51000. Keep the F51 controls, coherent signals and one-visit
+case, plus the two lower-energy phase-reset cases. Do not increase
+the number of reports.
+
+Start at F51's joint quarter-bin winner. Compare it with local searches
+at offsets of −4 through +4 times the clock frequency, each with a
+further adjustment of −0.25, 0 or +0.25 original bins. Use the best
+of eight phase starts per visit as in F51, or 32 evenly spaced starts,
+always keeping the window one eighth of a cycle wide. Add the two
+visits' maximised powers at each common frequency. Include both a
+fine-phase search restricted to the original frequency neighbourhood
+and a fine-phase search including the clock offsets. Search without
+using the injected frequency or phase. Score with the same frozen and
+descriptive calibration budgets as F51, separately for every method.
+
+## F54 · Skip redundant GPU work
+
+F50 timed both secondary searches on every primary trigger. Both
+methods use the same measured peak in each qualifying segment and
+differ only in the power required to use it. When the active masks
+are identical or both fall back to the straight path, a second pass
+is redundant after the first declines. Its report threshold is higher.
+Run the same inputs through the actual shared decision with this
+shortcut, also omitting the second pass after acceptance by filter 8.
+Compare the selected reports against F50 for every trial. Count each
+branch, elapsed GPU search time and the corresponding time per hour
+of simulated workunits. This is a replay of the same data.
