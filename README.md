@@ -11,6 +11,39 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## New results from 15 Arecibo recordings
+
+We tested a question from the start of the project. **Could several weak
+carriers become recognisable if we looked for what they share?** We
+injected equal-energy signals into recorded backgrounds and measured
+how often each search found the correct centre frequency.
+
+| Signal | Single FFT peak | Search including FM and three-carrier patterns |
+| --- | ---: | ---: |
+| Ordinary tone | 53.02% | 31.15% |
+| Single FM carrier | 0.04% | 14.51% |
+| Three unmodulated carriers | 3.23% | 13.38% |
+| Three carriers with common FM | 0.005% | 5.32% |
+
+The expanded search gained FM sensitivity and lost ordinary tones on
+all ten evaluation streams. The five earlier streams set the thresholds.
+Unmodified blocks triggered at 1.06% and 0.90% respectively.
+[See the full comparison, including sidebands and failed cases](docs/modulation.md).
+
+Two related v8 tests help explain how signals disappear.
+
+- [Frequency grouping](docs/fg.md) retained all 15 test targets starting
+  18.25 Hz from a strong neighbour. At 8.25 Hz even some controls
+  matched. With disjoint frequency windows, just six survived.
+- [Pulse window planning](docs/pulse-window.md) exposed inconsistent
+  calculations when searching multiple beam crossings. An experimental
+  build recovered the half-second pulse in both selected failures at
+  four beams. The original one-beam configuration is unaffected by
+  this discrepancy.
+
+These are controlled tests of known injections. The number of missed
+sources in historical observations remains open.
+
 ## Where can a weak signal disappear?
 
 We tested a [standalone modification of the SETI@home v8 client](docs/lab.md).
@@ -121,7 +154,7 @@ fluctuations offer a way to check which channels went into each profile.
 | Can we reproduce a known astrophysical signal? | [Five matched Vela observations](docs/p595.md) | Confirm how the teaching files were generated. |
 | Can a long signal fall across workunit boundaries? | [Searches with unknown start times](docs/seams.md) | Test phase gaps and real interference. |
 | Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Trace historic deployment and downstream filters. |
-| What would a distant observer see of Earth's radio activity? | [Equal-energy bursts on recorded backgrounds](docs/fields.md) | Compare FM and related carriers at equal energy. |
+| What would a distant observer see of Earth's radio activity? | [Equal-energy bursts on recorded backgrounds](docs/fields.md) | [Vary the modulation rate and spacing independently](docs/modulation.md). |
 
 ## Run it yourself
 

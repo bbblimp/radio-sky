@@ -1,0 +1,21 @@
+source,case,beams,method,reports,pulses,matches,first30,spread,fft_lengths
+FG24857,crowd,1,stock,20949,0,0,0,0,
+FG24857,crowd,1,plan,20949,0,0,0,0,
+FG24857,pulse,1,stock,21120,2,2,2,2,128 256
+FG24857,pulse,1,plan,21120,2,2,2,2,128 256
+FG53024,crowd,1,stock,20955,0,0,0,0,
+FG53024,crowd,1,plan,20955,0,0,0,0,
+FG53024,crowd,4,stock,20961,0,0,0,0,
+FG53024,crowd,4,plan,20961,0,0,0,0,
+FG53024,pulse,1,stock,21113,0,0,0,0,
+FG53024,pulse,1,plan,21113,0,0,0,0,
+FG53024,pulse,4,stock,21124,0,0,0,0,
+FG53024,pulse,4,plan,21143,19,15,14,9,128 256 512
+FG76516,crowd,1,stock,20939,0,0,0,0,
+FG76516,crowd,1,plan,20939,0,0,0,0,
+FG76516,crowd,4,stock,20944,0,0,0,0,
+FG76516,crowd,4,plan,20944,0,0,0,0,
+FG76516,pulse,1,stock,21134,0,0,0,0,
+FG76516,pulse,1,plan,21134,0,0,0,0,
+FG76516,pulse,4,stock,21152,0,0,0,0,
+FG76516,pulse,4,plan,21157,5,4,4,2,128 256

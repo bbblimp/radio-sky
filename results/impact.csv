@@ -14,3 +14,48 @@ F10,with vs without steady tone,selected injections,6,6,2,4,0,4,66.667,unestimat
 F11,first30 vs spread,selected injections,36,36,1,35,0,35,97.222,unestimated
 F11,near grouped vs spread,selected injections,18,6,1,5,0,5,27.778,unestimated
 F11,wide grouped vs spread,selected injections,18,0,0,0,0,0,0.0,unestimated
+F14,close close first vs grouped,FG injections with paired control,15,15,6,9,0,9,60.0,unestimated
+F14,close close first vs spread,FG injections with paired control,15,15,6,9,0,9,60.0,unestimated
+F14,close close first vs shift8.5,FG injections with paired control,15,15,13,2,0,2,13.333,unestimated
+F14,close close first vs shift50,FG injections with paired control,15,15,6,9,0,9,60.0,unestimated
+F14,close resolved_close first vs grouped,FG injections with paired control,15,15,9,6,0,6,40.0,unestimated
+F14,close resolved_close first vs spread,FG injections with paired control,15,15,9,6,0,6,40.0,unestimated
+F14,close resolved_close first vs shift8.5,FG injections with paired control,15,15,15,0,0,0,0.0,unestimated
+F14,close resolved_close first vs shift50,FG injections with paired control,15,15,9,6,0,6,40.0,unestimated
+F14,near near first vs grouped,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,near near first vs spread,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,near near first vs shift8.5,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,near near first vs shift50,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,mixed near first vs grouped,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,mixed near first vs spread,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,mixed near first vs shift8.5,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,mixed near first vs shift50,FG injections with paired control,15,15,0,15,0,15,100.0,unestimated
+F14,pulse clock first vs grouped,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,pulse clock first vs spread,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,pulse clock first vs shift8.5,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,pulse clock first vs shift50,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,mixed clock first vs grouped,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,mixed clock first vs spread,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,mixed clock first vs shift8.5,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F14,mixed clock first vs shift50,FG injections with paired control,15,2,2,0,0,0,0.0,unestimated
+F15,tone centre fft vs expanded,Gaussian injections,20000,2058,5802,2,3746,-3744,-18.72,unestimated
+F15,fm centre fft vs expanded,Gaussian injections,20000,19979,12353,7637,11,7626,38.13,unestimated
+F15,triple centre fft vs expanded,Gaussian injections,20000,17649,9422,8562,335,8227,41.135,unestimated
+F15,common centre fft vs expanded,Gaussian injections,20000,19995,14845,5152,2,5150,25.75,unestimated
+F15,offgrid centre fft vs expanded,Gaussian injections,20000,19990,19000,999,9,990,4.95,unestimated
+F15,mismatch centre fft vs expanded,Gaussian injections,20000,19996,19968,29,1,28,0.14,unestimated
+F16,tone centre fft vs expanded,FG sign blocks,40960,19244,28199,30,8985,-8955,-21.863,unestimated
+F16,tone centre fft vs weighted,FG sign blocks,40960,19244,22993,144,3893,-3749,-9.153,unestimated
+F16,fm centre fft vs expanded,FG sign blocks,40960,40944,35015,5940,11,5929,14.475,unestimated
+F16,fm centre fft vs weighted,FG sign blocks,40960,40944,37106,3846,8,3838,9.37,unestimated
+F16,triple centre fft vs expanded,FG sign blocks,40960,39637,35481,4648,492,4156,10.146,unestimated
+F16,triple centre fft vs weighted,FG sign blocks,40960,39637,37529,2511,403,2108,5.146,unestimated
+F16,common centre fft vs expanded,FG sign blocks,40960,40958,38779,2180,1,2179,5.32,unestimated
+F16,common centre fft vs weighted,FG sign blocks,40960,40958,39647,1312,1,1311,3.201,unestimated
+F16,offgrid centre fft vs expanded,FG sign blocks,40960,40955,40669,291,5,286,0.698,unestimated
+F16,offgrid centre fft vs weighted,FG sign blocks,40960,40955,39829,1129,3,1126,2.749,unestimated
+F16,mismatch centre fft vs expanded,FG sign blocks,40960,40951,40935,23,7,16,0.039,unestimated
+F16,mismatch centre fft vs weighted,FG sign blocks,40960,40951,40935,23,7,16,0.039,unestimated
+F17,four beams 0.5 s stock vs plan,selected injections,2,2,0,2,0,2,100.0,unestimated
+F17,four beams 0.425 s stock vs plan,selected injections,2,2,0,2,0,2,100.0,unestimated
+F17,four beams 0.8 s stock vs plan,selected injections,2,2,2,0,0,0,0.0,unestimated

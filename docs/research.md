@@ -77,6 +77,11 @@ a documented baseband example from [Breakthrough Listen](https://breakthroughini
 Keep documented design trade-offs separate from verified implementation bugs.
 Require a minimal reproducer for any claimed defect.
 
+The [FG follow-up](fg.md) tests new recording dates, close neighbours
+and missed [pulse windows](pulse-window.md). The [modulation tests](modulation.md)
+now cover equal-energy tones, sinusoidal FM, three carriers, off-grid
+frequencies and mismatched patterns on Gaussian and sign-quantised data.
+
 ## Signals worth testing
 
 - **Astrophysics.** Include dispersed pulses, periodic trains, variable sources,

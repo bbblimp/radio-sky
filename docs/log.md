@@ -100,16 +100,36 @@ transfers, the largest transform ran 5.78 times as fast on the RTX 4060.
 The shortest transforms favoured the CPU. We will test keeping samples on
 the GPU across drift trials before estimating a full search speedup.
 
+## 2026-12-29 · Frequency grouping, shared modulation and pulse windows
+
+We recorded the [FG client plan](fg-protocol.md) in commit `2a22a36`.
+All 180 runs finished. We verified the 90 stock and lab pairs, reproduced
+the native lists, and processed the same reports at alternate group
+origins. A close neighbour also passed the track rule on control inputs,
+so [F14](fg.md) retains the initial result and a later resolution check.
+
+The [FM simulation plan](modulation-protocol.md) preceded F15. After seeing
+the off-grid and ordinary-tone losses we specified a [separate evaluation
+on sign samples](fg-modulation-protocol.md) with two fixed searches and
+a weighted variant. Both [experiments](modulation.md) regenerated exactly.
+
+Two missed pulse trains led to [28 additional client runs](pulse-window.md).
+Changing only the angle exposed a time-window constraint. A second
+comparison isolated the planning calculation at four beams. The stock
+v8 executable and vendor checkout remain intact. The two 0.8 s trials
+remain failures. We used Python 3.10.12 and NumPy 1.21.5. The generators and archive
+digest cover the unsuccessful cases as well as the recoveries. No observatory has been contacted.
+
 ### Next work, in order
 
-1. Test the fixed rules on new epochs and group boundaries, including
-   pulse losses, negative controls and false alarms per observing hour.
-   Request a documented sampling frame before scaling to the survey.
-2. Trace deployed client and server versions, ingestion and RFI decisions.
-   Check the last samples of unrelated workunits with independent provenance.
-3. Compare repeated observations of a field under changing interference.
-   Include a known pulsar with an independent timing solution.
-4. Profile the whole search and compare the GPU and CPU outputs. Test FM
-   and related carriers at equal energy, with frequency offsets and phase gaps.
+1. Find which deployed workunits used pulse windows longer than one
+   crossing. Test the planner on new backgrounds with a moving beam
+   envelope. Vary period and frequency independently around the misses.
+2. Preserve the ordinary tone branch while calibrating shared-pattern
+   searches. Require persistence on new sky observations. Evaluate
+   candidate load and chance agreement at substantially lower trigger rates.
+3. Trace the server and RFI filters. Obtain a sampling frame before making
+   an archive estimate. Compare repeated visits to the same sky and band.
+4. Profile the complete search, including GPU-resident drift trials.
 5. Resolve how PULSE@Parkes grouped and timed the profiles. The
    [Parkes question](parkes-question.md) is still unsent.

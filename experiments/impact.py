@@ -65,6 +65,39 @@ def comparisons():
         yield paired("F11", f"{band} grouped vs spread", [(r["grouped"], r["spread"])
                      for r in offsets if r["band"] == band])
 
+    client = load("fg-comparisons")
+    indexed = {(r["case"], r["metric"], r["mode"]): r for r in client}
+    for r in client:
+        if r["mode"] not in ("grouped", "spread", "shift8.5", "shift50"):
+            continue
+        case, metric = r["case"], r["metric"]
+        baseline = indexed[case, metric, "first"]
+        yield row("F14", f"{case} {metric} first vs {r['mode']}", "FG injections with paired control",
+                  int(r["n"]), int(baseline["positive_only"]), int(r["positive_only"]),
+                  int(r["gain_vs_first"]), int(r["loss_vs_first"]))
+    for finding, file, population in (("F15", "modulation", "Gaussian injections"),
+                                      ("F16", "fg-modulation-summary", "FG sign blocks")):
+        outcomes = load(file)
+        fft = {r["case"]: r for r in outcomes if r["method"] == "fft"}
+        for r in outcomes:
+            if r["method"] == "fft" or r["case"] in ("noise", "original"):
+                continue
+            case = r["case"]
+            yield row(finding, f"{case} centre fft vs {r['method']}", population,
+                      int(r.get("trials") or r["n"]), int(fft[case]["centres"]), int(r["centres"]),
+                      int(r["gained_centres"]), int(r["lost_centres"]))
+
+    plan = {(r["source"], r["method"]): r for r in load("pulse-plan")
+            if r["case"] == "pulse" and r["beams"] == "4"}
+    yield paired("F17", "four beams 0.5 s stock vs plan",
+                 [(plan[k, "stock"]["first30"], plan[k, "plan"]["first30"])
+                  for k, method in plan if method == "stock"])
+    trials = {(r["source"], r["period_s"], r["method"]): r for r in load("pulse-challenge")}
+    for period in ("0.425", "0.8"):
+        yield paired("F17", f"four beams {period} s stock vs plan",
+                     [(trials[k, p, "stock"]["first30"], trials[k, p, "plan"]["first30"])
+                      for k, p, method in trials if p == period and method == "stock"])
+
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")

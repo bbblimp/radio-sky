@@ -129,11 +129,11 @@ class Recording:
                 + data + b"</data>\n</workunit>\n")
 
 
-def execute(folder, unit):
+def execute(folder, unit, client=CLIENT):
     folder.mkdir(parents=True, exist_ok=False)
     (folder/"work_unit.sah").write_bytes(unit)
     subprocess.run(["/usr/bin/time", "-o", "cost.csv", "-f", "%e,%U,%S,%M",
-                    CLIENT, "-standalone", "-v", "0"], cwd=folder, timeout=300, check=True)
+                    client, "-standalone", "-v", "0"], cwd=folder, timeout=300, check=True)
     if (folder/"boinc_finish_called").read_text().strip() != "0":
         raise ValueError(f"Client failed in {folder}")
     print(folder, file=sys.stderr, flush=True)

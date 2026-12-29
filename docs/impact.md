@@ -31,6 +31,22 @@ specifies the denominator or alternative sampling procedure for every
 finding, including audits that do not yet measure target recovery.
 Never add overlapping effects from different rows.
 
+## Reading the follow-up comparisons
+
+- [F14](fg.md) counts positive-only pairs. A miss in this table includes
+  an ambiguous match on both the injected recording and its control. The
+  disjoint-window check was added after seeing the controls. The original
+  [paired scores](../results/fg-comparisons.csv) retain all four outcomes.
+- [F15 and F16](modulation.md) count correct centres at separately
+  calibrated thresholds. In 40,960 sign blocks, the expanded single-FM
+  comparison gained 5,940 and lost 11. On the ordinary tone it gained
+  30 and lost 8,985. Blocks recur across tests. The exposure is ten
+  evaluation streams over nine dates, with five other streams used for
+  calibration. F14 and F16 draw on the same 15 recordings.
+- [F17](pulse-window.md) compares the first 30 reports at four beam
+  crossings. The two deliberately selected workunits originally used
+  one crossing. No historical prevalence can be inferred from them.
+
 ## A first archive sample for workunit comparisons
 
 [SETI@home Table 5](https://arxiv.org/html/2506.14737v1) lists **7,691,384**
