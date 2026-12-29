@@ -42,7 +42,7 @@ The figure traces six earlier cases that motivated the new test.
 [![Matching reports through each selection step](results/field-stages.svg)](docs/fields.md)
 
 [Findings and individual tests](docs/findings.md) · [Recorded backgrounds](docs/fields.md)
-· [Voyager end samples](docs/voyager-tail.md) · [Rust, CUDA and OpenACC](docs/compute.md)
+· [Voyager end samples](docs/voyager-tail.md) · [RTX 4060 benchmark and implementation options](docs/compute.md)
 
 ## Could a pulsar hide a signal? Would another pass help?
 

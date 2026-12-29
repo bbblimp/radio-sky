@@ -28,6 +28,7 @@ replay. Neither the test suite nor the impact summary downloads data.
 | [F10 · revisits](../tests/findings/test_f10_revisits.py) | [Removing an added interferer](clock.md) restores four of six targets. A model explores lasting interference. | Draw sky and frequency cells, trace all eligible visits together, count never recovered and recovered twice. |
 | [F11 · v8 experiment](../tests/findings/test_f11_client.py) | [Native selector](lab.md) matches 40 offline lists. Spread retains 35/36 new placements after counts. | Compare the two binaries with identical search settings on fresh groups. Include losses of other report types. |
 | [F12 · impact](../tests/findings/test_f12_impact.py) | [Paired scoring and sampling](impact.md) reject incomplete draws and track gains and losses. | Method check. No physical loss count applies. |
+| [F13 · FFT benchmark](../tests/findings/test_f13_fft.py) | [Five RTX 4060 runs](compute.md) agree on peak locations. Transfers reverse the speed advantage for the shortest transforms. | Timing and numerical check. Evaluate changed rankings and recoveries on matched workunits before estimating any effect on detections. |
 
 The [standalone C++ selector test](../tests/test_retention.cpp) also checks
 the cap, spike reservation, ordering and malformed input. See [build commands](lab.md#reproduce).

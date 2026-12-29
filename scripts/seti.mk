@@ -37,6 +37,11 @@ out/lab/radio-sky: $(filter-out $(lab_original),$(objects)) $(lab_objects)
 -include $(lab_objects:.o=.d)
 
 # Optional standalone microbenchmark. Requires the CUDA toolkit even for --cpu-only.
-out/fft-probe: scripts/fft-probe.cpp
+# Prefer a complete local toolkit over older distribution libraries.
+CUDA_HOME ?= $(if $(wildcard /usr/local/cuda/lib64/libcufft.so),/usr/local/cuda)
+ifneq ($(strip $(CUDA_HOME)),)
+probe_cuda := -I$(CUDA_HOME)/include -L$(CUDA_HOME)/lib64 -Wl,-rpath,$(CUDA_HOME)/lib64
+endif
+out/fft-probe: scripts/fft-probe.cpp scripts/seti.mk
 	mkdir -p out
-	$(CXX) -std=c++11 -O2 -Wall -I$(SYS)/include $< $(LIB)/libfftw3f.a -lcufft -lcudart -lm -o $@
+	$(CXX) -std=c++11 -O2 -Wall -I$(SYS)/include $(probe_cuda) $< $(LIB)/libfftw3f.a -lcufft -lcudart -lm -o $@

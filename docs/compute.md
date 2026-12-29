@@ -1,44 +1,68 @@
 # Would Rust, CUDA or OpenACC help?
 
-**Keep the reproducible v8 build as the reference. Start with a batched FFT
-comparison and a profile of the complete search.** The [baseline](client.md)
+**The RTX 4060 helped most when the samples stayed on the card.** The [baseline](client.md)
 already uses C++, SSE and single-precision FFTW. The [new selector](lab.md)
 reduces output size while still doing the drift search. Its CPU time was
 similar to that of a completed stock run. It still constructs XML for every
 report. Measure chirp correction, transforms, power and peak selection,
 periodic searches, reporting and I/O separately before choosing a rewrite.
 
-## A comparison the desktop can run
+## F13 · FFTW and cuFFT on the same desktop
 
-After the [stock build](client.md), with the CUDA toolkit development headers
-and libraries on the compiler's search path, run from the repository root
+On 29 December 2026 we compared an AMD Ryzen 5 7600 using one CPU thread
+with an NVIDIA GeForce RTX 4060 (8,188 MiB). Each row processes the same
+1,048,576 complex samples. The batch column counts independent transforms
+per call. All times are milliseconds per batch.
+
+| FFT length | Batch | CPU | GPU resident | GPU round trip | Speedup resident | Speedup round trip |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 512 | 0.707 | 0.0253 | 1.389 | 27.95× | 0.51× |
+| 8,192 | 128 | 2.020 | 0.0292 | 1.391 | 69.26× | 1.45× |
+| 65,536 | 16 | 3.015 | 0.0604 | 1.422 | 49.95× | 2.12× |
+| 1,048,576 | 1 | 8.356 | 0.0907 | 1.445 | 92.12× | 5.78× |
+
+The [five runs](../results/fft-4060.csv) each record the median of 15
+warm calls per method after one warm-up, excluding plan creation. The
+table takes the median across those five measurements for each column.
+Speedup divides CPU time by GPU time before rounding. The CPU uses
+FFTW's estimate planner. Resident time includes device synchronisation.
+Round trip includes uploading 8 MiB and downloading 8 MiB each call.
+
+For 512 short transforms the CPU finished in about half the time of a
+GPU round trip. Keeping the inputs and outputs on the GPU reversed that
+result. The next useful comparison is to upload each workunit once,
+try several drift rates and return just the candidate peaks. These
+numbers describe an isolated FFT operation. A complete v8 timing and
+a comparison with all CPU cores remain open.
+
+The [probe](../scripts/fft-probe.cpp) generates an on-bin carrier and a
+weaker off-bin neighbour in every segment. Both backends perform forward
+single-precision transforms. All 3,285 segment checks across the five runs
+found the expected peak on both backends. The maximum relative L2 error
+across the 20 batch comparisons was 2.808 × 10⁻⁷, below the 10⁻⁵ limit.
+These are repeated deterministic inputs. Faint signals near a threshold
+and tied ranks need separate tests.
+
+## Reproduce
+
+The [stock build](client.md) supplies FFTW 3.3.8. We used Ubuntu 22.04,
+g++ 11.4.0, CUDA runtime 12.6.77, cuFFT 11.3.0.4 and driver 580.196.07.
+The first build linked to CUDA 11.5 and cuFFT 10.6, which returned
+`CUFFT_INTERNAL_ERROR` on this machine. Rebuilding the unchanged probe
+with the installed CUDA 12.6 toolkit succeeded. The optional probe target
+prefers `/usr/local/cuda` when available. Override `CUDA_HOME` to select a
+toolkit and use `-B` to rebuild after switching.
 
 ```sh
-make -f scripts/seti.mk out/fft-probe
+make -B -f scripts/seti.mk CUDA_HOME=/usr/local/cuda-12.6 out/fft-probe
 out/fft-probe --cpu-only
 out/fft-probe > out/fft-comparison.csv
 ```
 
-The [probe](../scripts/fft-probe.cpp) uses 1,048,576 synthetic complex samples
-per batch. Every segment has an on-bin carrier and a weaker off-bin neighbour.
-Both backends run forward single-precision transforms. We check the strongest
-bin in **every** segment and require relative L2 error below 0.00001 across
-the GPU and CPU spectra. Exit status must be zero before using the CSV.
-
-The times are medians of 15 warm runs, excluding plan creation. The CPU
-column measures single-threaded FFTW with the estimate planner. The GPU
-columns measure execution with inputs already resident, including a device
-synchronisation, and a separate run including both host transfers.
-This isolates one operation. It omits the rest of the detector.
-
-A desktop `nvidia-smi` query confirmed a GeForce RTX 4060 with 8,188 MiB
-and driver 580.196.07. The benchmark compiled against CUDA 11.5. Its
-execution environment allowed the hardware query separately but exposed
-no NVIDIA device files to the benchmark itself. CUDA initialisation
-returned `CUDA_ERROR_NO_DEVICE`. CPU peak checks passed at all four lengths.
-Run the comparison from a desktop terminal with access to that device.
-**GPU correctness and speed remain unmeasured.** Record the device, driver,
-toolkit, cuFFT, CPU, FFTW and compiler versions with a successful run.
+Run the last command five times with distinct output filenames to repeat
+the study. Check for a zero exit status each time. The committed CSV adds
+a run number to each row. The [offline test](../tests/findings/test_f13_fft.py)
+checks this evidence without requiring a GPU.
 
 ## Implementation choices
 

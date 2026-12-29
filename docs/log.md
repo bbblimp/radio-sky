@@ -86,13 +86,19 @@ The [standalone v8 experiment](lab.md) matched the offline selector on
 count check. We kept the one remaining miss as a regression case.
 The [pulse and timing experiments](clock.md) separate report crowding,
 detectability during a bright pulse and the cost of adding a phase search.
-Return visits are still modelled. The [compute comparison](compute.md)
-now includes a compiled FFT probe with CPU checks. The device was not
-visible inside the project session.
+Return visits are still modelled.
 
 The [finding register](findings.md) links each result to a test. The
 [impact analysis](impact.md) records both directions of change and defines
 a draw of 20,000 groups. We have no complete manifest or archive estimate.
+
+## 2026-12-29 · Desktop GPU benchmark
+
+After gaining device access, we rebuilt the same FFT probe with CUDA 12.6
+and ran [five comparisons](compute.md). All peak checks passed. Including
+transfers, the largest transform ran 5.78 times as fast on the RTX 4060.
+The shortest transforms favoured the CPU. We will test keeping samples on
+the GPU across drift trials before estimating a full search speedup.
 
 ### Next work, in order
 
