@@ -73,6 +73,14 @@ compared with 4.453 ms for six CPU threads. The CPU and GPU agreed with
 the reference on all 114,688 blocks. The historical client's drift trials
 and pulse folding are separate workloads.
 
+## F27 · Batched drift correction
+
+The [21-rate benchmark](drift.md) runs 336 long transforms per workunit
+after phase correction and returns a peak per drift trial. Including
+transfers it took 5.272 ms on the GPU and 24.307 ms with six CPU threads.
+The setup includes a reusable 168 MiB phase table. The subsequent local
+refinement has a separate CPU implementation.
+
 ## Implementation choices
 
 | Route | First experiment | What would justify continuing? |

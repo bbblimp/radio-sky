@@ -21,7 +21,7 @@ ORIGINS = (0, 8.5)
 PAIRS = (("close", "crowd"), ("near", "crowd"), ("mixed", "pulse"), ("present", "absent"))
 
 
-def select(source, records):
+def select(source, records, include_full=False):
     lines = [str(source.base).encode()]
     kinds, values = [], []
     for r in records:
@@ -48,6 +48,9 @@ def select(source, records):
             primary = [records[i] for i in ids]
         kept = [j-1 for j in count_filter((i+1 for i in ids), kinds)]
         choices[key] = ([(kinds[i], values[i]) for i in ids], [(kinds[i], values[i]) for i in kept])
+    if include_full:
+        full = list(zip(kinds, values))
+        choices[0, "full"] = (full, full)
     return choices, primary
 
 

@@ -23,9 +23,9 @@ def row(finding, comparison, kind, n, earlier, later, gain, loss):
             round((gain-loss)*100/n, 3), "unestimated")
 
 
-def paired(finding, name, pairs):
+def paired(finding, name, pairs, population="selected injections"):
     changes = [(int(a) > 0, int(b) > 0) for a, b in pairs]
-    return row(finding, name, "selected injections", len(changes),
+    return row(finding, name, population, len(changes),
                sum(a for a,b in changes), sum(b for a,b in changes),
                sum(b and not a for a,b in changes), sum(a and not b for a,b in changes))
 
@@ -123,6 +123,78 @@ def comparisons():
                     finding = "F22" if mode == "merged" or sample == "PG" else "F20"
                     yield paired(finding, f"{sample} {case} origin {origin} spread vs {mode}",
                                  [(hits[s,c,k], hits[s,c,mode]) for s,c,k in hits if k == "spread"])
+
+    yield from follow_up()
+
+
+def follow_up():
+    # F23 and F24 use the same eight-block groups for all methods.
+    table = {}
+    for r in load("persistence"):
+        if r["case"] != "original":
+            table.setdefault((r["set"], r["case"], r["method"]), []).append(r)
+    for (sample, case, mode), group in table.items():
+        bank, rule = mode.split("_")
+        refs = []
+        if bank == "wide":
+            refs.append(("F23", "fixed_"+rule, "fixed"))
+        if rule != "peak" and bank != "split":
+            refs.append(("F24", bank+"_peak", "peak"))
+        if mode == "split_sum":
+            refs.append(("F24", "plain_sum", "plain"))
+        for finding, base, field in refs:
+            before = table[sample, case, base]
+            if [r["source"] for r in before] != [r["source"] for r in group]:
+                raise ValueError("Unpaired recording")
+            yield row(finding, f"{sample} {case} {base} vs {mode}", "eight-block injections",
+                      sum(int(r["n"]) for r in group), sum(int(r["positive_only"]) for r in before),
+                      sum(int(r["positive_only"]) for r in group),
+                      sum(int(r["gain_"+field]) for r in group),
+                      sum(int(r["loss_"+field]) for r in group))
+
+    drift = load("drift-filter")
+    for sample in ("FG", "PG"):
+        for mode in ("full", "spread", "overlap", "merged"):
+            yield paired("F25", f"{sample} {mode} before vs after drift filter",
+                         [(r["before_positive"], r["after_positive"]) for r in drift
+                          if r["source"].startswith(sample) and r["method"] == mode])
+
+    visits = {}
+    for r in load("vela-returns"):
+        if r["reference"] == "0":
+            visits.setdefault(r["date"], {})[r["mhz"]] = int(r["detected"])
+    dates = sorted(visits)
+    july = visits[dates[0]]
+    for date in dates[1:]:
+        yield paired("F26", f"July vs {date}", [(july[k], visits[date][k]) for k in july],
+                     "Vela channels")
+    yield paired("F26", "July vs any of five dates",
+                 [(july[k], max(v[k] for v in visits.values())) for k in july], "Vela channels")
+
+    for case in ("zero", "slow", "fast", "offgrid", "new"):
+        def success(r, method):
+            return int(r[method+"_hit"]) and not int(r[method+"_absent"])
+        yield paired("F28", f"{case} coarse vs refined",
+                     [(success(r, "coarse"), success(r, "fine")) for r in load("refine-drift")
+                      if r["case"].startswith(case)], "drift localisations")
+
+    budget = load("combined-budget")
+    combined = {(r["set"], r["case"]): int(r["positive_only"]) for r in budget if r["method"] == "four"}
+    for r in budget:
+        if r["method"] == "four":
+            continue
+        label, case = r["set"], r["case"]
+        yield row("F29", f"{label} {case} {r['method']} vs four", "eight-block injections",
+                  int(r["n"]), int(r["positive_only"]), combined[label, case],
+                  int(r["gain_to_four"]), int(r["loss_to_four"]))
+
+    edges = {(r["date"], r["band"], r["edge"], r["steps_in"]): r["detected"]
+             for r in load("subband-edges")}
+    for side in ("low", "high"):
+        for steps in ("1", "8"):
+            yield paired("F30", f"{side} edge vs {steps} MHz in",
+                         [(v, edges[d,b,e,steps]) for (d,b,e,s), v in edges.items()
+                          if e == side and s == "0"], "Vela subband visits")
 
 
 if __name__ == "__main__":

@@ -49,6 +49,10 @@ Even without the cap two aligned targets remained missing. Changing report
 order cannot recover a peak the detector never reported. Three noise
 seeds demonstrate the mechanism but are too few for a sensitivity curve.
 
+The [later F25 test](drift.md) isolates one published interference rule
+on a separate set of continuous-tone injections. The [Vela return visits](returns.md)
+test repeated recovery of a real pulse profile.
+
 ## F09 · Could using the clock help?
 
 This is a separate Python simulation. We assume perfectly matched carrier

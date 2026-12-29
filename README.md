@@ -11,6 +11,39 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## What did a return visit reveal?
+
+We followed the known Vela pulsar across five Parkes observations.
+Of 511 frequency channels, 13 failed our pulse profile test in July.
+**Eight of those 13 passed on a later visit.** Five passed on at least
+two later visits.
+
+[![Vela profile matches across five dates at Parkes](results/vela-returns.svg)](docs/returns.md)
+
+Four of the five persistent misses fell at the upper edges of successive
+128 MHz receiver subbands. We checked the other 21 subbands on the same
+dates. The uppermost channel matched in 5 of 105 comparisons, rising to
+21 one channel inward and 42 eight channels inward. [See the controls,
+instrument context and open question for Parkes](docs/returns.md).
+
+## Which search should get a place on the candidate list?
+
+- **Unfamiliar modulation.** When both rate and spacing changed, a wider
+  search located 201 of 7,168 injected signals versus 14 for the fixed
+  models at equal control load. For the original pattern, the fixed
+  models won by a wide margin. [Why we kept a separate search for
+  bursts](docs/persistence.md).
+- **Drifting signals.** A second pass around the strongest trial raised
+  correct localisations from 17 to 31 on 32 new placements. Background
+  peaks rose too. The RTX 4060 ran the initial search 4.61 times as
+  fast as six CPU threads. [The fine search ran separately on the CPU](docs/drift.md).
+- **Interference.** One published filter removed 12,690 reports matching
+  27 weak injected targets. All 27 still had a match in the completed
+  searches. [Trace the individual reports and targets](docs/drift.md).
+
+[30 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [What we fixed before testing](docs/persistence-protocol.md)
+
 ## Can we add an FM search without losing ordinary tones?
 
 We kept the ordinary Fourier peak and allowed one more candidate for a
@@ -184,10 +217,10 @@ fluctuations offer a way to check which channels went into each profile.
 
 | Question | Progress | Next step |
 | --- | --- | --- |
-| Can we reproduce a known astrophysical signal? | [Five matched Vela observations](docs/p595.md) | Confirm how the teaching files were generated. |
+| Can we reproduce a known astrophysical signal? | [Five visits to Vela](docs/returns.md) | Confirm edge handling and how the teaching files were generated. |
 | Can a long signal fall across workunit boundaries? | [Searches with unknown start times](docs/seams.md) | Test phase gaps and real interference. |
 | Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Trace historic deployment and downstream filters. |
-| What would a distant observer see of Earth's radio activity? | [Equal-energy bursts on recorded backgrounds](docs/fields.md) | [Vary the modulation rate and spacing independently](docs/modulation.md). |
+| What would a distant observer see of Earth's radio activity? | [Equal-energy bursts on recorded backgrounds](docs/fields.md) | Compare [fixed and wider searches](docs/persistence.md) on new observations. |
 
 ## Run it yourself
 

@@ -27,4 +27,10 @@ Is that grouping consistent with the conversion used for the student files,
 or is there a better reference for interpreting their axes? A link to a
 description of the conversion would be very helpful.
 
+Did the conversion mask or downweight any of the outer 1 MHz channels
+at the 128 MHz subband edges? In a separate check of the same observations,
+the pulse profiles at 1,343.5 and 1,471.5 MHz consistently fell below my
+correlation or timing criteria. Any guidance on interpreting the edge
+channels would help me choose appropriate weights.
+
 Thank you for your time.

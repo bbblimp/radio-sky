@@ -140,16 +140,35 @@ The [configuration audit](pulse-window.md) found only one-beam examples.
 The [discussion draft](review-brief.md) asks for aggregate settings.
 Neither that draft nor the Parkes question has been sent.
 
+## 2026-12-29 · Persistence, revisits and drift
+
+The [design](persistence-protocol.md) was recorded at `1a1e3d3` for
+F23–F27. The wider models helped on changed modulation rates. Keeping
+a strong single block matters for bursts. After seeing those trade-offs
+we fixed the [four-way budget and new durations](persistence.md) at
+`fa99582`. Neither allocation won in every case.
+
+We checked a [published slow-drift rule](drift.md) on the prior paired
+reports. We then measured a standalone 21-rate search on six CPU threads
+and the RTX 4060. All four halfway trials missed the correct bin. We
+specified a narrower second pass and new placements at `2a202ae` and
+recovered 31/32. All four control maxima also increased.
+
+[The five Parkes visits](returns.md) revealed a pattern among persistent
+failures at subband edges. We excluded the original subbands from the
+follow-up at `1ac124e`. The other 21 subbands showed a drop towards
+the edges. The [Parkes draft](parkes-question.md) now asks about channel
+weights. No external messages were sent.
+
 ### Next work, in order
 
-1. Compare the two-candidate search at matched review load, including
-   persistence across blocks, independent changes in modulation rate and
-   spacing, and tests on fresh recordings. Measure chance coincidences.
-2. Establish whether any production pulse windows exceeded one crossing.
-   Test a moving beam envelope and vary period and frequency independently
-   around the misses. Keep the ordinary one-beam limit separate.
-3. Trace the server and RFI filters. Obtain a sampling frame before making
-   an archive estimate. Compare repeated visits to the same sky and band.
-4. Profile the complete search, including GPU-resident drift trials.
-5. Resolve how PULSE@Parkes grouped and timed the profiles. The
-   [Parkes question](parkes-question.md) is still unsent.
+1. Repeat the Vela edge comparison on other dates and a second bright
+   pulsar. Check metadata, time on source, filtering and channel weights.
+2. Calibrate the coarse and refined drift searches on independent
+   backgrounds at matched false-alarm load. Test an unrelated stronger
+   neighbour and moving beam response. Profile the second pass on GPU.
+3. Test the reporting budgets on fresh recordings, including frequency
+   patterns outside the bank. Keep burst and continuous outcomes separate.
+4. Trace the remaining interference filters and repeat-visit grouping.
+   Seek a sampling frame and confirmation of deployed pulse settings
+   before estimating archive losses.

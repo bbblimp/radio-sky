@@ -61,6 +61,23 @@ Never add overlapping effects from different rows.
   placements each. At origin zero, merging reduced PG misses from five
   to three with three gains and one loss. Changing the origin gave one
   gain and one loss. Treat placements as repeated measures.
+- [F23, F24 and F29](persistence.md) count positive-only matches per
+  eight-block injection. `frozen` fixes the cuts using five other streams.
+  `equal` uses the evaluation controls to match review load, before
+  duplicate removal. `reference` uses the reserved benchmark separately.
+  These are alternative views of overlapping data.
+- [F25](drift.md) scores a target once after a published drift rule.
+  Losing 12,690 reports did not cost a final target match in 27 completed
+  searches. Earlier report limits had already removed some targets.
+- [F26 and F30](returns.md) measure profile matches in real Vela channels.
+  The union of visits can only increase coverage. Each separate date
+  can gain and lose channels. Edge comparisons change frequency. Neither
+  study counts distinct sources or estimates the Arecibo population.
+- [F27 and F28](drift.md) measure peak agreement and then localisation.
+  All three implementations agreed on the 420 trial bins. The paired
+  F28 comparison counts correct strongest peaks on 32 new placements
+  across four recordings, plus the original 16 cases separately.
+  The algorithm always produces a peak. There is no alarm threshold.
 
 ## A first archive sample for workunit comparisons
 
