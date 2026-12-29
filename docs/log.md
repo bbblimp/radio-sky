@@ -218,16 +218,33 @@ filters, retaining the continuous matches from both. We then traced
 which burst segments each mask excluded at a fixed peak. Reusing the
 benchmarks limits generalisation. No enquiry has been sent.
 
+## 2026-12-30 · Testing six additional workunits
+
+The [older archive](transfer.md) contained six new sample streams and
+one copy of the original reference. We recorded F50–52 at `b57a1b5`.
+F49's report thresholds transferred poorly across neighbour strengths.
+On the [synthetic repeat visits](clock-visits.md) combining two
+visits helped a persistent carrier but hurt a disappearing one. Adding
+powers across phase resets recovered a broad frequency range far more
+often than it identified the carrier.
+
+After those results we specified F53–54 in `72cf148`. Refining clock
+offsets and gate timing together improved all three pairs for persistent
+delayed carriers, with 39 losses overall. F54 skipped 921 redundant
+scans and matched every report issued by the offline rule. All
+comparisons use archived benchmark signs and synthetic signals. The
+Parkes question remains unsent.
+
 ### Next work, in order
 
 1. Check the Parkes channel weighting against documentation or expert
    guidance. Compare calibrated and uncalibrated profiles where available.
-2. Test the two filters and shared report on new, unrelated recordings.
-   Vary the energy ratio and burst duration. Retain quiet, bright-only
-   and weak-only controls and count the extra work per hour of data.
-3. Check if repeated observations can resolve pulse-frequency offsets
-   without increasing the report count. Include a power search across
-   separate rotations to test carriers that lose phase coherence.
+2. Vary the frequency between simulated visits and perturb the supplied
+   period. Compare joint and single-visit decisions at a fixed workload,
+   keeping the disappearing source and random phase controls.
+3. Test whether calibration across several neighbour strengths keeps
+   review workload predictable on a different mix of shapes and strengths.
+   Preserve a separate test for bursts shorter than a gap.
 4. Trace the remaining interference filters and repeat-visit grouping.
    Establish archive coverage and deployed configurations before
    estimating the prevalence of any loss mechanism.

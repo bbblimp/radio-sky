@@ -112,6 +112,17 @@ Never add overlapping effects from different rows.
   still a missed carrier. F48 changes the random draws. Compare grids
   within F48. Adding counts across grids, scenarios or cuts would
   double count many of the same blocks.
+- [F50](transfer.md) uses six older workunits on four dates. Each
+  shape, energy and duration reuses the same 48 placements. The
+  [F54 GPU replay](transfer.md) verifies identical decisions for all
+  3,222 inputs including controls. It adds no separate target sample.
+- [F51–53](clock-visits.md) use 384 simulated pairs of blocks on
+  the same six workunits. F51 and F52 share injections. F53 draws
+  new injections after F51. Rows marked `exact` use a half-bin
+  tolerance and `coarse` a much wider window of about 37.5 bins.
+  Both exclude control matches at the stated tolerance. For example,
+  the F53 delayed case gained 154 exact matches and lost 39 at equal
+  control workload. Its 251 baseline misses fell to 136.
 
 ## A first archive sample for workunit comparisons
 

@@ -185,9 +185,9 @@ motivated F49.
 
 The repeated shapes share placement, noise and signs. Forty FG burst
 trials use ten recordings. The selected FG and PG benchmarks cannot
-tell us how often these conditions occur in the archive. The next
-check needs independent observations, a wider range of signal strengths
-and a review budget fixed before examining those data.
+tell us how often these conditions occur in the archive. The
+[next test](transfer.md) applied the original thresholds to six
+additional workunits at three strengths and three burst lengths.
 
 We specified F43–45 in `4ca747f`, F47 in `861b2b4` and F49 in
 `8f4b1c3`. Use the [FG and PG inputs](fg.md#reproduce) and

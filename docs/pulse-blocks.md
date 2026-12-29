@@ -88,9 +88,10 @@ The short-block model omits drift, dispersion across subbands, changes
 of period, clock discovery and a sky search. The pulse is synthetic and
 the selected blocks share recordings. Control alerts measure workload
 on this sample. These tests cannot establish the prevalence or purpose
-of a timed signal. A useful next test would ask whether a set of
-offsets can resolve the correct carrier across independent observations
-without giving each offset its own report.
+of a timed signal. The
+[follow-up](clock-visits.md) tests timing and offset refinement with
+a single report across two simulated visits. It also tries a sum of
+powers when the carrier phase restarts on each pulse.
 
 ## Reproduce
 

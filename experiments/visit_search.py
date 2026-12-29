@@ -16,6 +16,7 @@ METHODS = ("whole", "first", "louder", "joint", "wrong", "power", "mistimed")
 CONTROLS = ("original", "pulse")
 CASES = ("continuous", "aligned", "delayed", "once", "reset_on48", "reset_off48",
          "reset_on192", "reset_off192")
+PHASE_CASES = CASES[:6]
 
 
 def pulse_power(x, windows, grid):
@@ -103,21 +104,21 @@ def signals(x, truth, rng, second):
 
 
 def pair_rows(task):
-    number, pair = task
+    number, pair, seed, cases, detector = task
     split = "train" if number < 3 else "test"
-    truth = np.random.default_rng([260510, number]).uniform(900, 3200, BLOCKS)
+    truth = np.random.default_rng([260000+seed, number]).uniform(900, 3200, BLOCKS)
     def visit(j):
-        x = pair[j].restore(51000 + 2*number+j).reshape(BLOCKS, LENGTH)/np.sqrt(2)
-        return signals(x, truth, np.random.default_rng([260511, number, j]), bool(j))
+        x = pair[j].restore(100*seed + 2*number+j).reshape(BLOCKS, LENGTH)/np.sqrt(2)
+        return signals(x, truth, np.random.default_rng([260001+seed, number, j]), bool(j))
 
     rows = []
-    names = CONTROLS if split == "train" else CONTROLS + CASES
+    names = CONTROLS if split == "train" else CONTROLS + cases
     for expected, (a, left), (b, right) in zip(names, visit(0), visit(1)):
         if a != expected or a != b:
             raise ValueError("Changed case order")
         x, y = quantise(left), quantise(right)
         for i in range(0, BLOCKS, 8):
-            scores = search(x[i:i+8], y[i:i+8])
+            scores = detector(x[i:i+8], y[i:i+8])
             for j, values in enumerate(scores, i):
                 rows.append((split, pair[0].key, pair[1].key, j, a, truth[j],
                              *(round(v, 10) for v in values)))
@@ -126,11 +127,11 @@ def pair_rows(task):
     return rows
 
 
-def run(jobs):
+def run(jobs, seed=510, cases=CASES, detector=search):
     bank = sorted(sources(), key=lambda s: s.jd)[:6] + streams()
     if len(bank) != 12:
         raise ValueError("Missing recordings")
-    tasks = [(i, bank[2*i:2*i+2]) for i in range(6)]
+    tasks = [(i, bank[2*i:2*i+2], seed, cases, detector) for i in range(6)]
     with ProcessPoolExecutor(max_workers=jobs) as pool:
         for group in pool.map(pair_rows, tasks):
             yield from group

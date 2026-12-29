@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1100 510">
+<title>Where did the clock search place the carrier?</title>
+<desc>Before and after refining pulse timing and frequency. Zero is the correct carrier. Most remaining errors are one pulse frequency away from the true carrier.</desc>
+<rect width="1100" height="510" rx="14" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="35" y="43" font-size="26" font-weight="bold" fill="#f4faff" text-anchor="start">Where did the clock search place the carrier?</text>
+<text x="35" y="75" font-size="16" font-weight="normal" fill="#bdd2e6" text-anchor="start">384 simulated pairs of visits   /   Carrier halfway between pulses   /   Six alerts on 384 controls</text>
+<rect x="35" y="101" width="16" height="16" fill="#fbb77b"/>
+<text x="60" y="115" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Two visits combined</text>
+<rect x="293" y="101" width="16" height="16" fill="#65ddc0"/>
+<text x="318" y="115" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Timing and offset refined</text>
+<rect x="503" y="141" width="94" height="255" fill="#1c3a50"/>
+<rect x="72" y="395" width="960" height="1" fill="#345268"/>
+<text x="62" y="400" font-size="14" font-weight="normal" fill="#bdd2e6" text-anchor="end">0</text>
+<rect x="72" y="350" width="960" height="1" fill="#345268"/>
+<text x="62" y="355" font-size="14" font-weight="normal" fill="#bdd2e6" text-anchor="end">50</text>
+<rect x="72" y="305" width="960" height="1" fill="#345268"/>
+<text x="62" y="310" font-size="14" font-weight="normal" fill="#bdd2e6" text-anchor="end">100</text>
+<rect x="72" y="260" width="960" height="1" fill="#345268"/>
+<text x="62" y="265" font-size="14" font-weight="normal" fill="#bdd2e6" text-anchor="end">150</text>
+<rect x="72" y="215" width="960" height="1" fill="#345268"/>
+<text x="62" y="220" font-size="14" font-weight="normal" fill="#bdd2e6" text-anchor="end">200</text>
+<rect x="72" y="170" width="960" height="1" fill="#345268"/>
+<text x="62" y="175" font-size="14" font-weight="normal" fill="#bdd2e6" text-anchor="end">250</text>
+<rect x="91" y="393" width="32" height="2" fill="#fbb77b"/>
+<text x="107" y="384" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">2</text>
+<rect x="129" y="395" width="32" height="0" fill="#65ddc0"/>
+<text x="145" y="386" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">0</text>
+<text x="126" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">−4</text>
+<rect x="197" y="389" width="32" height="6" fill="#fbb77b"/>
+<text x="213" y="380" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">7</text>
+<rect x="235" y="395" width="32" height="0" fill="#65ddc0"/>
+<text x="251" y="386" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">0</text>
+<text x="232" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">−3</text>
+<rect x="303" y="381" width="32" height="14" fill="#fbb77b"/>
+<text x="319" y="372" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">15</text>
+<rect x="341" y="391" width="32" height="4" fill="#65ddc0"/>
+<text x="357" y="382" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">4</text>
+<text x="338" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">−2</text>
+<rect x="409" y="312" width="32" height="83" fill="#fbb77b"/>
+<text x="425" y="303" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">92</text>
+<rect x="447" y="339" width="32" height="56" fill="#65ddc0"/>
+<text x="463" y="330" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">62</text>
+<text x="444" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">−1</text>
+<rect x="515" y="275" width="32" height="120" fill="#fbb77b"/>
+<text x="531" y="266" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">133</text>
+<rect x="553" y="172" width="32" height="223" fill="#65ddc0"/>
+<text x="569" y="163" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">248</text>
+<text x="550" y="422" font-size="17" font-weight="bold" fill="#f4faff" text-anchor="middle">Carrier</text>
+<rect x="621" y="321" width="32" height="74" fill="#fbb77b"/>
+<text x="637" y="312" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">82</text>
+<rect x="659" y="337" width="32" height="58" fill="#65ddc0"/>
+<text x="675" y="328" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">65</text>
+<text x="656" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">+1</text>
+<rect x="727" y="368" width="32" height="27" fill="#fbb77b"/>
+<text x="743" y="359" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">30</text>
+<rect x="765" y="393" width="32" height="2" fill="#65ddc0"/>
+<text x="781" y="384" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">2</text>
+<text x="762" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">+2</text>
+<rect x="833" y="392" width="32" height="3" fill="#fbb77b"/>
+<text x="849" y="383" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">3</text>
+<rect x="871" y="395" width="32" height="0" fill="#65ddc0"/>
+<text x="887" y="386" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">0</text>
+<text x="868" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">+3</text>
+<rect x="939" y="391" width="32" height="4" fill="#fbb77b"/>
+<text x="955" y="382" font-size="16" font-weight="bold" fill="#fbb77b" text-anchor="middle">4</text>
+<rect x="977" y="395" width="32" height="0" fill="#65ddc0"/>
+<text x="993" y="386" font-size="16" font-weight="bold" fill="#65ddc0" text-anchor="middle">0</text>
+<text x="974" y="422" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">+4</text>
+<text x="550" y="456" font-size="17" font-weight="normal" fill="#f4faff" text-anchor="middle">Frequency error in multiples of the pulse rate (one step ≈ 11.18 Hz)</text>
+<text x="550" y="486" font-size="15" font-weight="normal" fill="#bdd2e6" text-anchor="middle">Each bar counts reports within 0.596 Hz of that position. Unmatched trials are omitted.</text>
+</g></svg>

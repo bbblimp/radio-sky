@@ -11,30 +11,35 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## Can a pulse clock lead us to the wrong frequency?
+
+A signal that repeats in time can produce several plausible frequency
+peaks. We injected a weak carrier halfway between simulated pulses on
+six older Arecibo recordings. In 384 simulated pairs of visits, refining
+both the timing and the frequency raised correct identifications from
+**133 to 248** at the same control workload.
+
+[![Frequency errors around the carrier](results/clock-offsets.svg)](docs/clock-visits.md)
+
+The refinement gained 154 matches and lost 39. Most remaining errors
+were one pulse frequency away. When the carrier phase restarted each
+rotation, a [separate power search](docs/clock-visits.md) located the
+right broad frequency region in 281 of 384 trials but identified the
+precise frequency in only 15. [How the single-visit tests led here](docs/pulse-blocks.md).
+
 ## Can the search hide the signal we're looking for?
 
-When a bright signal fades, the search can start treating a weak burst
-as the interference it should remove. We traced the effect to individual
-time segments. In all 14 central bursts lost on ten Arecibo recordings,
-the more aggressive filter discarded part of the burst at its previously
-correct frequency and drift.
+When a bright signal fades, a filter can start removing the weak burst
+we want to find. We [traced the effect to individual time segments](docs/interruptions.md)
+and let two filters share one extra report. On six additional workunits
+this recovered **35 of 48** central bursts, up from 29 with the more
+aggressive filter alone.
 
-We let two filters compete for a single extra report. On fresh injections
-this recovered **28 of 40 bursts** during the gap, up from 20. It also
-kept all 99 continuous signals the aggressive filter found and gained
-one. The gentler filter alone found 30 bursts, but only 77 continuous
-signals. [See the controls, report counts and failures](docs/interruptions.md).
-
-## Could a pulsar serve as a clock?
-
-We supplied the period of a simulated pulse train on recorded backgrounds.
-The search had to find the timing offset and the carrier. At the same
-control workload, a finer frequency grid raised correct identifications
-from **211 to 283 of 1,280** for signals halfway between pulses. Another
-484 alerts fell near multiples of the clock frequency away from the carrier.
-Randomising the carrier phase each rotation defeated both grids.
-
-[![Where the pulse search placed each alert](results/pulse-clock-grid.svg)](docs/pulse-blocks.md)
+The review workload changed sharply with the neighbour’s strength.
+Our [GPU replay](docs/transfer.md) skipped 921 redundant passes while
+preserving every report across 3,222 trials. The same tests show why
+a threshold calibrated at one strength can give misleading results at
+another.
 
 ## Can we find a weak signal as a brighter one crosses it?
 
@@ -112,8 +117,8 @@ instrument context and open question for Parkes](docs/returns.md).
   peak recovered 62 of 120 weak targets hidden by a steady neighbour.
   [Closer targets remained difficult](docs/refined-search.md).
 
-[49 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
-· [Latest experimental design](docs/interruptions-protocol.md)
+[54 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [Latest experimental design](docs/transfer-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?
 

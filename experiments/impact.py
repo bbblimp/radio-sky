@@ -310,6 +310,17 @@ def validation():
         yield row("F49", description, "shared-slot placements", n, len(before), len(after),
                   len(after-before), len(before-after))
 
+    from experiments.transfer import comparisons as transfer_pairs, study as transfer_study
+    from experiments.visit_scores import comparisons as visit_pairs
+
+    for description, n, before, after in transfer_pairs(transfer_study()):
+        yield row("F50", description, "TW placements", n, len(before), len(after),
+                  len(after-before), len(before-after))
+    for phase in (False, True):
+        for finding, description, n, before, after in visit_pairs(phase):
+            yield row(finding, description, "paired TW blocks", n, len(before), len(after),
+                      len(after-before), len(before-after))
+
 
 def clock_comparisons(finding, file):
     clock = {}
