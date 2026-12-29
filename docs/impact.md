@@ -78,6 +78,17 @@ Never add overlapping effects from different rows.
   F28 comparison counts correct strongest peaks on 32 new placements
   across four recordings, plus the original 16 cases separately.
   The algorithm always produces a peak. There is no alarm threshold.
+- [F31](parkes-check.md) pairs channels on the ten dates named in the
+  protocol. The earlier eligible scan on 3 December is a sensitivity
+  check. It cannot add an independent date.
+- [F32, F33 and F36](refined-search.md) separate timing, false alarms
+  on synthetic noise and paired recovery of thresholded tracks. The 120
+  placements per F33 case share 15 recordings. The 60 new placements at
+  each F36 gap reuse the same backgrounds and brighter-only controls.
+- [F34 and F35](changes.md) compare both endpoints within an eight-block
+  injection. The paired table scores complete tracks. The separate
+  change-time counts in the underlying results require the right block
+  as well. Frozen and equal-control comparisons reuse the same groups.
 
 ## A first archive sample for workunit comparisons
 

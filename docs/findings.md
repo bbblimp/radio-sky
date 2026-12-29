@@ -46,6 +46,12 @@ replay. Neither the test suite nor the impact summary downloads data.
 | [F28 · finer drift](../tests/findings/test_f28_refine.py) | [Two-stage search](drift.md) recovers 14 of 15 missed random placements. | Calibrate the increased number of trials on independent controls. Measure wrong-neighbourhood failures. |
 | [F29 · shared budget](../tests/findings/test_f29_budget.py) | [Four separate branches](persistence.md) improve burst recovery at a cost for some persistent signals. | Measure total load after deduplication and report paired results separately by duration. |
 | [F30 · receiver edges](../tests/findings/test_f30_edges.py) | [Other Parkes subbands](returns.md) show fewer profile matches at upper edges than 1 or 8 MHz inward. | Pair within a subband and epoch. Check processing history and replicate across sources. |
+| [F31 · two pulsars](../tests/findings/test_f31_replication.py) | [Ten additional dates](parkes-check.md) show more matches 8 MHz inside both edges. | Pair within each date and subband. Keep pulsars, receiver configurations and alternate visits separate. |
+| [F32 · GPU refinement](../tests/findings/test_f32_gpu.py) | [Both drift stages](refined-search.md) agree with NumPy on 52 inputs. | Numerical and timing comparison. No population rate applies. |
+| [F33 · noise calibration](../tests/findings/test_f33_thresholds.py) | [Separate cuts](refined-search.md) reduce refined false alarms on independent synthetic noise. | Use independent control visits across receivers and epochs. Score the target separately from any alert. |
+| [F34 · changing carrier](../tests/findings/test_f34_changes.py) | [Bounding a frequency step](changes.md) helps recover endpoints within range. | Sample step size, timing and direction. Report initial and joint recovery separately. |
+| [F35 · change penalty](../tests/findings/test_f35_penalty.py) | [Requiring extra evidence](changes.md) reduces false jumps and loses some real ones. | Test both localisation and change time against stationary controls. |
+| [F36 · second candidate](../tests/findings/test_f36_neighbours.py) | [A separated backup](refined-search.md) gains 62 of 120 crowded targets, with no gain inside the exclusion. | Stratify by gap and relative drift, measure extra reports and retained targets against matched controls. |
 
 The [standalone C++ selector test](../tests/test_retention.cpp) also checks
 the cap, spike reservation, ordering and malformed input. See [build commands](lab.md#reproduce).

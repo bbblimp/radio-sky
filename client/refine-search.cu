@@ -1,0 +1,185 @@
+// F32–F33. Keep phase tables, signs, peak selection and second pass on the GPU.
+#include "drift-kernels.cuh"
+#include <random>
+
+constexpr int fine = 32;
+struct Winner { Peak coarse, refined; int initial, final_tick; };
+
+__host__ __device__ int offset(int i) { return i < 16 ? i-16 : i-15; }
+__host__ __device__ Winner initial(const Peak* peaks) {
+    int i = 0;
+    for (int j=1; j<trials; ++j) if (peaks[j].power > peaks[i].power) i=j;
+    return {peaks[i], peaks[i], i, (i-10)*16};
+}
+__host__ __device__ void refine(Winner& w, const Peak* peaks) {
+    for (int j=0; j<fine; ++j) {
+        int tick = (w.initial-10)*16 + offset(j);
+        if (tick < -160 || tick > 160 || peaks[j].power <= w.refined.power) continue;
+        w.refined = peaks[j];
+        w.final_tick = tick;
+    }
+}
+
+__global__ void select_initial(const Peak* peaks, Winner* w) { *w = initial(peaks); }
+__global__ void select_final(const Peak* peaks, Winner* w) { refine(*w, peaks); }
+
+__global__ void correct_local(const char2* x, const float2* common, const float2* local,
+                              const Winner* w, float2* output) {
+    int i = blockIdx.x*blockDim.x + threadIdx.x;
+    float2 z = rotate(x[i%N], local[i]);
+    output[i] = multiply(z, common[w->initial*N+i%N]);
+}
+
+struct TwoPass {
+    Device coarse;
+    cufftHandle plan;
+    float2 *coeff, *values;
+    Peak *partial, *peaks;
+    Winner* win;
+    TwoPass(const std::vector<float2>& base, const std::vector<float2>& rotations): coarse(base) {
+        size_t bytes = rotations.size()*sizeof(float2);
+        check(cudaMalloc(&coeff, bytes));
+        check(cudaMalloc(&values, bytes));
+        check(cudaMalloc(&partial, fine*tiles*sizeof(Peak)));
+        check(cudaMalloc(&peaks, fine*sizeof(Peak)));
+        check(cudaMalloc(&win, sizeof(Winner)));
+        check(cudaMemcpy(coeff, rotations.data(), bytes, cudaMemcpyHostToDevice));
+        check(cufftPlan1d(&plan, L, CUFFT_C2C, segments*fine));
+    }
+    ~TwoPass() {
+        cufftDestroy(plan);
+        cudaFree(coeff); cudaFree(values); cudaFree(partial); cudaFree(peaks); cudaFree(win);
+    }
+    void run(const char2* x, Winner& result, int exclude = -1) {
+        coarse.launch(x, exclude);
+        select_initial<<<1,1>>>(coarse.peaks,win);
+        check(cudaGetLastError());
+        correct_local<<<N*fine/threads,threads>>>(coarse.signs,coarse.coeff,coeff,win,values);
+        check(cudaGetLastError());
+        check(cufftExecC2C(plan, values, values, CUFFT_FORWARD));
+        tiles_max<<<dim3(tiles,fine),threads>>>(values,partial,exclude);
+        check(cudaGetLastError());
+        best<<<fine,threads>>>(partial,peaks);
+        check(cudaGetLastError());
+        select_final<<<1,1>>>(peaks,win);
+        check(cudaGetLastError());
+        check(cudaMemcpy(&result, win, sizeof(Winner), cudaMemcpyDeviceToHost));
+    }
+};
+
+std::vector<float2> coefficients(bool local) {
+    std::vector<float2> data((local ? fine : trials)*N);
+    for (int i=0; i<int(data.size()); ++i) {
+        double t = (i%N-N/2)/rate;
+        double hz = local ? offset(i/N)*.00125 : (i/N-10)*.02;
+        double phase = -std::acos(-1.)*hz*t*t;
+        double scale = local ? 1. : 1./std::sqrt(2.);
+        data[i] = make_float2(std::cos(phase)*scale, std::sin(phase)*scale);
+    }
+    return data;
+}
+
+void save(std::ostream& log, int i, const char* method, const Winner& w, double ms) {
+    log << i << ',' << method << ',' << (w.initial-10)*16 << ',' << w.coarse.bin << ','
+        << w.coarse.power << ',' << w.final_tick << ',' << w.refined.bin << ','
+        << w.refined.power << ',' << ms << '\n';
+}
+
+void noise(std::mt19937& gen, std::vector<char2>& x) {
+    // Consume two independent pseudorandom bits per complex sample.
+    for (int i=0; i<N; i+=16) {
+        unsigned word=gen();
+        for (int k=0; k<16; ++k, word>>=2)
+            x[i+k]=make_char2((word&1) ? 1 : -1, (word&2) ? 1 : -1);
+    }
+}
+
+void backup(TwoPass& device, std::vector<char2>& x, std::ostream& log, const std::string& root) {
+    double cut = 0;
+    std::ifstream fcut(root+"cut.txt");
+    if (!(fcut >> cut) || !std::isfinite(cut) || cut <= 0) throw std::runtime_error("Bad threshold");
+    std::mt19937 gen(260331);
+    for (int i=52; i<802+4096; ++i) {
+        if (i<802) {
+            auto path = root+std::to_string(i)+".bin";
+            std::ifstream f(path,std::ios::binary);
+            if (!f.read(reinterpret_cast<char*>(x.data()),N*sizeof(char2)) || f.peek()!=EOF)
+                throw std::runtime_error("Invalid backup input " + path);
+        } else {
+            noise(gen,x);
+        }
+        Winner first, next;
+        device.run(x.data(), first);
+        save(log,i,"primary",first,0);
+        if (first.refined.power > cut) {
+            device.run(x.data(), next, first.refined.bin);
+            save(log,i,"backup",next,0);
+        }
+    }
+}
+
+int main(int argc, char** argv) try {
+    std::string mode = argc == 2 ? argv[1] : "";
+    if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup")
+        throw std::runtime_error("Specify parity, noise, fg or backup");
+    omp_set_dynamic(0);
+    int nt = 0;
+    #pragma omp parallel num_threads(6)
+    {
+        #pragma omp single
+        nt = omp_get_num_threads();
+    }
+    if (nt != 6) throw std::runtime_error("Expected six CPU threads");
+    cudaDeviceProp props;
+    check(cudaGetDeviceProperties(&props, 0));
+    std::fprintf(stderr, "%s, %s\n", props.name, mode.c_str());
+    const auto base = coefficients(false), local = coefficients(true);
+    TwoPass device(base, local);
+    std::vector<char2> x(N);
+    Winner a, b;
+    const std::string root="out/refine/";
+    std::ofstream log(root+mode+".csv");
+    log.exceptions(std::ios::badbit | std::ios::failbit);
+    log.precision(10);
+    log << "id,method,coarse_tick,coarse_bin,coarse_score,fine_tick,fine_bin,fine_score,ms\n";
+    if (mode == "backup") {
+        backup(device, x, log, root);
+    } else if (mode == "noise") {
+        for (int s=0; s<2; ++s) {
+            std::mt19937 gen(260330+s);
+            for (int j=0; j<4096; ++j) {
+                noise(gen,x);
+                device.run(x.data(), b);
+                save(log, j, s ? "check" : "train", b, 0);
+            }
+            log.flush();
+        }
+    } else {
+        Cpu cpu(fine);
+        Peak p[fine];
+        for (int i=mode=="parity" ? 0 : 52; i<(mode=="parity" ? 52 : 562); ++i) {
+            auto path = root+std::to_string(i)+".bin";
+            std::ifstream f(path,std::ios::binary);
+            if (!f.read(reinterpret_cast<char*>(x.data()),N*sizeof(char2)) || f.peek()!=EOF)
+                throw std::runtime_error("Missing or invalid input " + path);
+            if (mode == "parity") {
+                auto tc = median_ms(5,[&]{
+                    cpu.run(x.data(),base.data(),p);
+                    a=initial(p);
+                    cpu.run(x.data(),local.data(),p,fine,base.data()+a.initial*N);
+                    refine(a,p);
+                });
+                save(log,i,"cpu",a,tc);
+                auto tg = median_ms(5,[&]{device.run(x.data(),b);});
+                save(log,i,"gpu",b,tg);
+            } else {
+                device.run(x.data(), b);
+                save(log,i,"gpu",b,0);
+            }
+        }
+    }
+    log.close();
+} catch (const std::exception& err) {
+    std::fprintf(stderr,"Refinement failed: %s\n",err.what());
+    return 1;
+}

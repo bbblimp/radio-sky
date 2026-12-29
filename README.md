@@ -11,6 +11,22 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## Do the same channels cause problems for two pulsars?
+
+We compared the outermost 1 MHz channels of 21 receiver subbands with
+channels farther inside each subband. On all ten additional Parkes dates,
+both edges gave fewer matches to the local pulse profile than channels
+8 MHz inward. The upper edge gave **6 matches out of 105** for Vela and
+**0 out of 105** for J1644−4559. Eight channels inward the counts were
+50 and 47.
+
+[![Comparison across ten visits to two pulsars](results/parkes-edges.svg)](docs/parkes-check.md)
+
+The [paired results](docs/parkes-check.md) include timing and correlation
+controls and a check of two eligible scans on one date. We have an
+[unsent question about channel weights](docs/parkes-edge-question.md).
+Establishing the cause requires more information about processing.
+
 ## What did a return visit reveal?
 
 We followed the known Vela pulsar across five Parkes observations.
@@ -40,9 +56,18 @@ instrument context and open question for Parkes](docs/returns.md).
 - **Interference.** One published filter removed 12,690 reports matching
   27 weak injected targets. All 27 still had a match in the completed
   searches. [Trace the individual reports and targets](docs/drift.md).
+- **Signals that change during transmission.** With a carrier and
+  modulation rate change halfway through, limiting the carrier step
+  recovered 679 complete tracks versus 200 with independent peaks at
+  equal control load. [False steps and limits](docs/changes.md).
+- **GPU refinement.** Both drift stages now run on the RTX 4060.
+  Calibration on noise cut false alarms from 130 to 51 in 4,096 checks
+  relative to reusing the coarse threshold. Preserving a second separated
+  peak recovered 62 of 120 weak targets hidden by a steady neighbour.
+  [Closer targets remained difficult](docs/refined-search.md).
 
-[30 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
-· [What we fixed before testing](docs/persistence-protocol.md)
+[36 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [Latest experimental design](docs/validation-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?
 
@@ -261,8 +286,9 @@ For the two boundary experiments run `python3 -m experiments.seams` and
 `python3 -m experiments.search_windows`. The other
 studies have additional requirements. The [v8 build](docs/client.md) uses
 a SourceForge checkout and Ubuntu packages. The [archive analysis](docs/p595.md#reproduce)
-uses Astropy and downloads about 550 MB of selected Parkes data. All inputs
-stay local.
+uses Astropy and downloads about 550 MB of selected Parkes data. The
+[two-pulsar replication](docs/parkes-check.md) uses about 1.2 GB of
+additional public data. All observation files stay local.
 
 ## Where this leads
 

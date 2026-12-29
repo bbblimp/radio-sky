@@ -29,10 +29,14 @@ OBS = {
 def prefix(collection, download):
     file_id, _, digest = OBS[collection]
     path = Path(f"data/p595/{collection}.prefix")
+    return verified_prefix(path, collection, file_id, digest, LENGTH, download)
+
+
+def verified_prefix(path, collection, file_id, digest, length, download):
     if download and not path.exists():
         url = f"https://data.csiro.au/dap/ws/v2/collections/{collection}/data/{file_id}"
-        with urlopen(Request(url, headers={"Range": f"bytes=0-{LENGTH-1}"}), timeout=120) as source:
-            data = source.read(LENGTH)
+        with urlopen(Request(url, headers={"Range": f"bytes=0-{length-1}"}), timeout=120) as source:
+            data = source.read(length)
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("Unexpected PSRFITS prefix")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -44,10 +48,13 @@ def prefix(collection, download):
 
 
 def read_rows(collection, download):
+    return profiles(prefix(collection, download), "J0835-4510", OBS[collection][1])
+
+
+def profiles(path, source, utc):
     from astropy.io import fits
     from astropy.utils.exceptions import AstropyUserWarning
 
-    path = prefix(collection, download)
     # The range deliberately ends at a row boundary. Never access the full data HDU.
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="File may have been truncated.*",
@@ -55,15 +62,17 @@ def read_rows(collection, download):
         with fits.open(path) as hdus:
             hdr = hdus[0].header
             if (hdr["SRC_NAME"], hdr["PROJID"], hdr["DATE-OBS"]) != (
-                    "J0835-4510", "P595", OBS[collection][1]):
+                    source, "P595", utc):
                 raise ValueError("Observation mismatch")
             sub = hdus["SUBINT"]
             history = hdus["HISTORY"].data[-1]
+            if (sub.header["NBIN"], sub.header["NCHAN"]) != (1024, 3328):
+                raise ValueError("Unexpected phase or channel grid")
             if sub.header["POL_TYPE"] != "AABBCRCI" or history["DEDISP"] != 0:
                 raise ValueError("Unexpected polarisation or dedispersion state")
             offset = sub.fileinfo()["datLoc"]
             dtype = sub.columns.dtype.newbyteorder(">")
-            if offset + 4*dtype.itemsize != LENGTH or dtype.itemsize != sub.header["NAXIS1"]:
+            if offset + 4*dtype.itemsize != path.stat().st_size or dtype.itemsize != sub.header["NAXIS1"]:
                 raise ValueError("Wrong row layout")
             rows = np.memmap(path, mode="r", offset=offset, dtype=dtype, shape=(4,))
             return rows, float(history["TBIN"]), sub.header["NAXIS2"]

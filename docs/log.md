@@ -160,15 +160,32 @@ follow-up at `1ac124e`. The other 21 subbands showed a drop towards
 the edges. The [Parkes draft](parkes-question.md) now asks about channel
 weights. No external messages were sent.
 
+## 2026-12-29 · Replication and independent controls
+
+We committed the [protocol](validation-protocol.md) in `791170f` and
+added an unrestricted endpoint control in `a36692f`. F31 extended
+the [Parkes check](parkes-check.md) to five dates per pulsar. The
+listed 3 December file was the later scan. We analysed the earlier scan
+specified by the tie rule separately. Both show the same directional
+result. The [short technical question](parkes-edge-question.md) is unsent.
+
+F32 moved refinement to CUDA. F33 calibrated the two searches separately.
+F34 found that free endpoint selection introduced many false changes.
+After those tests we specified F35 and F36 in `30ade50`. Requiring extra
+[evidence of change](changes.md) helped on steady signals, with losses
+on real steps. [Preserving a separated candidate](refined-search.md)
+helped some crowded targets at the cost of additional reports. Every
+result is conditional on the chosen controls and test population.
+
 ### Next work, in order
 
-1. Repeat the Vela edge comparison on other dates and a second bright
-   pulsar. Check metadata, time on source, filtering and channel weights.
-2. Calibrate the coarse and refined drift searches on independent
-   backgrounds at matched false-alarm load. Test an unrelated stronger
-   neighbour and moving beam response. Profile the second pass on GPU.
-3. Test the reporting budgets on fresh recordings, including frequency
-   patterns outside the bank. Keep burst and continuous outcomes separate.
+1. Check the Parkes channel weighting against documentation or expert
+   guidance. Compare calibrated and uncalibrated profiles where available.
+2. Compare the fixed exclusion around a bright candidate with one that
+   follows its measured drift. Include crossing tracks and false alarms.
+3. Measure threshold transfer to new, unrelated recordings, including
+   quiet observations. Keep a separate test for bursts and changing
+   carriers with fractional frequency offsets.
 4. Trace the remaining interference filters and repeat-visit grouping.
-   Seek a sampling frame and confirmation of deployed pulse settings
-   before estimating archive losses.
+   Establish archive coverage and deployed configurations before
+   estimating the prevalence of any loss mechanism.

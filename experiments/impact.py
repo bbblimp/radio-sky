@@ -196,6 +196,56 @@ def follow_up():
                          [(v, edges[d,b,e,steps]) for (d,b,e,s), v in edges.items()
                           if e == side and s == "0"], "Vela subband visits")
 
+    yield from validation()
+
+
+def validation():
+    visits = load("parkes-check")
+    for source in sorted({r["source"] for r in visits}):
+        table = {(r["date"], r["band"], r["edge"], r["steps_in"]): r["detected"]
+                 for r in visits if r["source"] == source}
+        for side in ("low", "high"):
+            for steps in ("1", "8"):
+                pairs = [(v, table[d,b,e,steps]) for (d,b,e,k), v in table.items()
+                         if e == side and k == "0"]
+                yield paired("F31", f"{source} {side} edge vs {steps} MHz in", pairs, "subband visits")
+
+    trials = load("drift-fg")
+    for case in ("64", "128", "512", "crowded"):
+        yield paired("F33", f"{case} thresholded coarse vs fine",
+                     [(r["coarse_positive"], r["fine_positive"]) for r in trials if r["case"] == case],
+                     "FG drift placements")
+
+    for name, file, methods, refs in (
+            ("F34", "changes", ("fixed", "bounded", "free"), ("fixed", "free")),
+            ("F35", "change-penalty", ("fixed", "bounded", "penalty", "variable"),
+             ("bounded", "penalty"))):
+        groups = {}
+        for r in load(file):
+            if r["case"] != "original":
+                key = r["sample"], r["case"], r.get("bank", "wide")
+                groups.setdefault(key, {}).setdefault(r["method"], []).append(r)
+        for (sample, case, bank), data in groups.items():
+            for method in methods:
+                trial = data[method]
+                for ref in refs:
+                    if ref == method or (ref == refs[1] and method == refs[0]):
+                        continue
+                    if [r["source"] for r in trial] != [r["source"] for r in data[ref]]:
+                        raise ValueError("Missing comparison stream")
+                    gain, loss = ("gained_", "lost_") if name == "F34" else ("gain_", "loss_")
+                    yield row(name, f"{sample} {case} {bank} {ref} vs {method}", "eight-block injections",
+                              sum(int(r["n"]) for r in trial),
+                              sum(int(r["positive_only"]) for r in data[ref]),
+                              sum(int(r["positive_only"]) for r in trial),
+                              sum(int(r[gain+ref]) for r in trial), sum(int(r[loss+ref]) for r in trial))
+
+    extra = load("neighbour-scores")
+    for sample, case in dict.fromkeys((r["sample"], r["case"]) for r in extra if r["primary_positive"]):
+        yield paired("F36", f"{sample} {case} single vs second allowed",
+                     [(r["primary_positive"], r["both_positive"]) for r in extra
+                      if (r["sample"], r["case"]) == (sample, case)], "FG drift placements")
+
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")

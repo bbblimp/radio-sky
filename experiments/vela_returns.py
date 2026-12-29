@@ -21,7 +21,7 @@ def match(lag, score, expected):
     return (score >= .8) & (abs(error) <= 4)
 
 
-def row_checks(row, dt, freq=FREQ, ref=REF):
+def row_checks(row, dt, freq=FREQ, ref=REF, dm=DM):
     grid = row["DAT_FREQ"].astype(float)
     channels = np.flatnonzero((grid >= freq[0]) & (grid <= freq[-1]))
     if not np.array_equal(grid[channels], freq):
@@ -36,7 +36,7 @@ def row_checks(row, dt, freq=FREQ, ref=REF):
                  & (np.ptp(profiles, axis=1) > 0))
     reference, = np.flatnonzero(freq[available] == ref)
     lag, score = delays(profiles[available], reference)
-    expected = K_DM*DM*(freq[available]**-2 - ref**-2)/dt
+    expected = K_DM*dm*(freq[available]**-2 - ref**-2)/dt
     ok, control, strong = np.zeros((3, len(freq)), dtype=bool)
     strong[available] = score >= .8
     ok[available] = match(lag, score, expected)

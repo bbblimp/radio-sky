@@ -81,6 +81,13 @@ transfers it took 5.272 ms on the GPU and 24.307 ms with six CPU threads.
 The setup includes a reusable 168 MiB phase table. The subsequent local
 refinement has a separate CPU implementation.
 
+## F32 · Both drift stages on the GPU
+
+The [refined benchmark](refined-search.md) keeps the coarse winner on
+the GPU and immediately launches a finer search. Both passes together
+took a median 14.03 ms on the GPU and 62.19 ms on six CPU threads.
+That timing excludes the optional F36 second-candidate pass.
+
 ## Implementation choices
 
 | Route | First experiment | What would justify continuing? |

@@ -91,6 +91,9 @@ weights, if any, were used for these P595 observations and the derived
 teaching files? An answer would help interpret the uncertain outer
 channel groups in [the axis comparison](p595.md). No question has been sent.
 
+The [two-pulsar replication](parkes-check.md) follows these results on
+ten additional dates, including a second source.
+
 ## Reproduce
 
 Prepare the [five verified file prefixes and Astropy](p595.md#reproduce).
