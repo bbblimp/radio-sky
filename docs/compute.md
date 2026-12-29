@@ -31,10 +31,12 @@ columns measure execution with inputs already resident, including a device
 synchronisation, and a separate run including both host transfers.
 This isolates one operation. It omits the rest of the detector.
 
-The desktop reports a GeForce RTX 4060 with 8 GB and driver 580.196.07.
-The project session could compile against CUDA 11.5 and see the driver
-version, but exposed no NVIDIA device files. CUDA initialisation returned
-`CUDA_ERROR_NO_DEVICE`. CPU peak checks passed at all four lengths.
+A desktop `nvidia-smi` query confirmed a GeForce RTX 4060 with 8,188 MiB
+and driver 580.196.07. The benchmark compiled against CUDA 11.5. Its
+execution environment allowed the hardware query separately but exposed
+no NVIDIA device files to the benchmark itself. CUDA initialisation
+returned `CUDA_ERROR_NO_DEVICE`. CPU peak checks passed at all four lengths.
+Run the comparison from a desktop terminal with access to that device.
 **GPU correctness and speed remain unmeasured.** Record the device, driver,
 toolkit, cuFFT, CPU, FFTW and compiler versions with a successful run.
 
