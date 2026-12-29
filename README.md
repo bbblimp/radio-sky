@@ -99,7 +99,6 @@ fluctuations offer a way to check which channels went into each profile.
 | Can a long signal fall across workunit boundaries? | [Searches with unknown start times](docs/seams.md) | Test phase gaps and real interference. |
 | Do all SETI@home reporters stop at the same count? | [Compared 2012 and 2025 source snapshots](docs/report-limits.md) | Trace historic deployment and downstream filters. |
 | What would a distant observer see of Earth's radio activity? | [Equal-energy bursts on recorded backgrounds](docs/fields.md) | Compare FM and related carriers at equal energy. |
-| Could a mobile telescope find a quieter view? | [H2Use SkyView feasibility study](docs/skyview.md) | Establish a ground reference with a home-built hydrogen-line receiver. |
 
 ## Run it yourself
 
@@ -155,9 +154,9 @@ stay local.
 4. **Take a measured result to astronomers.** Prepare a reproducible example
    and one specific question for Parkes/CSIRO. Use evidence of lost sensitivity
    to motivate any future CSIRO or SKA observing proposal.
-5. **Build and observe.** Start on the ground. Compare sites and instrument
-   noise before testing altitude. The [SkyView airship concept](https://h2use.com/portfolio/skyview-the-radio-telescope/)
-   gives us a reason to measure when mobility helps.
+5. **Repeat observations.** Check a known field on separate dates. Record
+   pointing, receiver band, interference and timing so that a missing signal
+   can be interpreted in context.
 
 See the [research plan](docs/research.md) for the experiment sequence and
 the [project log](docs/log.md) for decisions, evidence and outstanding work.
@@ -168,5 +167,4 @@ Keep recordings in ignored `data/`, external source in `vendor/` and bulk
 products in `out/`. Commit small derived results with a source identifier,
 access date, digest, units, processing history, command, software version
 and uncertainty or limitations. Check redistribution terms before sharing
-third-party material. Keep original airship engineering in the separate H2Use
-project. Radio Sky has no institutional affiliation.
+third-party material. Radio Sky has no institutional affiliation.

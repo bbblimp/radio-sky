@@ -22,8 +22,8 @@ audit to version history, processing order and downstream selection.
 
 **Decisions.** Work with small public samples before seeking access to the
 Arecibo archive. Use simulations with known truth before ranking anomalies.
-Keep external source and telescope data out of Git. SkyView remains a feasibility
-study. We have not contacted an observatory.
+Keep external source and telescope data out of Git. We have not contacted an
+observatory.
 
 ## 2026-12-29 · From source review to controlled tests
 
@@ -92,5 +92,4 @@ to quote a blind survey false-alarm rate.
    [Parkes question](parkes-question.md) is still unsent.
 4. Trace deployed client and server versions, ingestion and RFI decisions.
    Check the last samples of unrelated workunits with independent provenance.
-5. Establish the [SkyView ground reference](skyview.md) before considering
-   mobile measurements or a new observing proposal.
+5. Compare repeated observations of the same field under changing interference.

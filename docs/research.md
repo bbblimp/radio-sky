@@ -102,4 +102,4 @@ For a future CSIRO or SKA observing proposal, identify one measured limitation
 that existing data cannot resolve. Quantify the effect of changing bandwidth,
 sampling, integration, polarisation, beam coverage or observing cadence.
 Estimate the data volume and state which observation would decide the question.
-Compare with the [home-built and SkyView options](skyview.md).
+A small ground-based receiver could provide a local interference comparison.
