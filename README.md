@@ -11,6 +11,26 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## Can we find a weak signal as a brighter one crosses it?
+
+We added two drifting tones to 15 Arecibo recordings. Both tones
+passed through the same frequency halfway through each recording.
+Our previous search never identified both. When we excluded the
+first peak only where it passed through each time segment, we
+recovered **both signals in 49 of 120 trials**.
+
+Then we let the brighter tone follow a curve. In one test, the
+straight-line search issued two reports in every trial even with just
+the bright tone added. Fitting the curve recovered **25 of 60 weak
+signals**, up from zero. Extra reports on the corresponding bright-only
+controls fell from 60 to two.
+
+[![One signal crossing and the results with and without the weak target](results/crossing.svg)](docs/tracking.md)
+
+These are injections with known frequencies. The fit also lost one
+recovery in a straight-line test. [See the controls, failures, paired
+counts and GPU implementation](docs/tracking.md).
+
 ## Do the same channels cause problems for two pulsars?
 
 We compared the outermost 1 MHz channels of 21 receiver subbands with
@@ -22,10 +42,11 @@ both edges gave fewer matches to the local pulse profile than channels
 
 [![Comparison across ten visits to two pulsars](results/parkes-edges.svg)](docs/parkes-check.md)
 
-The [paired results](docs/parkes-check.md) include timing and correlation
-controls and a check of two eligible scans on one date. We have an
-[unsent question about channel weights](docs/parkes-edge-question.md).
-Establishing the cause requires more information about processing.
+We checked whether moving closer to the reference profile explained
+the result. The [difference persisted at equal reference distances](docs/parkes-check.md).
+Within each subband and usable row the stored weights were identical.
+Our [one-page question about channel selection](docs/parkes-edge-question.pdf)
+includes a worked example and public data links. It remains unsent.
 
 ## What did a return visit reveal?
 
@@ -66,8 +87,8 @@ instrument context and open question for Parkes](docs/returns.md).
   peak recovered 62 of 120 weak targets hidden by a steady neighbour.
   [Closer targets remained difficult](docs/refined-search.md).
 
-[36 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
-· [Latest experimental design](docs/validation-protocol.md)
+[42 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [Latest experimental design](docs/track-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?
 

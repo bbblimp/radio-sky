@@ -31,7 +31,7 @@ def score(source, utc, rows, dt):
                        int(2*ok[j] > len(use)), int(2*control[j] > len(use)))
 
 
-def study(download=False, alternate=False):
+def observations(download=False, alternate=False):
     with open("results/parkes-visits.csv") as stream:
         for r in csv.DictReader(stream):
             # The listed Dec 3 file differs from the earliest eligible file that date.
@@ -43,7 +43,12 @@ def study(download=False, alternate=False):
             rows, dt, total = profiles(path, r["source"], r["utc"])
             if total != 5:
                 raise ValueError("Expected five recorded rows")
-            yield from score(r["source"], r["utc"], rows, dt)
+            yield r, rows, dt
+
+
+def study(download=False, alternate=False):
+    for r, rows, dt in observations(download, alternate):
+        yield from score(r["source"], r["utc"], rows, dt)
 
 
 if __name__ == "__main__":

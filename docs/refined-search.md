@@ -127,8 +127,9 @@ At 800 bins the second search gained 22 and lost zero. At and inside
 the nominal boundary it gained no correct matches. One of 60 brighter-only
 controls acquired an extra report. None matched a target by coincidence.
 One fixed exclusion trades a blind spot near a source for coverage
-farther away. The next test should model how far the primary sweeps at
-each trial rate, then check the result with the same controls.
+farther away. The [follow-up](tracking.md) tests exclusions based on
+the estimated sweep and the location in each time segment, including
+cases where the two signals cross.
 
 [Per-placement scores](../results/neighbour-scores.csv) include every
 recorded-background trial and the 51 triggered noise checks. Use the full

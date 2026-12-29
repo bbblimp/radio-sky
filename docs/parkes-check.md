@@ -73,6 +73,59 @@ Vela as before and 478.8 from the J1644−4559 header. The
 [per-channel table](../results/parkes-check.csv) includes exposure,
 availability and counts under both rules.
 
+## F39 · Could distance from the reference explain the result?
+
+**The difference persists at equal reference distances.** In F31, a
+channel eight steps inward was also closer to the reference. This could
+make its profile more similar. We changed the reference and compared two
+channels on opposite sides of it, equally far away in MHz. For the
+uppermost channel compare indices 127 and 65 against 96. For the lowest
+compare 0 and 62 against 31. All indices start at zero within a subband.
+Move each member of a pair towards the reference by the same number of
+1 MHz steps. Timing predictions still use each channel's actual frequency.
+
+| Source | Edge | Outermost vs interior | Interior only | Edge only | 4 MHz in vs interior | 8 MHz in vs interior |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Vela | Lower | 18 vs 56 | 40 | 2 | 48 vs 51 | 54 vs 58 |
+| Vela | Upper | 7 vs 58 | 51 | 0 | 57 vs 57 | 57 vs 60 |
+| J1644−4559 | Lower | 0 vs 50 | 50 | 0 | 32 vs 45 | 38 vs 50 |
+| J1644−4559 | Upper | 1 vs 55 | 54 | 0 | 49 vs 54 | 51 vs 57 |
+
+Each count is out of 105 for that pulsar. The two “only” columns refer
+to the outermost comparison. The counts differ from F31 because the
+reference and comparison channels changed. Reusing F31's reference
+reproduced every original result at steps 0, 1 and 8. Substituting the
+earlier 3 December scan changes the J1644−4559 upper interior count at
+step zero from 55 to 54 and leaves the other outermost totals unchanged.
+
+Across the [17 offsets](../results/edge-distance.csv), the interior
+partner won on every date on both sides at steps 0 through 3. At step 4
+the pattern varied. Vela's upper counts tied with eight gains and eight
+losses. This is a description of the observed curve. It does not locate
+a cut to apply to other observations. For the outermost upper channel,
+dropping the timing condition gave 24 vs 58 for Vela and 3 vs 56 for
+J1644−4559. No quarter-turn control passed. Equal frequency separations
+leave differences in pulse shape, noise, scattering, interference and
+dispersion smearing possible. These are the same recordings as F31.
+
+## F40 · Do the stored weights or timing choice distinguish the edges?
+
+Across the ten named files, all **1,014 combinations of an eligible row
+and a subband** had constant, positive DAT_WTS across their 128 channels.
+This check covers all 26 subbands and 39 usable rows. The [per-file
+audit](../results/parkes-weights.csv) includes the 104 combinations in
+the alternate scan separately. All HISTORY entries for CAL_MTHD and
+RFI_MTHD read `NONE`. The headers alone cannot establish what processing
+occurred or whether users are expected to apply a separate mask.
+
+We noticed that Vela's SUBINT DM is about 67.97 pc cm⁻³. Our earlier
+choice was 67.7. The [sensitivity check](../results/parkes-dm.csv)
+used the exact stored values for both sources. None of 5,460 decisions
+changed across the ten visits, and none changed on the alternate scan.
+This covers the F31 distances plus the F39 pairs at steps 0, 4, 5, 8
+and 16. Many reuse the same channels. See the [design](track-protocol.md)
+and the [one-page question for technical review](parkes-edge-question.pdf).
+
 ## Reproduce and credit
 
 Follow the [P595 Python setup](p595.md#reproduce). The first two
@@ -90,6 +143,13 @@ cmp out/parkes-alternate.csv results/parkes-alternate.csv
 python3 -m experiments.edge_plot > out/parkes-edges.svg
 cmp out/parkes-edges.svg results/parkes-edges.svg
 python3 -m unittest tests.findings.test_f31_replication
+python3 -m experiments.edge_distance > out/edge-distance.csv
+cmp out/edge-distance.csv results/edge-distance.csv
+python3 -m experiments.parkes_headers weights > out/parkes-weights.csv
+python3 -m experiments.parkes_headers dm > out/parkes-dm.csv
+python3 -m unittest tests.findings.test_f39_distances tests.findings.test_f40_weights
+# Optional PDF from the verified results tables, tested with ReportLab 3.6.8
+python3 -m experiments.parkes_brief
 ```
 
 Hobbs, G., Hollow, R., Dai, S., Zic, A., Mandow, R., Kaur, D., Ling, W.,

@@ -177,12 +177,34 @@ on real steps. [Preserving a separated candidate](refined-search.md)
 helped some crowded targets at the cost of additional reports. Every
 result is conditional on the chosen controls and test population.
 
+## 2026-12-29 · Crossing signals, curvature and the Parkes reference
+
+We specified [F37–39](track-protocol.md) at `e5a7646`. A shorter
+exclusion restored some close neighbours. Following the first peak
+through the 16 transforms also separated two tones with a shared
+midpoint frequency. The [comparison](tracking.md) includes reduced
+recovery at some nonzero gaps and the cost of extra reports.
+
+After inspecting the Parkes weights we set the [dispersion check](parkes-check.md)
+at `e8177db`. Neither equalising distances to the reference nor using the
+header DM removed the edge difference. We prepared an [unsent one-page
+question](parkes-edge-question.pdf). No third party has been contacted.
+
+We fixed the PG curvature challenge at `8e5dc59`. Bending the bright
+track defeated the straight mask. We then specified a fitted path and
+wider linear comparison at `3e3264d`. The fit used only measured peaks.
+It helped on bent neighbours at both tested energies on fresh FG
+placements, with one loss on a straight pair. During verification we
+included the chord allowance in the GPU's early range check. This
+changed no saved scores. We kept the same noise controls throughout.
+
 ### Next work, in order
 
 1. Check the Parkes channel weighting against documentation or expert
    guidance. Compare calibrated and uncalibrated profiles where available.
-2. Compare the fixed exclusion around a bright candidate with one that
-   follows its measured drift. Include crossing tracks and false alarms.
+2. Compare the fitted and straight paths on intermittent neighbours and
+   changes of drift outside the quadratic model. Match the total number
+   of reports on independent controls and keep a separate weak-only arm.
 3. Measure threshold transfer to new, unrelated recordings, including
    quiet observations. Keep a separate test for bursts and changing
    carriers with fractional frequency offsets.

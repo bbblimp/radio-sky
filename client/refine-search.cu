@@ -23,6 +23,9 @@ __host__ __device__ void refine(Winner& w, const Peak* peaks) {
 __global__ void select_initial(const Peak* peaks, Winner* w) { *w = initial(peaks); }
 __global__ void select_final(const Peak* peaks, Winner* w) { refine(*w, peaks); }
 
+#include "track-mask.cuh"
+#include "track-fit.cuh"
+
 __global__ void correct_local(const char2* x, const float2* common, const float2* local,
                               const Winner* w, float2* output) {
     int i = blockIdx.x*blockDim.x + threadIdx.x;
@@ -52,12 +55,38 @@ struct TwoPass {
     }
     void run(const char2* x, Winner& result, int exclude = -1) {
         coarse.launch(x, exclude);
+        finish(result, {Mask::fixed, exclude, 0, {}});
+    }
+    Estimate estimate(const Winner& first) {
+        const int delta = first.final_tick-(first.initial-10)*16;
+        const float2* spectrum = delta ? values+(delta+(delta < 0 ? 16 : 15))*N
+                                       : coarse.data+first.initial*N;
+        Peak nearby[segments];
+        nearby_peaks<<<segments,threads>>>(spectrum,first.refined.bin,partial);
+        check(cudaGetLastError());
+        check(cudaMemcpy(nearby, partial, sizeof(nearby), cudaMemcpyDeviceToHost));
+        return estimate_curve(nearby);
+    }
+    // The primary's coarse spectra survive refinement. Re-score them for
+    // each guard, then recompute fine spectra around that guard's own winner.
+    void secondary(const Winner& first, Mask mode, Winner& result, Curve curve = {}) {
+        Guard guard{mode, first.refined.bin, first.final_tick, curve};
+        masked_max<<<dim3(tiles,trials),threads>>>(coarse.data,coarse.partial,guard,nullptr);
+        check(cudaGetLastError());
+        best<<<trials,threads>>>(coarse.partial,coarse.peaks);
+        check(cudaGetLastError());
+        finish(result, guard);
+    }
+    void finish(Winner& result, Guard guard) {
         select_initial<<<1,1>>>(coarse.peaks,win);
         check(cudaGetLastError());
         correct_local<<<N*fine/threads,threads>>>(coarse.signs,coarse.coeff,coeff,win,values);
         check(cudaGetLastError());
         check(cufftExecC2C(plan, values, values, CUFFT_FORWARD));
-        tiles_max<<<dim3(tiles,fine),threads>>>(values,partial,exclude);
+        if (guard.mode == Mask::fixed)
+            tiles_max<<<dim3(tiles,fine),threads>>>(values,partial,guard.bin);
+        else
+            masked_max<<<dim3(tiles,fine),threads>>>(values,partial,guard,win);
         check(cudaGetLastError());
         best<<<fine,threads>>>(partial,peaks);
         check(cudaGetLastError());
@@ -118,10 +147,61 @@ void backup(TwoPass& device, std::vector<char2>& x, std::ostream& log, const std
     }
 }
 
+void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
+            const std::string& root, int noise_checks, bool fit) {
+    std::ifstream config(root+"settings.txt"), data(root+"inputs.bin",std::ios::binary);
+    int count;
+    double cut;
+    if (!(config >> count >> cut) || count <= 0 || !std::isfinite(cut) || cut <= 0)
+        throw std::runtime_error("Bad track settings");
+    std::vector<unsigned char> packed(N/4);
+    std::ofstream estimates;
+    std::vector<Mask> masks{Mask::fixed, Mask::narrow, Mask::sweep, Mask::track};
+    if (fit) {
+        masks = {Mask::track, Mask::wide, Mask::fit};
+        estimates.exceptions(std::ios::badbit | std::ios::failbit);
+        estimates.open(root+"estimates.csv");
+        estimates.precision(16);
+        estimates << "id,used,fitted,a,b,c\n";
+    }
+    std::mt19937 gen(260331);
+    for (int i=0; i<count+noise_checks; ++i) {
+        if (i<count) {
+            if (!data.read(reinterpret_cast<char*>(packed.data()),packed.size()))
+                throw std::runtime_error("Short input");
+            for (int k=0; k<N; ++k) {
+                unsigned v = packed[k/4] >> (2*(k%4));
+                x[k] = make_char2((v&1) ? 1 : -1, (v&2) ? 1 : -1);
+            }
+        } else {
+            noise(gen,x);
+        }
+        Winner first, next;
+        device.run(x.data(), first);
+        save(log,i,"primary",first,0);
+        if (first.refined.power > cut) {
+            Curve curve{};
+            if (fit) {
+                Estimate est = device.estimate(first);
+                curve = est.curve;
+                estimates << i << ',' << est.used << ',' << est.fitted << ',' << curve.a
+                          << ',' << curve.b << ',' << curve.c << '\n';
+            }
+            for (auto m : masks) {
+                device.secondary(first,m,next,m == Mask::fit ? curve : Curve{});
+                save(log,i,mask_name(m),next,0);
+            }
+        }
+        if (i%128 == 127) log.flush();
+    }
+    if (data.peek()!=EOF) throw std::runtime_error("Extra track inputs");
+}
+
 int main(int argc, char** argv) try {
     std::string mode = argc == 2 ? argv[1] : "";
-    if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup")
-        throw std::runtime_error("Specify parity, noise, fg or backup");
+    bool masked = mode == "tracks" || mode == "curves" || mode == "fit";
+    if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves or fit");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)
@@ -137,12 +217,14 @@ int main(int argc, char** argv) try {
     TwoPass device(base, local);
     std::vector<char2> x(N);
     Winner a, b;
-    const std::string root="out/refine/";
+    const std::string root=masked ? "out/"+mode+"/" : "out/refine/";
     std::ofstream log(root+mode+".csv");
     log.exceptions(std::ios::badbit | std::ios::failbit);
     log.precision(10);
     log << "id,method,coarse_tick,coarse_bin,coarse_score,fine_tick,fine_bin,fine_score,ms\n";
-    if (mode == "backup") {
+    if (masked) {
+        tracks(device, x, log, root, mode == "curves" ? 0 : 4096, mode == "fit");
+    } else if (mode == "backup") {
         backup(device, x, log, root);
     } else if (mode == "noise") {
         for (int s=0; s<2; ++s) {

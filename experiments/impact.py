@@ -246,6 +246,54 @@ def validation():
                      [(r["primary_positive"], r["both_positive"]) for r in extra
                       if (r["sample"], r["case"]) == (sample, case)], "FG drift placements")
 
+    for file, population in (("track-scores", "FG"), ("curve-scores", "PG")):
+        data = {}
+        for r in load(file):
+            if r["energy"] != "0" and r["weak_bin"]:
+                key = r["case"], int(r["energy"]), abs(int(r["bend"]))
+                data.setdefault(key, []).append(r)
+        for (case, energy, bend), sub in data.items():
+            finding = "F37" if energy == 256 else "F38"
+            description = f"{case} energy {energy}"
+            outcomes = ("positive", "both")
+            if population == "PG":
+                finding, outcomes = "F41", ("positive",)
+                description += f" bend {bend}"
+            for outcome in outcomes:
+                for ref in ("fixed", "narrow", "sweep"):
+                    yield paired(finding, f"{description} {outcome} {ref} vs track",
+                                 [(r[ref+"_"+outcome], r["track_"+outcome]) for r in sub],
+                                 population+" drift placements")
+
+    fitted = {}
+    for r in load("fit-scores"):
+        if r["energy"] != "0" and r["weak_bin"]:
+            key = r["source"][:2], r["case"], r["energy"], abs(int(r["bend"]))
+            fitted.setdefault(key, []).append(r)
+    for (population, case, energy, bend), sub in fitted.items():
+        for ref in ("track", "wide"):
+            yield paired("F42", f"{population} {case} energy {energy} bend {bend} {ref} vs fit",
+                         [(r[ref+"_positive"], r["fit_positive"]) for r in sub],
+                         population+" drift placements")
+
+    positions = {}
+    for r in load("edge-distance"):
+        if r["alternate"] == "0":
+            key = r["source"], r["side"], r["steps_in"]
+            positions.setdefault(key, []).append((r["edge_detected"], r["interior_detected"]))
+    for (source, side, distance), pairs in positions.items():
+        yield paired("F39", f"{source} {side} {distance} MHz in vs reflected", pairs, "subband visits")
+
+    tests = {}
+    for r in load("parkes-dm"):
+        if r["alternate"] == "0":
+            key = r["source"], r["side"], r["steps_in"], r["method"]
+            tests.setdefault(key, []).append(r)
+    for (source, side, distance, method), group in tests.items():
+        totals = [sum(int(r[k]) for r in group) for k in ("n", "original", "header", "gained", "lost")]
+        yield row("F40", f"{source} {side} {distance} MHz {method} original vs header DM",
+                  "subband visits", *totals)
+
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")

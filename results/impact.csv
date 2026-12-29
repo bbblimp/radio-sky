@@ -841,3 +841,259 @@ F36,f33 512 single vs second allowed,FG drift placements,120,5,5,0,0,0,0.0,unest
 F36,new 80 single vs second allowed,FG drift placements,60,50,50,0,0,0,0.0,unestimated
 F36,new 160 single vs second allowed,FG drift placements,60,48,48,0,0,0,0.0,unestimated
 F36,new 800 single vs second allowed,FG drift placements,60,50,28,22,0,22,36.667,unestimated
+F37,replay-80 energy 256 positive fixed vs track,FG drift placements,60,50,24,26,0,26,43.333,unestimated
+F37,replay-80 energy 256 positive narrow vs track,FG drift placements,60,24,24,1,1,0,0.0,unestimated
+F37,replay-80 energy 256 positive sweep vs track,FG drift placements,60,27,24,3,0,3,5.0,unestimated
+F37,replay-80 energy 256 both fixed vs track,FG drift placements,60,60,25,35,0,35,58.333,unestimated
+F37,replay-80 energy 256 both narrow vs track,FG drift placements,60,26,25,2,1,1,1.667,unestimated
+F37,replay-80 energy 256 both sweep vs track,FG drift placements,60,29,25,4,0,4,6.667,unestimated
+F37,replay-160 energy 256 positive fixed vs track,FG drift placements,60,48,28,20,0,20,33.333,unestimated
+F37,replay-160 energy 256 positive narrow vs track,FG drift placements,60,28,28,1,1,0,0.0,unestimated
+F37,replay-160 energy 256 positive sweep vs track,FG drift placements,60,28,28,0,0,0,0.0,unestimated
+F37,replay-160 energy 256 both fixed vs track,FG drift placements,60,60,29,31,0,31,51.667,unestimated
+F37,replay-160 energy 256 both narrow vs track,FG drift placements,60,29,29,1,1,0,0.0,unestimated
+F37,replay-160 energy 256 both sweep vs track,FG drift placements,60,29,29,0,0,0,0.0,unestimated
+F37,replay-800 energy 256 positive fixed vs track,FG drift placements,60,28,28,0,0,0,0.0,unestimated
+F37,replay-800 energy 256 positive narrow vs track,FG drift placements,60,29,28,2,1,1,1.667,unestimated
+F37,replay-800 energy 256 positive sweep vs track,FG drift placements,60,28,28,0,0,0,0.0,unestimated
+F37,replay-800 energy 256 both fixed vs track,FG drift placements,60,30,30,0,0,0,0.0,unestimated
+F37,replay-800 energy 256 both narrow vs track,FG drift placements,60,31,30,2,1,1,1.667,unestimated
+F37,replay-800 energy 256 both sweep vs track,FG drift placements,60,30,30,0,0,0,0.0,unestimated
+F37,cross0 energy 256 positive fixed vs track,FG drift placements,120,99,68,31,0,31,25.833,unestimated
+F37,cross0 energy 256 positive narrow vs track,FG drift placements,120,99,68,31,0,31,25.833,unestimated
+F37,cross0 energy 256 positive sweep vs track,FG drift placements,120,99,68,31,0,31,25.833,unestimated
+F37,cross0 energy 256 both fixed vs track,FG drift placements,120,120,71,49,0,49,40.833,unestimated
+F37,cross0 energy 256 both narrow vs track,FG drift placements,120,120,71,49,0,49,40.833,unestimated
+F37,cross0 energy 256 both sweep vs track,FG drift placements,120,120,71,49,0,49,40.833,unestimated
+F37,cross8 energy 256 positive fixed vs track,FG drift placements,120,98,59,39,0,39,32.5,unestimated
+F37,cross8 energy 256 positive narrow vs track,FG drift placements,120,47,59,1,13,-12,-10.0,unestimated
+F37,cross8 energy 256 positive sweep vs track,FG drift placements,120,98,59,39,0,39,32.5,unestimated
+F37,cross8 energy 256 both fixed vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F37,cross8 energy 256 both narrow vs track,FG drift placements,120,48,62,0,14,-14,-11.667,unestimated
+F37,cross8 energy 256 both sweep vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F37,cross32 energy 256 positive fixed vs track,FG drift placements,120,96,61,35,0,35,29.167,unestimated
+F37,cross32 energy 256 positive narrow vs track,FG drift placements,120,48,61,3,16,-13,-10.833,unestimated
+F37,cross32 energy 256 positive sweep vs track,FG drift placements,120,96,61,35,0,35,29.167,unestimated
+F37,cross32 energy 256 both fixed vs track,FG drift placements,120,120,65,55,0,55,45.833,unestimated
+F37,cross32 energy 256 both narrow vs track,FG drift placements,120,52,65,4,17,-13,-10.833,unestimated
+F37,cross32 energy 256 both sweep vs track,FG drift placements,120,120,65,55,0,55,45.833,unestimated
+F37,gap80 energy 256 positive fixed vs track,FG drift placements,120,97,52,45,0,45,37.5,unestimated
+F37,gap80 energy 256 positive narrow vs track,FG drift placements,120,54,52,3,1,2,1.667,unestimated
+F37,gap80 energy 256 positive sweep vs track,FG drift placements,120,68,52,16,0,16,13.333,unestimated
+F37,gap80 energy 256 both fixed vs track,FG drift placements,120,120,56,64,0,64,53.333,unestimated
+F37,gap80 energy 256 both narrow vs track,FG drift placements,120,58,56,3,1,2,1.667,unestimated
+F37,gap80 energy 256 both sweep vs track,FG drift placements,120,81,56,25,0,25,20.833,unestimated
+F37,parallel8 energy 256 positive fixed vs track,FG drift placements,120,119,62,57,0,57,47.5,unestimated
+F37,parallel8 energy 256 positive narrow vs track,FG drift placements,120,58,62,7,11,-4,-3.333,unestimated
+F37,parallel8 energy 256 positive sweep vs track,FG drift placements,120,64,62,2,0,2,1.667,unestimated
+F37,parallel8 energy 256 both fixed vs track,FG drift placements,120,120,65,55,0,55,45.833,unestimated
+F37,parallel8 energy 256 both narrow vs track,FG drift placements,120,61,65,7,11,-4,-3.333,unestimated
+F37,parallel8 energy 256 both sweep vs track,FG drift placements,120,67,65,2,0,2,1.667,unestimated
+F38,cross8 energy 1024 positive fixed vs track,FG drift placements,120,120,59,61,0,61,50.833,unestimated
+F38,cross8 energy 1024 positive narrow vs track,FG drift placements,120,108,59,49,0,49,40.833,unestimated
+F38,cross8 energy 1024 positive sweep vs track,FG drift placements,120,120,59,61,0,61,50.833,unestimated
+F38,cross8 energy 1024 both fixed vs track,FG drift placements,120,120,59,61,0,61,50.833,unestimated
+F38,cross8 energy 1024 both narrow vs track,FG drift placements,120,108,59,49,0,49,40.833,unestimated
+F38,cross8 energy 1024 both sweep vs track,FG drift placements,120,120,59,61,0,61,50.833,unestimated
+F38,parallel8 energy 1024 positive fixed vs track,FG drift placements,120,120,63,57,0,57,47.5,unestimated
+F38,parallel8 energy 1024 positive narrow vs track,FG drift placements,120,100,63,44,7,37,30.833,unestimated
+F38,parallel8 energy 1024 positive sweep vs track,FG drift placements,120,64,63,1,0,1,0.833,unestimated
+F38,parallel8 energy 1024 both fixed vs track,FG drift placements,120,120,64,56,0,56,46.667,unestimated
+F38,parallel8 energy 1024 both narrow vs track,FG drift placements,120,100,64,43,7,36,30.0,unestimated
+F38,parallel8 energy 1024 both sweep vs track,FG drift placements,120,65,64,1,0,1,0.833,unestimated
+F38,cross8 energy 4096 positive fixed vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F38,cross8 energy 4096 positive narrow vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F38,cross8 energy 4096 positive sweep vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F38,cross8 energy 4096 both fixed vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F38,cross8 energy 4096 both narrow vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F38,cross8 energy 4096 both sweep vs track,FG drift placements,120,120,62,58,0,58,48.333,unestimated
+F38,parallel8 energy 4096 positive fixed vs track,FG drift placements,120,120,52,68,0,68,56.667,unestimated
+F38,parallel8 energy 4096 positive narrow vs track,FG drift placements,120,120,52,68,0,68,56.667,unestimated
+F38,parallel8 energy 4096 positive sweep vs track,FG drift placements,120,54,52,2,0,2,1.667,unestimated
+F38,parallel8 energy 4096 both fixed vs track,FG drift placements,120,120,52,68,0,68,56.667,unestimated
+F38,parallel8 energy 4096 both narrow vs track,FG drift placements,120,120,52,68,0,68,56.667,unestimated
+F38,parallel8 energy 4096 both sweep vs track,FG drift placements,120,54,52,2,0,2,1.667,unestimated
+F41,cross0 energy 4096 bend 0 positive fixed vs track,PG drift placements,64,64,44,20,0,20,31.25,unestimated
+F41,cross0 energy 4096 bend 0 positive narrow vs track,PG drift placements,64,64,44,20,0,20,31.25,unestimated
+F41,cross0 energy 4096 bend 0 positive sweep vs track,PG drift placements,64,64,44,20,0,20,31.25,unestimated
+F41,cross8 energy 4096 bend 0 positive fixed vs track,PG drift placements,64,64,41,23,0,23,35.938,unestimated
+F41,cross8 energy 4096 bend 0 positive narrow vs track,PG drift placements,64,64,41,23,0,23,35.938,unestimated
+F41,cross8 energy 4096 bend 0 positive sweep vs track,PG drift placements,64,64,41,23,0,23,35.938,unestimated
+F41,cross0 energy 4096 bend 1 positive fixed vs track,PG drift placements,64,64,47,17,0,17,26.562,unestimated
+F41,cross0 energy 4096 bend 1 positive narrow vs track,PG drift placements,64,64,47,17,0,17,26.562,unestimated
+F41,cross0 energy 4096 bend 1 positive sweep vs track,PG drift placements,64,64,47,17,0,17,26.562,unestimated
+F41,cross8 energy 4096 bend 1 positive fixed vs track,PG drift placements,64,64,48,16,0,16,25.0,unestimated
+F41,cross8 energy 4096 bend 1 positive narrow vs track,PG drift placements,64,64,48,16,0,16,25.0,unestimated
+F41,cross8 energy 4096 bend 1 positive sweep vs track,PG drift placements,64,64,48,16,0,16,25.0,unestimated
+F41,cross0 energy 4096 bend 4 positive fixed vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross0 energy 4096 bend 4 positive narrow vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross0 energy 4096 bend 4 positive sweep vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross8 energy 4096 bend 4 positive fixed vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross8 energy 4096 bend 4 positive narrow vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross8 energy 4096 bend 4 positive sweep vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross0 energy 4096 bend 16 positive fixed vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross0 energy 4096 bend 16 positive narrow vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross0 energy 4096 bend 16 positive sweep vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross8 energy 4096 bend 16 positive fixed vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross8 energy 4096 bend 16 positive narrow vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F41,cross8 energy 4096 bend 16 positive sweep vs track,PG drift placements,64,64,64,0,0,0,0.0,unestimated
+F42,PG cross0 energy 4096 bend 0 track vs fit,PG drift placements,64,44,44,0,0,0,0.0,unestimated
+F42,PG cross0 energy 4096 bend 0 wide vs fit,PG drift placements,64,58,44,14,0,14,21.875,unestimated
+F42,PG cross8 energy 4096 bend 0 track vs fit,PG drift placements,64,41,41,0,0,0,0.0,unestimated
+F42,PG cross8 energy 4096 bend 0 wide vs fit,PG drift placements,64,57,41,16,0,16,25.0,unestimated
+F42,PG cross0 energy 4096 bend 1 track vs fit,PG drift placements,64,47,47,0,0,0,0.0,unestimated
+F42,PG cross0 energy 4096 bend 1 wide vs fit,PG drift placements,64,60,47,13,0,13,20.312,unestimated
+F42,PG cross8 energy 4096 bend 1 track vs fit,PG drift placements,64,48,48,0,0,0,0.0,unestimated
+F42,PG cross8 energy 4096 bend 1 wide vs fit,PG drift placements,64,58,48,10,0,10,15.625,unestimated
+F42,PG cross0 energy 4096 bend 4 track vs fit,PG drift placements,64,64,46,18,0,18,28.125,unestimated
+F42,PG cross0 energy 4096 bend 4 wide vs fit,PG drift placements,64,60,46,14,0,14,21.875,unestimated
+F42,PG cross8 energy 4096 bend 4 track vs fit,PG drift placements,64,64,41,23,0,23,35.938,unestimated
+F42,PG cross8 energy 4096 bend 4 wide vs fit,PG drift placements,64,58,41,17,0,17,26.562,unestimated
+F42,PG cross0 energy 4096 bend 16 track vs fit,PG drift placements,64,64,46,18,0,18,28.125,unestimated
+F42,PG cross0 energy 4096 bend 16 wide vs fit,PG drift placements,64,63,46,17,0,17,26.562,unestimated
+F42,PG cross8 energy 4096 bend 16 track vs fit,PG drift placements,64,64,40,24,0,24,37.5,unestimated
+F42,PG cross8 energy 4096 bend 16 wide vs fit,PG drift placements,64,62,40,22,0,22,34.375,unestimated
+F42,FG cross0 energy 1024 bend 0 track vs fit,FG drift placements,60,37,37,0,0,0,0.0,unestimated
+F42,FG cross0 energy 1024 bend 0 wide vs fit,FG drift placements,60,52,37,15,0,15,25.0,unestimated
+F42,FG cross8 energy 1024 bend 0 track vs fit,FG drift placements,60,39,39,0,0,0,0.0,unestimated
+F42,FG cross8 energy 1024 bend 0 wide vs fit,FG drift placements,60,51,39,12,0,12,20.0,unestimated
+F42,FG cross0 energy 4096 bend 0 track vs fit,FG drift placements,60,34,35,0,1,-1,-1.667,unestimated
+F42,FG cross0 energy 4096 bend 0 wide vs fit,FG drift placements,60,51,35,16,0,16,26.667,unestimated
+F42,FG cross8 energy 4096 bend 0 track vs fit,FG drift placements,60,38,38,0,0,0,0.0,unestimated
+F42,FG cross8 energy 4096 bend 0 wide vs fit,FG drift placements,60,51,38,13,0,13,21.667,unestimated
+F42,FG cross0 energy 1024 bend 4 track vs fit,FG drift placements,60,59,31,28,0,28,46.667,unestimated
+F42,FG cross0 energy 1024 bend 4 wide vs fit,FG drift placements,60,51,31,20,0,20,33.333,unestimated
+F42,FG cross8 energy 1024 bend 4 track vs fit,FG drift placements,60,57,36,21,0,21,35.0,unestimated
+F42,FG cross8 energy 1024 bend 4 wide vs fit,FG drift placements,60,54,36,18,0,18,30.0,unestimated
+F42,FG cross0 energy 4096 bend 4 track vs fit,FG drift placements,60,60,34,26,0,26,43.333,unestimated
+F42,FG cross0 energy 4096 bend 4 wide vs fit,FG drift placements,60,49,34,15,0,15,25.0,unestimated
+F42,FG cross8 energy 4096 bend 4 track vs fit,FG drift placements,60,60,40,20,0,20,33.333,unestimated
+F42,FG cross8 energy 4096 bend 4 wide vs fit,FG drift placements,60,54,40,14,0,14,23.333,unestimated
+F42,FG cross0 energy 1024 bend 16 track vs fit,FG drift placements,60,60,36,24,0,24,40.0,unestimated
+F42,FG cross0 energy 1024 bend 16 wide vs fit,FG drift placements,60,53,36,17,0,17,28.333,unestimated
+F42,FG cross8 energy 1024 bend 16 track vs fit,FG drift placements,60,60,37,23,0,23,38.333,unestimated
+F42,FG cross8 energy 1024 bend 16 wide vs fit,FG drift placements,60,53,37,16,0,16,26.667,unestimated
+F42,FG cross0 energy 4096 bend 16 track vs fit,FG drift placements,60,60,35,25,0,25,41.667,unestimated
+F42,FG cross0 energy 4096 bend 16 wide vs fit,FG drift placements,60,57,35,22,0,22,36.667,unestimated
+F42,FG cross8 energy 4096 bend 16 track vs fit,FG drift placements,60,60,39,21,0,21,35.0,unestimated
+F42,FG cross8 energy 4096 bend 16 wide vs fit,FG drift placements,60,58,39,19,0,19,31.667,unestimated
+F39,J0835-4510 low 0 MHz in vs reflected,subband visits,105,87,49,40,2,38,36.19,unestimated
+F39,J0835-4510 low 1 MHz in vs reflected,subband visits,105,70,49,25,4,21,20.0,unestimated
+F39,J0835-4510 low 2 MHz in vs reflected,subband visits,105,65,49,21,5,16,15.238,unestimated
+F39,J0835-4510 low 3 MHz in vs reflected,subband visits,105,66,48,19,1,18,17.143,unestimated
+F39,J0835-4510 low 4 MHz in vs reflected,subband visits,105,57,54,12,9,3,2.857,unestimated
+F39,J0835-4510 low 5 MHz in vs reflected,subband visits,105,55,53,10,8,2,1.905,unestimated
+F39,J0835-4510 low 6 MHz in vs reflected,subband visits,105,52,50,7,5,2,1.905,unestimated
+F39,J0835-4510 low 7 MHz in vs reflected,subband visits,105,54,49,10,5,5,4.762,unestimated
+F39,J0835-4510 low 8 MHz in vs reflected,subband visits,105,51,47,6,2,4,3.81,unestimated
+F39,J0835-4510 low 9 MHz in vs reflected,subband visits,105,47,43,9,5,4,3.81,unestimated
+F39,J0835-4510 low 10 MHz in vs reflected,subband visits,105,47,40,12,5,7,6.667,unestimated
+F39,J0835-4510 low 11 MHz in vs reflected,subband visits,105,48,39,12,3,9,8.571,unestimated
+F39,J0835-4510 low 12 MHz in vs reflected,subband visits,105,46,42,14,10,4,3.81,unestimated
+F39,J0835-4510 low 13 MHz in vs reflected,subband visits,105,49,41,14,6,8,7.619,unestimated
+F39,J0835-4510 low 14 MHz in vs reflected,subband visits,105,51,41,14,4,10,9.524,unestimated
+F39,J0835-4510 low 15 MHz in vs reflected,subband visits,105,49,39,15,5,10,9.524,unestimated
+F39,J0835-4510 low 16 MHz in vs reflected,subband visits,105,51,39,16,4,12,11.429,unestimated
+F39,J0835-4510 high 0 MHz in vs reflected,subband visits,105,98,47,51,0,51,48.571,unestimated
+F39,J0835-4510 high 1 MHz in vs reflected,subband visits,105,86,45,42,1,41,39.048,unestimated
+F39,J0835-4510 high 2 MHz in vs reflected,subband visits,105,68,46,26,4,22,20.952,unestimated
+F39,J0835-4510 high 3 MHz in vs reflected,subband visits,105,59,47,17,5,12,11.429,unestimated
+F39,J0835-4510 high 4 MHz in vs reflected,subband visits,105,48,48,8,8,0,0.0,unestimated
+F39,J0835-4510 high 5 MHz in vs reflected,subband visits,105,52,48,7,3,4,3.81,unestimated
+F39,J0835-4510 high 6 MHz in vs reflected,subband visits,105,52,45,10,3,7,6.667,unestimated
+F39,J0835-4510 high 7 MHz in vs reflected,subband visits,105,51,47,11,7,4,3.81,unestimated
+F39,J0835-4510 high 8 MHz in vs reflected,subband visits,105,48,45,5,2,3,2.857,unestimated
+F39,J0835-4510 high 9 MHz in vs reflected,subband visits,105,49,44,6,1,5,4.762,unestimated
+F39,J0835-4510 high 10 MHz in vs reflected,subband visits,105,50,44,7,1,6,5.714,unestimated
+F39,J0835-4510 high 11 MHz in vs reflected,subband visits,105,47,42,5,0,5,4.762,unestimated
+F39,J0835-4510 high 12 MHz in vs reflected,subband visits,105,49,45,6,2,4,3.81,unestimated
+F39,J0835-4510 high 13 MHz in vs reflected,subband visits,105,51,43,9,1,8,7.619,unestimated
+F39,J0835-4510 high 14 MHz in vs reflected,subband visits,105,50,41,9,0,9,8.571,unestimated
+F39,J0835-4510 high 15 MHz in vs reflected,subband visits,105,51,50,9,8,1,0.952,unestimated
+F39,J0835-4510 high 16 MHz in vs reflected,subband visits,105,50,49,9,8,1,0.952,unestimated
+F39,J1644-4559 low 0 MHz in vs reflected,subband visits,105,105,55,50,0,50,47.619,unestimated
+F39,J1644-4559 low 1 MHz in vs reflected,subband visits,105,97,55,42,0,42,40.0,unestimated
+F39,J1644-4559 low 2 MHz in vs reflected,subband visits,105,80,55,25,0,25,23.81,unestimated
+F39,J1644-4559 low 3 MHz in vs reflected,subband visits,105,80,56,24,0,24,22.857,unestimated
+F39,J1644-4559 low 4 MHz in vs reflected,subband visits,105,73,60,16,3,13,12.381,unestimated
+F39,J1644-4559 low 5 MHz in vs reflected,subband visits,105,70,61,14,5,9,8.571,unestimated
+F39,J1644-4559 low 6 MHz in vs reflected,subband visits,105,69,55,14,0,14,13.333,unestimated
+F39,J1644-4559 low 7 MHz in vs reflected,subband visits,105,67,55,12,0,12,11.429,unestimated
+F39,J1644-4559 low 8 MHz in vs reflected,subband visits,105,67,55,12,0,12,11.429,unestimated
+F39,J1644-4559 low 9 MHz in vs reflected,subband visits,105,67,53,14,0,14,13.333,unestimated
+F39,J1644-4559 low 10 MHz in vs reflected,subband visits,105,62,54,9,1,8,7.619,unestimated
+F39,J1644-4559 low 11 MHz in vs reflected,subband visits,105,61,52,9,0,9,8.571,unestimated
+F39,J1644-4559 low 12 MHz in vs reflected,subband visits,105,58,53,9,4,5,4.762,unestimated
+F39,J1644-4559 low 13 MHz in vs reflected,subband visits,105,61,53,9,1,8,7.619,unestimated
+F39,J1644-4559 low 14 MHz in vs reflected,subband visits,105,61,52,9,0,9,8.571,unestimated
+F39,J1644-4559 low 15 MHz in vs reflected,subband visits,105,63,53,10,0,10,9.524,unestimated
+F39,J1644-4559 low 16 MHz in vs reflected,subband visits,105,62,52,10,0,10,9.524,unestimated
+F39,J1644-4559 high 0 MHz in vs reflected,subband visits,105,104,50,54,0,54,51.429,unestimated
+F39,J1644-4559 high 1 MHz in vs reflected,subband visits,105,101,47,54,0,54,51.429,unestimated
+F39,J1644-4559 high 2 MHz in vs reflected,subband visits,105,89,48,41,0,41,39.048,unestimated
+F39,J1644-4559 high 3 MHz in vs reflected,subband visits,105,77,47,30,0,30,28.571,unestimated
+F39,J1644-4559 high 4 MHz in vs reflected,subband visits,105,56,51,8,3,5,4.762,unestimated
+F39,J1644-4559 high 5 MHz in vs reflected,subband visits,105,58,54,4,0,4,3.81,unestimated
+F39,J1644-4559 high 6 MHz in vs reflected,subband visits,105,57,50,7,0,7,6.667,unestimated
+F39,J1644-4559 high 7 MHz in vs reflected,subband visits,105,57,51,6,0,6,5.714,unestimated
+F39,J1644-4559 high 8 MHz in vs reflected,subband visits,105,54,48,6,0,6,5.714,unestimated
+F39,J1644-4559 high 9 MHz in vs reflected,subband visits,105,56,48,9,1,8,7.619,unestimated
+F39,J1644-4559 high 10 MHz in vs reflected,subband visits,105,56,49,7,0,7,6.667,unestimated
+F39,J1644-4559 high 11 MHz in vs reflected,subband visits,105,59,49,11,1,10,9.524,unestimated
+F39,J1644-4559 high 12 MHz in vs reflected,subband visits,105,58,50,9,1,8,7.619,unestimated
+F39,J1644-4559 high 13 MHz in vs reflected,subband visits,105,54,48,6,0,6,5.714,unestimated
+F39,J1644-4559 high 14 MHz in vs reflected,subband visits,105,54,47,7,0,7,6.667,unestimated
+F39,J1644-4559 high 15 MHz in vs reflected,subband visits,105,54,53,3,2,1,0.952,unestimated
+F39,J1644-4559 high 16 MHz in vs reflected,subband visits,105,55,52,5,2,3,2.857,unestimated
+F40,J0835-4510 low 0 MHz central original vs header DM,subband visits,105,78,78,0,0,0,0.0,unestimated
+F40,J0835-4510 low 0 MHz edge original vs header DM,subband visits,105,87,87,0,0,0,0.0,unestimated
+F40,J0835-4510 low 0 MHz interior original vs header DM,subband visits,105,49,49,0,0,0,0.0,unestimated
+F40,J0835-4510 low 1 MHz central original vs header DM,subband visits,105,66,66,0,0,0,0.0,unestimated
+F40,J0835-4510 low 4 MHz edge original vs header DM,subband visits,105,57,57,0,0,0,0.0,unestimated
+F40,J0835-4510 low 4 MHz interior original vs header DM,subband visits,105,54,54,0,0,0,0.0,unestimated
+F40,J0835-4510 low 5 MHz edge original vs header DM,subband visits,105,55,55,0,0,0,0.0,unestimated
+F40,J0835-4510 low 5 MHz interior original vs header DM,subband visits,105,53,53,0,0,0,0.0,unestimated
+F40,J0835-4510 low 8 MHz central original vs header DM,subband visits,105,47,47,0,0,0,0.0,unestimated
+F40,J0835-4510 low 8 MHz edge original vs header DM,subband visits,105,51,51,0,0,0,0.0,unestimated
+F40,J0835-4510 low 8 MHz interior original vs header DM,subband visits,105,47,47,0,0,0,0.0,unestimated
+F40,J0835-4510 low 16 MHz edge original vs header DM,subband visits,105,51,51,0,0,0,0.0,unestimated
+F40,J0835-4510 low 16 MHz interior original vs header DM,subband visits,105,39,39,0,0,0,0.0,unestimated
+F40,J0835-4510 high 0 MHz central original vs header DM,subband visits,105,99,99,0,0,0,0.0,unestimated
+F40,J0835-4510 high 0 MHz edge original vs header DM,subband visits,105,98,98,0,0,0,0.0,unestimated
+F40,J0835-4510 high 0 MHz interior original vs header DM,subband visits,105,47,47,0,0,0,0.0,unestimated
+F40,J0835-4510 high 1 MHz central original vs header DM,subband visits,105,87,87,0,0,0,0.0,unestimated
+F40,J0835-4510 high 4 MHz edge original vs header DM,subband visits,105,48,48,0,0,0,0.0,unestimated
+F40,J0835-4510 high 4 MHz interior original vs header DM,subband visits,105,48,48,0,0,0,0.0,unestimated
+F40,J0835-4510 high 5 MHz edge original vs header DM,subband visits,105,52,52,0,0,0,0.0,unestimated
+F40,J0835-4510 high 5 MHz interior original vs header DM,subband visits,105,48,48,0,0,0,0.0,unestimated
+F40,J0835-4510 high 8 MHz central original vs header DM,subband visits,105,55,55,0,0,0,0.0,unestimated
+F40,J0835-4510 high 8 MHz edge original vs header DM,subband visits,105,48,48,0,0,0,0.0,unestimated
+F40,J0835-4510 high 8 MHz interior original vs header DM,subband visits,105,45,45,0,0,0,0.0,unestimated
+F40,J0835-4510 high 16 MHz edge original vs header DM,subband visits,105,50,50,0,0,0,0.0,unestimated
+F40,J0835-4510 high 16 MHz interior original vs header DM,subband visits,105,49,49,0,0,0,0.0,unestimated
+F40,J1644-4559 low 0 MHz central original vs header DM,subband visits,105,103,103,0,0,0,0.0,unestimated
+F40,J1644-4559 low 0 MHz edge original vs header DM,subband visits,105,105,105,0,0,0,0.0,unestimated
+F40,J1644-4559 low 0 MHz interior original vs header DM,subband visits,105,55,55,0,0,0,0.0,unestimated
+F40,J1644-4559 low 1 MHz central original vs header DM,subband visits,105,91,91,0,0,0,0.0,unestimated
+F40,J1644-4559 low 4 MHz edge original vs header DM,subband visits,105,73,73,0,0,0,0.0,unestimated
+F40,J1644-4559 low 4 MHz interior original vs header DM,subband visits,105,60,60,0,0,0,0.0,unestimated
+F40,J1644-4559 low 5 MHz edge original vs header DM,subband visits,105,70,70,0,0,0,0.0,unestimated
+F40,J1644-4559 low 5 MHz interior original vs header DM,subband visits,105,61,61,0,0,0,0.0,unestimated
+F40,J1644-4559 low 8 MHz central original vs header DM,subband visits,105,64,64,0,0,0,0.0,unestimated
+F40,J1644-4559 low 8 MHz edge original vs header DM,subband visits,105,67,67,0,0,0,0.0,unestimated
+F40,J1644-4559 low 8 MHz interior original vs header DM,subband visits,105,55,55,0,0,0,0.0,unestimated
+F40,J1644-4559 low 16 MHz edge original vs header DM,subband visits,105,62,62,0,0,0,0.0,unestimated
+F40,J1644-4559 low 16 MHz interior original vs header DM,subband visits,105,52,52,0,0,0,0.0,unestimated
+F40,J1644-4559 high 0 MHz central original vs header DM,subband visits,105,105,105,0,0,0,0.0,unestimated
+F40,J1644-4559 high 0 MHz edge original vs header DM,subband visits,105,104,104,0,0,0,0.0,unestimated
+F40,J1644-4559 high 0 MHz interior original vs header DM,subband visits,105,50,50,0,0,0,0.0,unestimated
+F40,J1644-4559 high 1 MHz central original vs header DM,subband visits,105,101,101,0,0,0,0.0,unestimated
+F40,J1644-4559 high 4 MHz edge original vs header DM,subband visits,105,56,56,0,0,0,0.0,unestimated
+F40,J1644-4559 high 4 MHz interior original vs header DM,subband visits,105,51,51,0,0,0,0.0,unestimated
+F40,J1644-4559 high 5 MHz edge original vs header DM,subband visits,105,58,58,0,0,0,0.0,unestimated
+F40,J1644-4559 high 5 MHz interior original vs header DM,subband visits,105,54,54,0,0,0,0.0,unestimated
+F40,J1644-4559 high 8 MHz central original vs header DM,subband visits,105,58,58,0,0,0,0.0,unestimated
+F40,J1644-4559 high 8 MHz edge original vs header DM,subband visits,105,54,54,0,0,0,0.0,unestimated
+F40,J1644-4559 high 8 MHz interior original vs header DM,subband visits,105,48,48,0,0,0,0.0,unestimated
+F40,J1644-4559 high 16 MHz edge original vs header DM,subband visits,105,55,55,0,0,0,0.0,unestimated
+F40,J1644-4559 high 16 MHz interior original vs header DM,subband visits,105,52,52,0,0,0,0.0,unestimated

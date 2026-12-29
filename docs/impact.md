@@ -89,6 +89,16 @@ Never add overlapping effects from different rows.
   injection. The paired table scores complete tracks. The separate
   change-time counts in the underlying results require the right block
   as well. Frozen and equal-control comparisons reuse the same groups.
+- [F37, F38, F41 and F42](tracking.md) score a known weak target
+  (`positive`) and, on straight pairs in F37–38, two distinct correct
+  localisations (`both`). Shared-midpoint tracking gained both members
+  in 49/120 cases where fixed never found the pair. F42 repeats the
+  four PG recordings from F41 and adds 60 new placements on the 15 FG
+  backgrounds. Control report counts are separate from target gains.
+- [F39 and F40](parkes-check.md) use the same ten files as F31.
+  F39 compares a channel with a different frequency at equal distance
+  from a reference. F40 scores the same channels at two dispersion
+  values. Neither measures how many distinct sources a survey would miss.
 
 ## A first archive sample for workunit comparisons
 

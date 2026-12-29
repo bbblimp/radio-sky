@@ -1,0 +1,55 @@
+// F37–38. Predict the residual path of a reported peak in a trial spectrum.
+#pragma once
+
+enum class Mask { fixed, narrow, sweep, track, wide, fit };
+struct Curve { double a, b, c; };
+struct Guard { Mask mode; int bin, tick; Curve curve; };
+
+const char* mask_name(Mask mode) {
+    switch (mode) {
+        case Mask::fixed: return "fixed";
+        case Mask::narrow: return "narrow";
+        case Mask::sweep: return "sweep";
+        case Mask::track: return "track";
+        case Mask::wide: return "wide";
+        case Mask::fit: return "fit";
+    }
+    throw std::invalid_argument("Unknown mask");
+}
+
+__device__ Peak masked_sum(const float2* data, int bin, Guard guard, int trial) {
+    const int delta = (bin-guard.bin+L+L/2)%L-L/2;
+    const Peak empty{-1,bin};
+    if (guard.mode == Mask::fixed || guard.mode == Mask::narrow)
+        return abs(delta) <= (guard.mode == Mask::fixed ? 160 : 3) ? empty : sum_bin(data,bin);
+    // A tick is 0.00125 Hz/s. Express travel in FFT bins per half segment.
+    const double step = (guard.tick-trial)*.00125*(L/rate)*(L/rate)/2;
+    const Curve p = guard.curve;
+    const double margin = guard.mode == Mask::wide ? 20 : 3;
+    const double range = margin + segments*fabs(step) + fabs(p.a) + fabs(p.b)
+                         + fabs(p.c)*(1.+1./(segments*segments));
+    if (abs(delta) > range) return sum_bin(data,bin);
+    if (guard.mode == Mask::sweep) return empty;
+    float sum = 0;
+    int used = 0;
+    for (int s=0; s<segments; ++s) {
+        // Normalised midpoint u, half-width h. The chord joining the
+        // quadratic's endpoints deviates by at most |c| h^2 inside.
+        const double h = 1./segments;
+        const double u = (2*s+1-segments)*h;
+        const double mid = (2*s+1-segments)*step + p.a + p.b*u + p.c*(u*u+h*h);
+        const double half = fabs(step + (p.b+2*p.c*u)*h);
+        if (fabs(delta-mid) <= margin+half+fabs(p.c)*h*h) continue;
+        float2 z = data[s*L+bin];
+        sum += z.x*z.x + z.y*z.y;
+        ++used;
+    }
+    return used ? Peak{sum/L,bin} : empty;
+}
+
+__global__ void masked_max(const float2* data, Peak* output, Guard guard, const Winner* base) {
+    int bin = blockIdx.x*threads+threadIdx.x;
+    int i = int(blockIdx.y);
+    int tick = base ? (base->initial-10)*16 + offset(i) : (i-10)*16;
+    reduce(masked_sum(data+i*N,bin,guard,tick),output+i*tiles+blockIdx.x);
+}
