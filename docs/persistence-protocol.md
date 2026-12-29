@@ -121,3 +121,25 @@ using identical acceptance tolerances before and after refinement,
 within half a bin and 0.01 Hz/s. Check the same track against each
 unmodified control. Report the largest control score and changes in the
 winning position. These are localisation tests with no alarm threshold.
+
+## F29 · Follow-up after F23–F24
+
+The expanded bank lost matched signals, and the adjacent test lost
+transients. Test one exploratory combination. Allocate one quarter of
+the control candidate budget to each of the ordinary FFT sum, fixed bank
+sum, wide bank sum and fixed bank peak. Retain each passing centre once.
+Leave unused slots empty after deduplication. Compare with each component
+at its full budget and with F24's two-branch split. Report all paired
+gains and losses. Use frozen calibration (10 per component) and the
+descriptive pooled-control cut (28 each). Keep the reference separate.
+
+Revisit the F23–F24 groups. For a separate check on the same backgrounds,
+draw fresh phases and centre bins 80–175 plus uniform offsets ±0.5.
+Generate three-carrier signals with modulation rates uniform in 2.4–4.1,
+gaps in 10.5–19.5, total energy 64 and duration 1, 2, 4 or 8 blocks with
+a uniform valid start. Use seed [260290, stream index] for the centre
+bin, offset, phases, rate, gap and starts in duration order, and 29000
+plus index for magnitudes. Keep the continuous parameters identical
+across the four durations. This is a conditional sensitivity comparison.
+It cannot independently verify the threshold calibration or establish
+a population mixture of sky sources.
