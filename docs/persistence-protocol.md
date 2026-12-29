@@ -101,3 +101,23 @@ transforms for each trial. Return peak power and bin per rate. Compare
 winners, per-rate bins, scores and recovery within half a bin and
 half a rate step. Time warm batches including GPU transfers, excluding
 shared reusable plan and coefficient setup. Keep all numerical mismatches.
+
+## F28 · Follow-up after inspecting the F27 comparison
+
+All four halfway injections chose an adjacent drift trial but missed
+the correct midpoint bin. Test a two-stage NumPy search. Keep the same
+21 coarse trials and scan ±0.02 Hz/s around the strongest trial in
+0.00125 Hz/s steps, including that trial, clipped to the original range.
+Return the largest score seen across both stages. The spacing is close
+to one Fourier bin of residual displacement over a workunit.
+
+Revisit the F27 inputs as exploratory checks. Before running the new
+search, specify eight new placements per PG recording. Draw a uniform
+continuous midpoint bin from 8000 to 25000, rate from −0.18 to +0.18 Hz/s
+and phase from a full turn, in that order using RNG seed [260280, PG
+index, placement]. Keep the original energy 512. Restore magnitudes
+once per recording with seed 28000 plus PG index. Count gains and losses
+using identical acceptance tolerances before and after refinement,
+within half a bin and 0.01 Hz/s. Check the same track against each
+unmodified control. Report the largest control score and changes in the
+winning position. These are localisation tests with no alarm threshold.
