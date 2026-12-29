@@ -1,0 +1,93 @@
+# Research plan
+
+## Parkes
+
+**First observation.** Can we independently estimate a known pulsar's
+dispersion measure from a small public observation of Murriyang, the CSIRO
+Parkes radio telescope? A frequency-dependent arrival delay offers a useful
+test of detecting a pattern spread over several channels.
+
+1. Select a high signal-to-noise observation from the [PULSE@Parkes student
+   database](https://research.csiro.au/pulseatparkes/database/). Start with
+   its eight-channel text product. Record the observation ID, channel centres,
+   time or phase scale, folding period and any applied dispersion correction.
+   Confirm that delays remain measurable. If the profiles were already aligned,
+   recover only a residual or choose another product.
+2. Choose a high-frequency reference profile. Estimate lags by cross-correlation
+   with each other channel. Check for whole-period ambiguity and fit lag against
+   the difference in inverse squared frequencies. Inspect fit residuals, vary
+   the reference channel and repeat after omitting each channel in turn.
+3. Freeze the result before comparing with the [ATNF Pulsar
+   Catalogue](https://www.atnf.csiro.au/research/pulsar/psrcat/). Report the
+   uncertainty, epoch and any correction already applied. Shuffle channel
+   labels as a negative control and repeat on a second observation.
+4. For finer resolution inspect [CSIRO's P595 products and format
+   notes](https://research.csiro.au/pulseatparkes/data-analysis/). Credit
+   the observers and follow [CSIRO's citation guidance](https://research.csiro.au/pulseatparkes/professionals/).
+   Folded profiles cannot recover individual events or the original electric field.
+
+Extensions include measuring pulse morphology across frequency, testing for
+variability across epochs and examining unusual transients in suitable
+time-resolved data. Before proposing a new source, check catalogues, instrumental
+artefacts, terrestrial interference, independent detections and sky localisation.
+Preserve inconclusive cases with their limitations.
+
+## SETI@home audit
+
+Read the [front-end paper](https://arxiv.org/html/2506.14718v1) alongside the
+[client and simulator](https://sourceforge.net/projects/seti-boinc/), and the
+[findings paper](https://arxiv.org/html/2506.14737v1) alongside
+[Nebula](https://sourceforge.net/projects/seti-science/). Pin versions and match
+each to a specific observing period. The publications describe an archive at
+NERSC. Access to raw Arecibo recordings remains unverified. Where needed, seek
+a documented baseband example from [Breakthrough Listen](https://breakthroughinitiatives.org/opendatasearch).
+
+| Audit item | Reproducible check |
+| --- | --- |
+| Time and frequency seams | Sweep event phase and subband offset through the splitter. Include both filter generations. |
+| Early termination | Reproduce the documented limits of 8 spikes and 30 total detections. Compare default and completed runs under interference. |
+| Numerical fidelity and speed | Compare scores near thresholds with a reference implementation. Record hardware, precision, elapsed time and peak memory. |
+| RFI rejection | Trace labelled injections from the input through candidate ranking. Count where and why each is lost. |
+| Information discarded | Compare raw samples, channel powers and detection lists. Record which tests become impossible at each step. |
+
+Keep documented design trade-offs separate from verified implementation bugs.
+Require a minimal reproducer for any claimed defect.
+
+## Signals worth testing
+
+- **Astrophysics.** Include dispersed pulses, periodic trains, variable sources,
+  scintillation and known terrestrial or instrumental lookalikes.
+- **Virtual Earth.** Simulate a beacon, FM, frequency shifts, bursts and multiple
+  carriers with common timing. Ask which remain observable as received power
+  falls. Compare at fixed received energy and report bandwidth and duty cycle.
+- **Dark Forest scenario.** A civilisation might minimise observable emissions.
+  Treat this as a selection effect. Vary the chance that a narrow beam crosses
+  the receiver, burst timing relative to observation gaps and leakage power.
+  Separately estimate the chance of observing any emission and the chance of
+  detecting it given that it was recorded. A null result cannot establish intent
+  or distinguish perfect silence from absence.
+- **Motion and clocks.** Test a constant fractional shift separately from changing
+  drift, orbital curvature and a common time scaling across carriers. A constant
+  gravitational shift is degenerate with unknown transmitted frequency. Use
+  known simulated trajectories to test time corrections, including receiver motion.
+
+Start with Fourier power, drift correction and autocorrelation as baselines.
+Compare cross-channel timing, cyclostationarity, chirplets and wavelets on the
+same inputs. Evaluate machine learning on entire held-out observing sessions
+to avoid leakage between overlapping windows. Include controls with no injections
+and realistic interference. Calibrate each method on separate data, accounting
+for all searched templates. Report recovery curves with uncertainty at the same
+false alarms per observing hour, along with computing cost and failure cases.
+
+## When to ask for feedback
+
+Prepare a one-page result for Parkes/CSIRO after reproducing a known measurement
+and one controlled comparison. Include an observation ID, rerun command, a plot
+with uncertainties, a failed case and one precise question about interpretation
+or instrumentation. No outreach is scheduled.
+
+For a future CSIRO or SKA observing proposal, identify one measured limitation
+that existing data cannot resolve. Quantify the effect of changing bandwidth,
+sampling, integration, polarisation, beam coverage or observing cadence.
+Estimate the data volume and state which observation would decide the question.
+Compare with the [home-built and SkyView options](skyview.md).
