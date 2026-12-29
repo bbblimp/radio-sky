@@ -113,3 +113,32 @@ localisations. The bright signal no longer has constant drift. Avoid
 using a linear match to classify its physical recovery. A straight
 model fitting one part of a curved signal can report it more than once.
 Keep zero and eight bins, and all curvature settings, separate.
+
+## F42 · Fit a curve after the F41 failure
+
+F41's 4- and 16-bin bends filled the second slot even on every
+bright-only input. Compare the linear track, a linear track with
+20 bins of padding instead of three, and an estimated quadratic
+track with three bins of padding. Keep the primary, trigger, remaining
+power sum, second report gate and scoring unchanged.
+
+In each of 16 segments dechirped at the winning drift, take the
+strongest bin within ±32 bins of the winner, wrapping as needed.
+Use only segment powers above 12 in noise units. Fit a quadratic
+by least squares to the offsets at segment midpoints in normalised
+time −1 to 1. Require eight usable segments with at least one in
+each outer quarter. Fall back to linear if coverage fails or any
+coefficient exceeds 64 bins in absolute value. For each trial mask
+the interval between the predicted segment endpoints, adding the
+maximum possible deviation from the chord (absolute quadratic
+coefficient divided by 256). These are exploratory parameter choices.
+
+Replay F41 separately. Add four new placements per FG recording
+with seed [260420, index, placement] and restoration 42000 + index.
+Use F41's draws and phases, bends 0, 4 and 16 bins and bright
+energies 1024 and 4096, with unmodified, bright-only, and weak-only
+controls. Record the number of usable segments and fitted coefficients,
+extra reports on the controls and paired weak recoveries. Reuse the
+4,096 F33 noise checks to count extra reports. The fit receives only
+the samples and measured primary. Do not use true curvature or which
+member of a pair won to set the mask.
