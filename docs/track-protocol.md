@@ -74,3 +74,18 @@ Report match counts, gains, losses, shape alone and shifted controls.
 Compare the outermost channel and the channels 4, 5, 8 and 16 MHz in
 with their reflections on each date. No inference of the physical cause
 or recommended instrument mask from this diagnostic.
+
+## F40 · Check the file headers after inspecting F39
+
+In an exploratory look at the 11 files we saw constant weights across
+each subband of each usable row. The Vela SUBINT DM is also slightly
+different from the earlier measured value used in F31. Record the
+weight ranges and number of nonuniform 128-channel groups per file,
+including all 26 subbands. Check the recorded calibration and RFI
+methods. A metadata field alone cannot establish the processing chain.
+
+Before rerunning the profile test, fix a sensitivity comparison. Keep
+the 21 F31 subbands and original central reference. Compare F31 with
+the exact SUBINT DM at steps 0, 1 and 8. Compare the two F39 channels
+using their shared local reference at steps 0, 4, 5, 8 and 16 under
+both DM choices. Keep paired changes and the alternate date separate.
