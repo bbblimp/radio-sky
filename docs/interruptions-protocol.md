@@ -67,3 +67,38 @@ comparison. The half-bin midpoint rule extrapolates a short early burst
 to the middle of the recording. Also report a diagnostic requiring the
 estimated frequency within half a bin at the burst centre and the same
 rate tolerance. Keep it separate from the primary endpoint.
+
+## F46 · A pulse clock with unknown starting phase
+
+The F09 simulation assumed a perfectly matched carrier. Use the same
+FG split as F43 with 128 nonoverlapping blocks of 8192 complex samples
+per recording. Restore with 46000 + index, divide by √2, add a
+noise-like pulse with 1.2 times the background voltage scale during
+one eighth of F08's 89.43 ms cycle, then requantise to signs. The
+clock is external and synthetic. Its period is supplied to one search.
+Never provide the start phase, carrier frequency or active pulses.
+
+Use default_rng([260460, index]) to draw in order one clock phase per
+block in [0,1), fractional carrier bin in [900,3200), and carrier phase
+in a full turn. Draw a complex unit-variance Gaussian pulse field, then
+independent Bernoulli(0.5) pulse activity and random phases per rotation.
+Keep at least one active pulse. Test continuous, on-pulse and half a
+cycle later, on-pulse with missing rotations, and on-pulse with phase
+reset independently every rotation. Set each injected energy to 48
+before quantisation. Omit carrier drift in these short blocks.
+
+Use either full-record FFT power or the largest FFT power in any of
+eight equal phase windows, divided by the actual number of contributing
+samples. Include a deliberately mistimed clock gaining one rotation
+across the block. Also try the maximum of the full score and the
+correct-period score minus ln(8). Search all FFT bins. At each
+method's own cut count matches within half a bin, removing control
+coincidences. Report any alerts separately, including cases where the
+winner is displaced by multiples of the pulse frequency, within half
+a bin at harmonic orders ±1 through ±4.
+
+Set each strict cut to permit 10 alerts on 640 pulse-only training
+blocks. Report transfer to 1,280 pulse-only evaluation blocks and
+separately show a descriptive equal-load check of 20 alerts on those
+same evaluation controls. Also show load on original sign blocks.
+Retain the continuous carrier as a counterexample.
