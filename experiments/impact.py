@@ -294,6 +294,30 @@ def validation():
         yield row("F40", f"{source} {side} {distance} MHz {method} original vs header DM",
                   "subband visits", *totals)
 
+    from experiments.interruption_analysis import analyse, comparisons as interruption_pairs
+
+    for finding, description, before, after in interruption_pairs(analyse()):
+        yield row(finding, description, "FG evaluation placements", 80, len(before), len(after),
+                  len(after-before), len(before-after))
+
+    clock = {}
+    for r in load("pulse-blocks"):
+        if r["positive"]:
+            clock.setdefault((r["mode"], r["case"], r["method"]), {})[r["source"]] = r
+    for (mode, case, method), data in clock.items():
+        for ref in ("whole", "wrong"):
+            if method == ref or (ref == "wrong" and method == "whole"):
+                continue
+            earlier = clock[mode, case, ref]
+            if len(data) != 10 or data.keys() != earlier.keys():
+                raise ValueError("Incomplete clock test")
+            yield row("F46", f"{mode} {case} {ref} vs {method}", "FG pulse blocks",
+                      sum(int(r["n"]) for r in data.values()),
+                      sum(int(r["positive"]) for r in earlier.values()),
+                      sum(int(r["positive"]) for r in data.values()),
+                      sum(int(r["gain_"+ref]) for r in data.values()),
+                      sum(int(r["loss_"+ref]) for r in data.values()))
+
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")

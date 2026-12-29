@@ -1,9 +1,10 @@
 // F37–38. Predict the residual path of a reported peak in a trial spectrum.
 #pragma once
 
-enum class Mask { fixed, narrow, sweep, track, wide, fit };
+enum class Mask { fixed, narrow, sweep, track, wide, fit, local3, local5 };
 struct Curve { double a, b, c; };
-struct Guard { Mask mode; int bin, tick; Curve curve; };
+struct Positions { unsigned active; int delta[segments]; };
+struct Guard { Mask mode; int bin, tick; Curve curve; Positions positions; };
 
 const char* mask_name(Mask mode) {
     switch (mode) {
@@ -13,6 +14,8 @@ const char* mask_name(Mask mode) {
         case Mask::track: return "track";
         case Mask::wide: return "wide";
         case Mask::fit: return "fit";
+        case Mask::local3: return "local3";
+        case Mask::local5: return "local5";
     }
     throw std::invalid_argument("Unknown mask");
 }
@@ -25,9 +28,10 @@ __device__ Peak masked_sum(const float2* data, int bin, Guard guard, int trial) 
     // A tick is 0.00125 Hz/s. Express travel in FFT bins per half segment.
     const double step = (guard.tick-trial)*.00125*(L/rate)*(L/rate)/2;
     const Curve p = guard.curve;
-    const double margin = guard.mode == Mask::wide ? 20 : 3;
+    const bool local = guard.mode == Mask::local3 || guard.mode == Mask::local5;
+    const double margin = guard.mode == Mask::wide ? 20 : guard.mode == Mask::local5 ? 5 : 3;
     const double range = margin + segments*fabs(step) + fabs(p.a) + fabs(p.b)
-                         + fabs(p.c)*(1.+1./(segments*segments));
+                         + fabs(p.c)*(1.+1./(segments*segments)) + (local ? 32 : 0);
     if (abs(delta) > range) return sum_bin(data,bin);
     if (guard.mode == Mask::sweep) return empty;
     float sum = 0;
@@ -39,7 +43,12 @@ __device__ Peak masked_sum(const float2* data, int bin, Guard guard, int trial) 
         const double u = (2*s+1-segments)*h;
         const double mid = (2*s+1-segments)*step + p.a + p.b*u + p.c*(u*u+h*h);
         const double half = fabs(step + (p.b+2*p.c*u)*h);
-        if (fabs(delta-mid) <= margin+half+fabs(p.c)*h*h) continue;
+        // For a local guard the measured offset is relative to the primary
+        // drift correction. A segment without evidence keeps all its power.
+        if (local) {
+            if ((guard.positions.active & (1u<<s)) &&
+                fabs(delta-mid-guard.positions.delta[s]) <= margin+half) continue;
+        } else if (fabs(delta-mid) <= margin+half+fabs(p.c)*h*h) continue;
         float2 z = data[s*L+bin];
         sum += z.x*z.x + z.y*z.y;
         ++used;

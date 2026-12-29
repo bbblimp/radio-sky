@@ -102,3 +102,39 @@ blocks. Report transfer to 1,280 pulse-only evaluation blocks and
 separately show a descriptive equal-load check of 20 alerts on those
 same evaluation controls. Also show load on original sign blocks.
 Retain the continuous carrier as a counterexample.
+
+## F47 · Follow the source outside the measurement window
+
+In F43–45 the secondary cut trained on the mixed controls suppressed
+every weak target. Several strong peaks reached ±32 bins or disappeared
+from that window. Before trying a fix, retain those failures. Add
+fresh placements on the same five FG calibration backgrounds, and
+evaluate on all four PG recordings (used previously for F41–42).
+Use eight placements per FG and 16 per PG. Index FG by original key
+and PG by 15 plus position in PG order. Use [260470, index, placement]
+and restoration 47000 + index. Keep the F43 cases, bursts, energy,
+signs, grid, primary gate, and target and control matching rules.
+
+Compare fit and local5 to the same five-bin segment mask with a
+measurement radius of 96 instead of 32 bins. Keep the segment
+threshold at 12 (reach12) or reduce it to 8 (reach8). Keep the
+four-segment minimum, falling back to straight tracking. Score at
+the original cut, the frozen 14/280 calibration budget and a separate
+descriptive equal-load comparison at 22/448 evaluation controls.
+Check for loss of real burst matches when a wide measurement window
+picks up the weak signal as the neighbour fades. Count coincidences
+and paired gains and losses. Replay the F33 noise checks.
+
+## F48 · Are the pulse-period offsets a frequency grid effect?
+
+In F46, many reported frequencies fell near integer multiples of
+the supplied clock rate away from the injected carrier. Repeat the
+experiment with fresh placements using seed [260480, index] and
+restoration 48000 + index. Keep the F46 split, clock, controls, energy,
+phase gates and matching tolerance in original bins. Compare ordinary
+and fourfold zero-padded FFT grids for both whole and gated searches
+and the combined rule. Keep the one-rotation error as a negative
+control. Recalibrate the maximum for each method and grid. Report
+paired changes in correct carriers and counts of harmonic offsets.
+Keep phase resets and missed rotations separate. This comparison
+changes frequency sampling while fixing the available data duration.

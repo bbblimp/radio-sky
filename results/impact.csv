@@ -1097,3 +1097,211 @@ F40,J1644-4559 high 8 MHz edge original vs header DM,subband visits,105,54,54,0,
 F40,J1644-4559 high 8 MHz interior original vs header DM,subband visits,105,48,48,0,0,0,0.0,unestimated
 F40,J1644-4559 high 16 MHz edge original vs header DM,subband visits,105,55,55,0,0,0,0.0,unestimated
 F40,J1644-4559 high 16 MHz interior original vs header DM,subband visits,105,52,52,0,0,0,0.0,unestimated
+F43,straight original track vs fit,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight original track vs local3,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight original fit vs local3,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight original track vs local5,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight original fit vs local5,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,straight within track vs local3,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight within fit vs local3,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight within track vs local5,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F44,straight within fit vs local5,FG evaluation placements,80,55,55,0,0,0,0.0,unestimated
+F43,curve original track vs fit,FG evaluation placements,80,80,54,26,0,26,32.5,unestimated
+F44,curve original track vs local3,FG evaluation placements,80,80,54,26,0,26,32.5,unestimated
+F44,curve original fit vs local3,FG evaluation placements,80,54,54,0,0,0,0.0,unestimated
+F44,curve original track vs local5,FG evaluation placements,80,80,54,26,0,26,32.5,unestimated
+F44,curve original fit vs local5,FG evaluation placements,80,54,54,0,0,0,0.0,unestimated
+F44,curve frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,curve within track vs local3,FG evaluation placements,80,80,54,26,0,26,32.5,unestimated
+F44,curve within fit vs local3,FG evaluation placements,80,54,54,0,0,0,0.0,unestimated
+F44,curve within track vs local5,FG evaluation placements,80,80,54,26,0,26,32.5,unestimated
+F44,curve within fit vs local5,FG evaluation placements,80,54,54,0,0,0,0.0,unestimated
+F43,centre original track vs fit,FG evaluation placements,80,80,52,28,0,28,35.0,unestimated
+F44,centre original track vs local3,FG evaluation placements,80,80,43,37,0,37,46.25,unestimated
+F44,centre original fit vs local3,FG evaluation placements,80,52,43,11,2,9,11.25,unestimated
+F44,centre original track vs local5,FG evaluation placements,80,80,43,37,0,37,46.25,unestimated
+F44,centre original fit vs local5,FG evaluation placements,80,52,43,11,2,9,11.25,unestimated
+F44,centre frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,centre within track vs local3,FG evaluation placements,80,80,43,37,0,37,46.25,unestimated
+F44,centre within fit vs local3,FG evaluation placements,80,52,43,11,2,9,11.25,unestimated
+F44,centre within track vs local5,FG evaluation placements,80,80,43,37,0,37,46.25,unestimated
+F44,centre within fit vs local5,FG evaluation placements,80,52,43,11,2,9,11.25,unestimated
+F43,start original track vs fit,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start original track vs local3,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start original fit vs local3,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start original track vs local5,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start original fit vs local5,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,start within track vs local3,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start within fit vs local3,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start within track vs local5,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F44,start within fit vs local5,FG evaluation placements,80,80,56,24,0,24,30.0,unestimated
+F43,fade original track vs fit,FG evaluation placements,80,80,53,27,0,27,33.75,unestimated
+F44,fade original track vs local3,FG evaluation placements,80,80,79,1,0,1,1.25,unestimated
+F44,fade original fit vs local3,FG evaluation placements,80,53,79,1,27,-26,-32.5,unestimated
+F44,fade original track vs local5,FG evaluation placements,80,80,73,7,0,7,8.75,unestimated
+F44,fade original fit vs local5,FG evaluation placements,80,53,73,4,24,-20,-25.0,unestimated
+F44,fade frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade within track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade within fit vs local3,FG evaluation placements,80,53,80,0,27,-27,-33.75,unestimated
+F44,fade within track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,fade within fit vs local5,FG evaluation placements,80,53,80,0,27,-27,-33.75,unestimated
+F43,corner original track vs fit,FG evaluation placements,80,80,57,23,0,23,28.75,unestimated
+F44,corner original track vs local3,FG evaluation placements,80,80,79,1,0,1,1.25,unestimated
+F44,corner original fit vs local3,FG evaluation placements,80,57,79,0,22,-22,-27.5,unestimated
+F44,corner original track vs local5,FG evaluation placements,80,80,79,1,0,1,1.25,unestimated
+F44,corner original fit vs local5,FG evaluation placements,80,57,79,0,22,-22,-27.5,unestimated
+F44,corner frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner within track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner within fit vs local3,FG evaluation placements,80,77,80,0,3,-3,-3.75,unestimated
+F44,corner within track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,corner within fit vs local5,FG evaluation placements,80,77,80,0,3,-3,-3.75,unestimated
+F43,ripple original track vs fit,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple original track vs local3,FG evaluation placements,80,80,75,5,0,5,6.25,unestimated
+F44,ripple original fit vs local3,FG evaluation placements,80,80,75,5,0,5,6.25,unestimated
+F44,ripple original track vs local5,FG evaluation placements,80,80,77,3,0,3,3.75,unestimated
+F44,ripple original fit vs local5,FG evaluation placements,80,80,77,3,0,3,3.75,unestimated
+F44,ripple frozen track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple frozen fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple frozen track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple frozen fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple pooled track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple pooled fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple pooled track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple pooled fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple within track vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple within fit vs local3,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple within track vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F44,ripple within fit vs local5,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid original primary overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid original track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid original fit overlap vs gap,FG evaluation placements,80,80,61,19,0,19,23.75,unestimated
+F45,centre burst mid original local3 overlap vs gap,FG evaluation placements,80,64,3,63,2,61,76.25,unestimated
+F45,centre burst mid original local5 overlap vs gap,FG evaluation placements,80,64,3,63,2,61,76.25,unestimated
+F45,centre burst mid frozen track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid frozen fit overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid frozen local3 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid frozen local5 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid pooled track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid pooled fit overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid pooled local3 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,centre burst mid pooled local5 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid original primary overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active original primary overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid original track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active original track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid original fit overlap vs gap,FG evaluation placements,80,27,80,0,53,-53,-66.25,unestimated
+F45,start burst active original fit overlap vs gap,FG evaluation placements,80,1,80,0,79,-79,-98.75,unestimated
+F45,start burst mid original local3 overlap vs gap,FG evaluation placements,80,27,27,4,4,0,0.0,unestimated
+F45,start burst active original local3 overlap vs gap,FG evaluation placements,80,3,2,2,1,1,1.25,unestimated
+F45,start burst mid original local5 overlap vs gap,FG evaluation placements,80,27,27,4,4,0,0.0,unestimated
+F45,start burst active original local5 overlap vs gap,FG evaluation placements,80,3,2,2,1,1,1.25,unestimated
+F45,start burst mid frozen track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active frozen track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid frozen fit overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active frozen fit overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid frozen local3 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active frozen local3 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid frozen local5 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active frozen local5 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid pooled track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active pooled track overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid pooled fit overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active pooled fit overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid pooled local3 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active pooled local3 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst mid pooled local5 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F45,start burst active pooled local5 overlap vs gap,FG evaluation placements,80,80,80,0,0,0,0.0,unestimated
+F46,frozen continuous whole vs clock,FG pulse blocks,1280,200,1268,0,1068,-1068,-83.438,unestimated
+F46,frozen continuous wrong vs clock,FG pulse blocks,1280,1267,1268,11,12,-1,-0.078,unestimated
+F46,frozen continuous whole vs wrong,FG pulse blocks,1280,200,1267,0,1067,-1067,-83.359,unestimated
+F46,frozen continuous whole vs combined,FG pulse blocks,1280,200,228,0,28,-28,-2.188,unestimated
+F46,frozen continuous wrong vs combined,FG pulse blocks,1280,1267,228,1039,0,1039,81.172,unestimated
+F46,frozen aligned whole vs clock,FG pulse blocks,1280,1280,1231,49,0,49,3.828,unestimated
+F46,frozen aligned wrong vs clock,FG pulse blocks,1280,1280,1231,49,0,49,3.828,unestimated
+F46,frozen aligned whole vs wrong,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,frozen aligned whole vs combined,FG pulse blocks,1280,1280,1245,35,0,35,2.734,unestimated
+F46,frozen aligned wrong vs combined,FG pulse blocks,1280,1280,1245,35,0,35,2.734,unestimated
+F46,frozen opposite whole vs clock,FG pulse blocks,1280,1275,1053,225,3,222,17.344,unestimated
+F46,frozen opposite wrong vs clock,FG pulse blocks,1280,1280,1053,227,0,227,17.734,unestimated
+F46,frozen opposite whole vs wrong,FG pulse blocks,1280,1275,1280,0,5,-5,-0.391,unestimated
+F46,frozen opposite whole vs combined,FG pulse blocks,1280,1275,1068,210,3,207,16.172,unestimated
+F46,frozen opposite wrong vs combined,FG pulse blocks,1280,1280,1068,212,0,212,16.562,unestimated
+F46,frozen missing whole vs clock,FG pulse blocks,1280,1280,1271,9,0,9,0.703,unestimated
+F46,frozen missing wrong vs clock,FG pulse blocks,1280,1280,1271,9,0,9,0.703,unestimated
+F46,frozen missing whole vs wrong,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,frozen missing whole vs combined,FG pulse blocks,1280,1280,1276,4,0,4,0.312,unestimated
+F46,frozen missing wrong vs combined,FG pulse blocks,1280,1280,1276,4,0,4,0.312,unestimated
+F46,frozen reset whole vs clock,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,frozen reset wrong vs clock,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,frozen reset whole vs wrong,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,frozen reset whole vs combined,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,frozen reset wrong vs combined,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,equal continuous whole vs clock,FG pulse blocks,1280,189,1270,0,1081,-1081,-84.453,unestimated
+F46,equal continuous wrong vs clock,FG pulse blocks,1280,1267,1270,9,12,-3,-0.234,unestimated
+F46,equal continuous whole vs wrong,FG pulse blocks,1280,189,1267,0,1078,-1078,-84.219,unestimated
+F46,equal continuous whole vs combined,FG pulse blocks,1280,189,196,0,7,-7,-0.547,unestimated
+F46,equal continuous wrong vs combined,FG pulse blocks,1280,1267,196,1071,0,1071,83.672,unestimated
+F46,equal aligned whole vs clock,FG pulse blocks,1280,1279,1235,44,0,44,3.438,unestimated
+F46,equal aligned wrong vs clock,FG pulse blocks,1280,1280,1235,45,0,45,3.516,unestimated
+F46,equal aligned whole vs wrong,FG pulse blocks,1280,1279,1280,0,1,-1,-0.078,unestimated
+F46,equal aligned whole vs combined,FG pulse blocks,1280,1279,1241,38,0,38,2.969,unestimated
+F46,equal aligned wrong vs combined,FG pulse blocks,1280,1280,1241,39,0,39,3.047,unestimated
+F46,equal opposite whole vs clock,FG pulse blocks,1280,1272,1056,221,5,216,16.875,unestimated
+F46,equal opposite wrong vs clock,FG pulse blocks,1280,1280,1056,224,0,224,17.5,unestimated
+F46,equal opposite whole vs wrong,FG pulse blocks,1280,1272,1280,0,8,-8,-0.625,unestimated
+F46,equal opposite whole vs combined,FG pulse blocks,1280,1272,1060,217,5,212,16.562,unestimated
+F46,equal opposite wrong vs combined,FG pulse blocks,1280,1280,1060,220,0,220,17.188,unestimated
+F46,equal missing whole vs clock,FG pulse blocks,1280,1280,1272,8,0,8,0.625,unestimated
+F46,equal missing wrong vs clock,FG pulse blocks,1280,1280,1272,8,0,8,0.625,unestimated
+F46,equal missing whole vs wrong,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,equal missing whole vs combined,FG pulse blocks,1280,1280,1274,6,0,6,0.469,unestimated
+F46,equal missing wrong vs combined,FG pulse blocks,1280,1280,1274,6,0,6,0.469,unestimated
+F46,equal reset whole vs clock,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,equal reset wrong vs clock,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,equal reset whole vs wrong,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,equal reset whole vs combined,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F46,equal reset wrong vs combined,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
