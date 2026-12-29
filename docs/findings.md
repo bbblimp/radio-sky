@@ -70,6 +70,12 @@ replay. Neither the test suite nor the impact summary downloads data.
 | [F52 · phase resets](../tests/findings/test_f52_rotations.py) | [Adding powers across rotations](clock-visits.md) located 281 of 384 weak delayed carriers coarsely and 15 precisely. | Measure the follow-up cost of each broad frequency candidate. |
 | [F53 · clock offsets](../tests/findings/test_f53_phase.py) | [Timing and frequency refinement](clock-visits.md) gained 154 precise identifications and lost 39 at equal workload. | Test unknown periods, drift and different pulse widths. |
 | [F54 · redundant searches](../tests/findings/test_f54_shortcut.py) | [Skipping 921 redundant GPU searches](transfer.md) preserved all reports across 3,222 inputs. | Measure the skip rate on a representative mix of primary triggers. |
+| [F55 · period uncertainty](../tests/findings/test_f55_uncertainty.py) | Trying [five clock rates](clock-motion.md) raised correct pairs from 138 to 259 of 384 after a one-eighth cycle slip. | Measure the period uncertainty and duty cycle distribution of the sources under study. |
+| [F56 · moving carrier](../tests/findings/test_f56_motion.py) | With a [6.375-bin change](clock-motion.md) the four-bin search got 182 first frequencies right and zero complete pairs. | Define a motion range and score every visit separately. |
+| [F57 · phase windows](../tests/findings/test_f57_orders.py) | [Denser timing](clock-motion.md) and averaging recovered 283 of 384 pairs versus 249 with the original windows. | Check clock ambiguity across wider ranges of strength and pulse width. |
+| [F58 · mixed calibration](../tests/findings/test_f58_mixture.py) | [Pooled thresholds](mixture.md) reduced extras by 268 but lost 210 continuous targets across 1,400 trials. | Estimate the frequency of each type of bright neighbour and retain burst checks. |
+| [F59 · independent clock offsets](../tests/findings/test_f59_separate.py) | The [wide search with separate offsets and averaging](clock-motion.md) gained 120 and lost 38 of 384 pairs with uniformly varying motion. | Test a third visit with independent motion constraints. |
+| [F60 · pre-existing peaks](../tests/findings/test_f60_background.py) | Of 35 extra reports at 16×, [20 matched an original peak](mixture.md) and zero matched the next recording. | Place targets near the original peaks and quantify losses before considering a veto. |
 
 The [standalone C++ selector test](../tests/test_retention.cpp) also checks
 the cap, spike reservation, ordering and malformed input. See [build commands](lab.md#reproduce).

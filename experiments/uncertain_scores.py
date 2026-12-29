@@ -6,7 +6,7 @@ import numpy as np
 
 from experiments.older_inputs import KEYS
 from experiments.refinement_scores import RESULTS, emit, read
-from experiments.uncertain_inputs import (BLOCKS, CONDITIONS, CONTROL, DENSE, ERRORS, INJECTED,
+from experiments.uncertain_inputs import (BLOCKS, CONDITIONS, CONTROL, DENSE, ERRORS,
                                           TRAIN, draws, offsets)
 from experiments.uncertain_search import CLOCKS, FIELDS, LENGTH, METHODS, ROTATIONS
 

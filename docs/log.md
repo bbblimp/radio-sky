@@ -235,16 +235,32 @@ scans and matched every report issued by the offline rule. All
 comparisons use archived benchmark signs and synthetic signals. The
 Parkes question remains unsent.
 
+## 2026-12-30 · Timing errors, motion and review workload
+
+We fixed [F55–58](uncertainty-protocol.md) at `1b826b6`. Trying
+nearby clock rates helped when the nominal period was wrong.
+Denser timing reduced clock offsets. A four-bin displacement limit
+also exposed cases where only one visit had the correct frequency.
+On the GPU, calibration across three neighbour strengths cut review
+workload while losing weak carriers and bursts.
+
+At `87cc2c8` we fixed F59 and F60. In [F59](clock-motion.md) widening
+the range sometimes paired the carrier in one visit with a clock
+offset in the other. Independent clock orders recovered some pairs.
+The [F60 audit](mixture.md) traced 94 of 323 extra reports to matches
+with peaks on two original backgrounds. This provides no physical
+identification. The historical client remains unchanged. The Parkes
+question remains unsent.
+
 ### Next work, in order
 
-1. Check the Parkes channel weighting against documentation or expert
+1. Follow synthetic carriers through a third visit with a motion
+   prediction fixed before scoring. Keep missing visits and changing
+   period controls. Quantify both false associations and missed pairs.
+2. Inject near the two pre-existing peaks from F60. Vary frequency
+   separation and drift to test the risk of excluding those regions.
+3. Check the Parkes channel weighting against documentation or expert
    guidance. Compare calibrated and uncalibrated profiles where available.
-2. Vary the frequency between simulated visits and perturb the supplied
-   period. Compare joint and single-visit decisions at a fixed workload,
-   keeping the disappearing source and random phase controls.
-3. Test whether calibration across several neighbour strengths keeps
-   review workload predictable on a different mix of shapes and strengths.
-   Preserve a separate test for bursts shorter than a gap.
-4. Trace the remaining interference filters and repeat-visit grouping.
+4. Trace remaining interference filters and repeat-visit grouping.
    Establish archive coverage and deployed configurations before
    estimating the prevalence of any loss mechanism.

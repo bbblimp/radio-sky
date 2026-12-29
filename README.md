@@ -11,6 +11,22 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## What if a signal changes between visits?
+
+We put a repeating carrier into pairs of Arecibo recordings and changed
+its frequency on the second simulated visit. Searching a wider range
+of motion and checking each visit's clock offsets separately recovered
+**203 of 384 pairs**, up from 121, when the change varied uniformly
+over eight Fourier bins in either direction. For a small, fixed change
+the narrower search won, 246 to 199.
+
+[![Clock and frequency uncertainty in simulated repeat visits](results/clock-motion.svg)](docs/clock-motion.md)
+
+Getting the frequency right on the first visit can hide a wrong answer
+on the second. The [clock and motion study](docs/clock-motion.md)
+shows when those errors occur and how the result changes with the
+accuracy of the supplied pulse period.
+
 ## Can a pulse clock lead us to the wrong frequency?
 
 A signal that repeats in time can produce several plausible frequency
@@ -37,9 +53,10 @@ aggressive filter alone.
 
 The review workload changed sharply with the neighbour’s strength.
 Our [GPU replay](docs/transfer.md) skipped 921 redundant passes while
-preserving every report across 3,222 trials. The same tests show why
-a threshold calibrated at one strength can give misleading results at
-another.
+preserving every report across 3,222 trials. On ten other backgrounds,
+[calibrating across several strengths](docs/mixture.md) cut extra
+reports from 323 to 55 at the cost of 210 continuous targets. We traced
+94 of the original extra reports to matches with pre-existing peaks.
 
 ## Can we find a weak signal as a brighter one crosses it?
 
@@ -117,8 +134,8 @@ instrument context and open question for Parkes](docs/returns.md).
   peak recovered 62 of 120 weak targets hidden by a steady neighbour.
   [Closer targets remained difficult](docs/refined-search.md).
 
-[54 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
-· [Latest experimental design](docs/transfer-protocol.md)
+[60 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [Latest experimental design](docs/uncertainty-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?
 

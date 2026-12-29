@@ -7,7 +7,6 @@ import numpy as np
 from experiments.visit_search import GATES, GRID, LENGTH, ROTATIONS, gates
 
 CLOCKS = (0, -1, 1, -2, 2)  # steps of 1/16 rotation gained across a block
-MOVES = (0, *(s*d for d in range(2, 17, 2) for s in (-1, 1)))  # quarter bins
 ORDERS = np.array([0, -1, 1, -2, 2, -3, 3, -4, 4])
 FINE = np.array([0., -.25, .25])
 METHODS = ("first", "tied", "move", "bank", "both", "dense", "soft")
@@ -26,11 +25,11 @@ def spectrum(x, rate):
     return best
 
 
-def match(a, b):
+def match(a, b, bound=4):
     """Best admissible second-visit bin per first-visit bin, circular at Nyquist."""
     best = b.copy()
     steps = np.zeros_like(b, dtype=np.int8)
-    for step in MOVES[1:]:
+    for step in (s*d for d in range(2, 4*bound+1, 2) for s in (-1, 1)):
         other = np.roll(b, -step, axis=1)
         better = other > best
         steps[better] = step
@@ -74,11 +73,11 @@ def soft(z):
     return maximum + np.log(np.exp(z-maximum[..., None]).mean(axis=-1))
 
 
-def winner(a, b, centre, step, clock, moving=False):
+def winner(a, b, centre, step, clock, moving=False, bound=4):
     """Refine a common clock order. Compare the two best distinct orders."""
     grid = a[..., None] + b[..., None, :]
     offset = FINE[None, :, None] - FINE[None, None, :]
-    allowed = abs(step[:, None, None]-offset) <= 4 if moving else offset == 0
+    allowed = abs(step[:, None, None]-offset) <= bound if moving else offset == 0
     z = np.where(allowed[:, None, :, :], grid, -np.inf).reshape(len(a), len(ORDERS), -1)
     order_scores = z.max(axis=2)
     best = order_scores.argmax(axis=1)

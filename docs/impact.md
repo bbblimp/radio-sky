@@ -123,6 +123,19 @@ Never add overlapping effects from different rows.
   Both exclude control matches at the stated tolerance. For example,
   the F53 delayed case gained 154 exact matches and lost 39 at equal
   control workload. Its 251 baseline misses fell to 136.
+- [F55–57 and F59](clock-motion.md) use 384 synthetic pairs on
+  six recorded backgrounds. Rows marked `first` require a match
+  on visit one. The `joint` endpoint requires the correct frequency
+  on each visit. A joint miss can result from a displacement outside
+  the model's allowed range. F59 uses fresh placements. Each row
+  compares the same blocks under two methods.
+- [F58 and F60](mixture.md) use 40 placements on ten recordings
+  per strength and shape. F58 compares thresholds at the midpoint
+  and, for early bursts, also at their active centre. F60 reuses
+  the same continuous targets across seven shapes. Its zero losses
+  when setting aside matches to original peaks depend on where the
+  targets were placed. Review costs appear in the separate control
+  counts, outside the target-miss columns.
 
 ## A first archive sample for workunit comparisons
 

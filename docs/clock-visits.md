@@ -129,6 +129,10 @@ every precise match.
 [Fresh peaks](../results/phase-scores.csv) · [F53 results](../results/phase-summary.csv)
 · [Individual gains and losses](../results/impact.csv)
 
+In the [follow-up](clock-motion.md) we changed the clock period
+and shifted the carrier between visits. We scored the first visit
+and both visits separately.
+
 ## What remains uncertain?
 
 The 384 pairs share six backgrounds from four dates. These experiments

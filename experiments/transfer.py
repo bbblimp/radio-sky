@@ -1,6 +1,7 @@
 """F50. Compare F49 policies on older workunits, retaining paired placement IDs."""
 
 from collections import defaultdict
+from functools import partial
 
 from experiments.interruption_analysis import matches, score
 from experiments.neighbours import threshold
@@ -37,7 +38,7 @@ def index(rows, cases=None):
 def outcomes(groups, policies=None):
     primary = threshold()
     if policies is None:
-        policies = {m: (lambda row, c=c: select(row, c)) for m, c in frozen().items()}
+        policies = {m: partial(select, cuts=c) for m, c in frozen().items()}
     for key, group in groups.items():
         ratio, shape, target, span = key
         ctrl = groups[ratio, shape, "none", 0]

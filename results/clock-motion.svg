@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1140 540">
+<title>When does a wider search help?</title>
+<desc>Correct frequency matches in both visits at equal control workload. Trying nearby pulse rates helped with clock errors. Widening the allowed frequency change helped with large changes but hurt on a small one.</desc>
+<rect width="1140" height="540" rx="14" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="44" text-anchor="start" font-weight="bold" font-size="28" fill="#f5f9ff">When does a wider search help?</text>
+<text x="32" y="76" text-anchor="start" font-weight="normal" font-size="17" fill="#bed2e2">Correct frequency in both visits   /   384 injected pairs per row   /   Six alerts per 384 control pairs</text>
+<rect x="570" y="105" width="1" height="349" fill="#426078"/>
+<text x="32" y="126" text-anchor="start" font-weight="bold" font-size="20" fill="#f5f9ff">Pulse timing error</text>
+<text x="32" y="151" text-anchor="start" font-weight="normal" font-size="15" fill="#bed2e2">Cycles gained or lost during one block</text>
+<rect x="32" y="171" width="13" height="13" fill="#ffbc78"/>
+<text x="52" y="184" text-anchor="start" font-weight="bold" font-size="16" fill="#ffbc78">Fixed rate</text>
+<rect x="179" y="171" width="13" height="13" fill="#60ddc3"/>
+<text x="199" y="184" text-anchor="start" font-weight="bold" font-size="16" fill="#60ddc3">Five rates</text>
+<text x="32" y="226" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">None</text>
+<rect x="151" y="205" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="205" width="311.25" height="13" fill="#ffbc78"/>
+<text x="470.25" y="217" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">249</text>
+<rect x="151" y="224" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="224" width="311.25" height="13" fill="#60ddc3"/>
+<text x="470.25" y="236" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">249</text>
+<text x="32" y="275" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">1/32 cycle</text>
+<rect x="151" y="254" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="254" width="302.5" height="13" fill="#ffbc78"/>
+<text x="461.5" y="266" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">242</text>
+<rect x="151" y="273" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="273" width="321.25" height="13" fill="#60ddc3"/>
+<text x="480.25" y="285" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">257</text>
+<text x="32" y="324" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">3/32 cycle</text>
+<rect x="151" y="303" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="303" width="198.75" height="13" fill="#ffbc78"/>
+<text x="357.75" y="315" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">159</text>
+<rect x="151" y="322" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="322" width="308.75" height="13" fill="#60ddc3"/>
+<text x="467.75" y="334" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">247</text>
+<text x="32" y="373" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">1/8 cycle</text>
+<rect x="151" y="352" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="352" width="172.5" height="13" fill="#ffbc78"/>
+<text x="331.5" y="364" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">138</text>
+<rect x="151" y="371" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="371" width="323.75" height="13" fill="#60ddc3"/>
+<text x="482.75" y="383" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">259</text>
+<text x="32" y="422" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">1/4 cycle</text>
+<rect x="151" y="401" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="401" width="71.25" height="13" fill="#ffbc78"/>
+<text x="230.25" y="413" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">57</text>
+<rect x="151" y="420" width="375" height="13" fill="#213e54"/>
+<rect x="151" y="420" width="176.25" height="13" fill="#60ddc3"/>
+<text x="335.25" y="432" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">141</text>
+<text x="151.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">0</text>
+<text x="276.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">100</text>
+<text x="401.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">200</text>
+<text x="526.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">300</text>
+<text x="602" y="126" text-anchor="start" font-weight="bold" font-size="20" fill="#f5f9ff">Carrier frequency change</text>
+<text x="602" y="151" text-anchor="start" font-weight="normal" font-size="15" fill="#bed2e2">Shift between visits in original Fourier bins</text>
+<rect x="602" y="171" width="13" height="13" fill="#ffbc78"/>
+<text x="622" y="184" text-anchor="start" font-weight="bold" font-size="16" fill="#ffbc78">±4 bins</text>
+<rect x="749" y="171" width="13" height="13" fill="#60ddc3"/>
+<text x="769" y="184" text-anchor="start" font-weight="bold" font-size="16" fill="#60ddc3">±8 bins, separate offsets¹</text>
+<text x="602" y="226" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">None</text>
+<rect x="721" y="205" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="205" width="292.5" height="13" fill="#ffbc78"/>
+<text x="1021.5" y="217" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">234</text>
+<rect x="721" y="224" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="224" width="311.25" height="13" fill="#60ddc3"/>
+<text x="1040.25" y="236" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">249</text>
+<text x="602" y="275" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">2.125 bins</text>
+<rect x="721" y="254" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="254" width="307.5" height="13" fill="#ffbc78"/>
+<text x="1036.5" y="266" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">246</text>
+<rect x="721" y="273" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="273" width="248.75" height="13" fill="#60ddc3"/>
+<text x="977.75" y="285" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">199</text>
+<text x="602" y="324" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">6.375 bins</text>
+<rect x="721" y="303" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="303" width="0.0" height="13" fill="#ffbc78"/>
+<text x="729.0" y="315" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">0</text>
+<rect x="721" y="322" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="322" width="246.25" height="13" fill="#60ddc3"/>
+<text x="975.25" y="334" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">197</text>
+<text x="602" y="373" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">Uniform ±8</text>
+<rect x="721" y="352" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="352" width="151.25" height="13" fill="#ffbc78"/>
+<text x="880.25" y="364" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">121</text>
+<rect x="721" y="371" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="371" width="253.75" height="13" fill="#60ddc3"/>
+<text x="982.75" y="383" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">203</text>
+<text x="602" y="422" text-anchor="start" font-weight="normal" font-size="16" fill="#f5f9ff">10 bins</text>
+<rect x="721" y="401" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="401" width="0.0" height="13" fill="#ffbc78"/>
+<text x="729.0" y="413" text-anchor="start" font-weight="bold" font-size="15" fill="#ffbc78">0</text>
+<rect x="721" y="420" width="375" height="13" fill="#213e54"/>
+<rect x="721" y="420" width="0.0" height="13" fill="#60ddc3"/>
+<text x="729.0" y="432" text-anchor="start" font-weight="bold" font-size="15" fill="#60ddc3">0</text>
+<text x="721.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">0</text>
+<text x="846.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">100</text>
+<text x="971.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">200</text>
+<text x="1096.0" y="463" text-anchor="middle" font-weight="normal" font-size="14" fill="#bed2e2">300</text>
+<text x="32" y="496" text-anchor="start" font-weight="normal" font-size="15" fill="#bed2e2">¹ The wider method also averages over possible pulse timings. Both methods miss shifts beyond their reach.</text>
+<text x="32" y="520" text-anchor="start" font-weight="normal" font-size="15" fill="#bed2e2">The panels use separate simulated signals on the same six recorded backgrounds. Counts overlap across rows.</text>
+</g></svg>

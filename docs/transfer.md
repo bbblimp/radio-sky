@@ -7,6 +7,9 @@ bright-only controls. With a weaker neighbour that rose to 84.
 A threshold calibrated at one strength did not control workload
 across the other strengths.
 
+The [follow-up](mixture.md) tests pooled and conditional thresholds
+and traces extra reports to peaks in the unmodified inputs.
+
 ## Which observations were new?
 
 We downloaded [Lunatics Test WUs](http://lunatics.kwsn.info/index.php?action=downloads;sa=view;down=18)

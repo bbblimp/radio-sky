@@ -321,6 +321,18 @@ def validation():
             yield row(finding, description, "paired TW blocks", n, len(before), len(after),
                       len(after-before), len(before-after))
 
+    from experiments import background_audit, mixture, order_scores, uncertain_scores
+
+    for finding, name, n, a, b in uncertain_scores.comparisons(uncertain_scores.results()):
+        yield row(finding, name, "paired TW blocks", n, len(a), len(b), len(b-a), len(a-b))
+    for finding, population, pairs in (
+            ("F58", "FG placements", mixture.comparisons(mixture.study()[2])),
+            ("F59", "paired TW blocks", order_scores.comparisons(order_scores.results())),
+            ("F60", "FG placements across shapes", background_audit.comparisons(background_audit.study())),
+    ):
+        for name, n, a, b in pairs:
+            yield row(finding, name, population, n, len(a), len(b), len(b-a), len(a-b))
+
 
 def clock_comparisons(finding, file):
     clock = {}

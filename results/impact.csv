@@ -2002,3 +2002,382 @@ F53,equal reset_off48 exact phase vs both,paired TW blocks,384,383,379,5,1,4,1.0
 F53,equal reset_off48 coarse joint vs both,paired TW blocks,384,289,260,42,13,29,7.552,unestimated
 F53,equal reset_off48 coarse offsets vs both,paired TW blocks,384,289,260,41,12,29,7.552,unestimated
 F53,equal reset_off48 coarse phase vs both,paired TW blocks,384,261,260,9,8,1,0.26,unestimated
+F55,frozen clock0 first first vs bank,paired TW blocks,384,224,135,122,33,89,23.177,unestimated
+F55,frozen clock0 joint tied vs bank,paired TW blocks,384,135,135,11,11,0,0.0,unestimated
+F55,frozen clock1 first first vs bank,paired TW blocks,384,238,127,155,44,111,28.906,unestimated
+F55,frozen clock1 joint tied vs bank,paired TW blocks,384,142,127,46,31,15,3.906,unestimated
+F55,frozen clock3 first first vs bank,paired TW blocks,384,293,137,183,27,156,40.625,unestimated
+F55,frozen clock3 joint tied vs bank,paired TW blocks,384,225,137,131,43,88,22.917,unestimated
+F55,frozen clock4 first first vs bank,paired TW blocks,384,321,125,219,23,196,51.042,unestimated
+F55,frozen clock4 joint tied vs bank,paired TW blocks,384,246,125,164,43,121,31.51,unestimated
+F55,frozen clock8 first first vs bank,paired TW blocks,384,368,243,135,10,125,32.552,unestimated
+F55,frozen clock8 joint tied vs bank,paired TW blocks,384,332,243,117,28,89,23.177,unestimated
+F56,frozen clock0 first first vs both,paired TW blocks,384,224,137,123,36,87,22.656,unestimated
+F56,frozen clock0 first tied vs move,paired TW blocks,384,135,149,4,18,-14,-3.646,unestimated
+F56,frozen clock0 first tied vs both,paired TW blocks,384,135,137,16,18,-2,-0.521,unestimated
+F56,frozen clock0 first move vs both,paired TW blocks,384,149,137,25,13,12,3.125,unestimated
+F56,frozen clock0 joint tied vs move,paired TW blocks,384,135,152,4,21,-17,-4.427,unestimated
+F56,frozen clock0 joint tied vs both,paired TW blocks,384,135,139,16,20,-4,-1.042,unestimated
+F56,frozen clock0 joint move vs both,paired TW blocks,384,152,139,25,12,13,3.385,unestimated
+F56,frozen move3 first first vs both,paired TW blocks,384,224,133,131,40,91,23.698,unestimated
+F56,frozen move3 first tied vs move,paired TW blocks,384,147,139,46,38,8,2.083,unestimated
+F56,frozen move3 first tied vs both,paired TW blocks,384,147,133,56,42,14,3.646,unestimated
+F56,frozen move3 first move vs both,paired TW blocks,384,139,133,21,15,6,1.562,unestimated
+F56,frozen move3 joint tied vs move,paired TW blocks,384,147,142,44,39,5,1.302,unestimated
+F56,frozen move3 joint tied vs both,paired TW blocks,384,147,134,55,42,13,3.385,unestimated
+F56,frozen move3 joint move vs both,paired TW blocks,384,142,134,22,14,8,2.083,unestimated
+F56,frozen move17 first first vs both,paired TW blocks,384,224,131,125,32,93,24.219,unestimated
+F56,frozen move17 first tied vs move,paired TW blocks,384,296,137,180,21,159,41.406,unestimated
+F56,frozen move17 first tied vs both,paired TW blocks,384,296,131,182,17,165,42.969,unestimated
+F56,frozen move17 first move vs both,paired TW blocks,384,137,131,18,12,6,1.562,unestimated
+F56,frozen move17 joint tied vs move,paired TW blocks,384,384,139,245,0,245,63.802,unestimated
+F56,frozen move17 joint tied vs both,paired TW blocks,384,384,131,253,0,253,65.885,unestimated
+F56,frozen move17 joint move vs both,paired TW blocks,384,139,131,20,12,8,2.083,unestimated
+F56,frozen move51 first first vs both,paired TW blocks,384,224,202,105,83,22,5.729,unestimated
+F56,frozen move51 first tied vs move,paired TW blocks,384,304,208,125,29,96,25.0,unestimated
+F56,frozen move51 first tied vs both,paired TW blocks,384,304,202,136,34,102,26.562,unestimated
+F56,frozen move51 first move vs both,paired TW blocks,384,208,202,18,12,6,1.562,unestimated
+F56,frozen move51 joint tied vs move,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F56,frozen move51 joint tied vs both,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F56,frozen move51 joint move vs both,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F56,frozen combined first first vs both,paired TW blocks,384,293,150,171,28,143,37.24,unestimated
+F56,frozen combined first tied vs move,paired TW blocks,384,339,207,152,20,132,34.375,unestimated
+F56,frozen combined first tied vs both,paired TW blocks,384,339,150,202,13,189,49.219,unestimated
+F56,frozen combined first move vs both,paired TW blocks,384,207,150,118,61,57,14.844,unestimated
+F56,frozen combined joint tied vs move,paired TW blocks,384,384,209,175,0,175,45.573,unestimated
+F56,frozen combined joint tied vs both,paired TW blocks,384,384,150,234,0,234,60.938,unestimated
+F56,frozen combined joint move vs both,paired TW blocks,384,209,150,119,60,59,15.365,unestimated
+F56,frozen once first first vs both,paired TW blocks,384,224,233,53,62,-9,-2.344,unestimated
+F56,frozen once first tied vs move,paired TW blocks,384,249,256,37,44,-7,-1.823,unestimated
+F56,frozen once first tied vs both,paired TW blocks,384,249,233,68,52,16,4.167,unestimated
+F56,frozen once first move vs both,paired TW blocks,384,256,233,46,23,23,5.99,unestimated
+F56,frozen reset first first vs both,paired TW blocks,384,383,375,9,1,8,2.083,unestimated
+F56,frozen reset first tied vs move,paired TW blocks,384,379,377,6,4,2,0.521,unestimated
+F56,frozen reset first tied vs both,paired TW blocks,384,379,375,8,4,4,1.042,unestimated
+F56,frozen reset first move vs both,paired TW blocks,384,377,375,5,3,2,0.521,unestimated
+F56,frozen reset joint tied vs move,paired TW blocks,384,379,384,0,5,-5,-1.302,unestimated
+F56,frozen reset joint tied vs both,paired TW blocks,384,379,384,0,5,-5,-1.302,unestimated
+F56,frozen reset joint move vs both,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F57,frozen clock0 joint tied vs dense,paired TW blocks,384,135,104,50,19,31,8.073,unestimated
+F57,frozen clock0 joint tied vs soft,paired TW blocks,384,135,101,53,19,34,8.854,unestimated
+F57,frozen clock0 joint dense vs soft,paired TW blocks,384,104,101,8,5,3,0.781,unestimated
+F57,frozen once first tied vs dense,paired TW blocks,384,249,238,40,29,11,2.865,unestimated
+F57,frozen once first tied vs soft,paired TW blocks,384,249,231,41,23,18,4.688,unestimated
+F57,frozen once first dense vs soft,paired TW blocks,384,238,231,19,12,7,1.823,unestimated
+F57,frozen reset joint tied vs dense,paired TW blocks,384,379,377,2,0,2,0.521,unestimated
+F57,frozen reset joint tied vs soft,paired TW blocks,384,379,376,3,0,3,0.781,unestimated
+F57,frozen reset joint dense vs soft,paired TW blocks,384,377,376,1,0,1,0.26,unestimated
+F55,equal clock0 first first vs bank,paired TW blocks,384,224,135,122,33,89,23.177,unestimated
+F55,equal clock0 joint tied vs bank,paired TW blocks,384,135,135,11,11,0,0.0,unestimated
+F55,equal clock1 first first vs bank,paired TW blocks,384,238,127,155,44,111,28.906,unestimated
+F55,equal clock1 joint tied vs bank,paired TW blocks,384,142,127,46,31,15,3.906,unestimated
+F55,equal clock3 first first vs bank,paired TW blocks,384,290,137,180,27,153,39.844,unestimated
+F55,equal clock3 joint tied vs bank,paired TW blocks,384,225,137,131,43,88,22.917,unestimated
+F55,equal clock4 first first vs bank,paired TW blocks,384,321,125,219,23,196,51.042,unestimated
+F55,equal clock4 joint tied vs bank,paired TW blocks,384,246,125,164,43,121,31.51,unestimated
+F55,equal clock8 first first vs bank,paired TW blocks,384,366,243,134,11,123,32.031,unestimated
+F55,equal clock8 joint tied vs bank,paired TW blocks,384,327,243,115,31,84,21.875,unestimated
+F56,equal clock0 first first vs both,paired TW blocks,384,224,137,123,36,87,22.656,unestimated
+F56,equal clock0 first tied vs move,paired TW blocks,384,135,149,4,18,-14,-3.646,unestimated
+F56,equal clock0 first tied vs both,paired TW blocks,384,135,137,16,18,-2,-0.521,unestimated
+F56,equal clock0 first move vs both,paired TW blocks,384,149,137,25,13,12,3.125,unestimated
+F56,equal clock0 joint tied vs move,paired TW blocks,384,135,152,4,21,-17,-4.427,unestimated
+F56,equal clock0 joint tied vs both,paired TW blocks,384,135,139,16,20,-4,-1.042,unestimated
+F56,equal clock0 joint move vs both,paired TW blocks,384,152,139,25,12,13,3.385,unestimated
+F56,equal move3 first first vs both,paired TW blocks,384,224,133,131,40,91,23.698,unestimated
+F56,equal move3 first tied vs move,paired TW blocks,384,147,139,46,38,8,2.083,unestimated
+F56,equal move3 first tied vs both,paired TW blocks,384,147,133,56,42,14,3.646,unestimated
+F56,equal move3 first move vs both,paired TW blocks,384,139,133,21,15,6,1.562,unestimated
+F56,equal move3 joint tied vs move,paired TW blocks,384,147,142,44,39,5,1.302,unestimated
+F56,equal move3 joint tied vs both,paired TW blocks,384,147,134,55,42,13,3.385,unestimated
+F56,equal move3 joint move vs both,paired TW blocks,384,142,134,22,14,8,2.083,unestimated
+F56,equal move17 first first vs both,paired TW blocks,384,224,131,125,32,93,24.219,unestimated
+F56,equal move17 first tied vs move,paired TW blocks,384,296,137,180,21,159,41.406,unestimated
+F56,equal move17 first tied vs both,paired TW blocks,384,296,131,182,17,165,42.969,unestimated
+F56,equal move17 first move vs both,paired TW blocks,384,137,131,18,12,6,1.562,unestimated
+F56,equal move17 joint tied vs move,paired TW blocks,384,384,139,245,0,245,63.802,unestimated
+F56,equal move17 joint tied vs both,paired TW blocks,384,384,131,253,0,253,65.885,unestimated
+F56,equal move17 joint move vs both,paired TW blocks,384,139,131,20,12,8,2.083,unestimated
+F56,equal move51 first first vs both,paired TW blocks,384,224,202,105,83,22,5.729,unestimated
+F56,equal move51 first tied vs move,paired TW blocks,384,303,208,125,30,95,24.74,unestimated
+F56,equal move51 first tied vs both,paired TW blocks,384,303,202,136,35,101,26.302,unestimated
+F56,equal move51 first move vs both,paired TW blocks,384,208,202,18,12,6,1.562,unestimated
+F56,equal move51 joint tied vs move,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F56,equal move51 joint tied vs both,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F56,equal move51 joint move vs both,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F56,equal combined first first vs both,paired TW blocks,384,290,150,170,30,140,36.458,unestimated
+F56,equal combined first tied vs move,paired TW blocks,384,339,208,151,20,131,34.115,unestimated
+F56,equal combined first tied vs both,paired TW blocks,384,339,150,202,13,189,49.219,unestimated
+F56,equal combined first move vs both,paired TW blocks,384,208,150,118,60,58,15.104,unestimated
+F56,equal combined joint tied vs move,paired TW blocks,384,384,210,174,0,174,45.312,unestimated
+F56,equal combined joint tied vs both,paired TW blocks,384,384,150,234,0,234,60.938,unestimated
+F56,equal combined joint move vs both,paired TW blocks,384,210,150,119,59,60,15.625,unestimated
+F56,equal once first first vs both,paired TW blocks,384,224,235,51,62,-11,-2.865,unestimated
+F56,equal once first tied vs move,paired TW blocks,384,248,256,37,45,-8,-2.083,unestimated
+F56,equal once first tied vs both,paired TW blocks,384,248,235,66,53,13,3.385,unestimated
+F56,equal once first move vs both,paired TW blocks,384,256,235,44,23,21,5.469,unestimated
+F56,equal reset first first vs both,paired TW blocks,384,383,376,8,1,7,1.823,unestimated
+F56,equal reset first tied vs move,paired TW blocks,384,379,378,5,4,1,0.26,unestimated
+F56,equal reset first tied vs both,paired TW blocks,384,379,376,7,4,3,0.781,unestimated
+F56,equal reset first move vs both,paired TW blocks,384,378,376,4,2,2,0.521,unestimated
+F56,equal reset joint tied vs move,paired TW blocks,384,379,384,0,5,-5,-1.302,unestimated
+F56,equal reset joint tied vs both,paired TW blocks,384,379,384,0,5,-5,-1.302,unestimated
+F56,equal reset joint move vs both,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F57,equal clock0 joint tied vs dense,paired TW blocks,384,135,104,50,19,31,8.073,unestimated
+F57,equal clock0 joint tied vs soft,paired TW blocks,384,135,101,53,19,34,8.854,unestimated
+F57,equal clock0 joint dense vs soft,paired TW blocks,384,104,101,8,5,3,0.781,unestimated
+F57,equal once first tied vs dense,paired TW blocks,384,248,236,41,29,12,3.125,unestimated
+F57,equal once first tied vs soft,paired TW blocks,384,248,231,40,23,17,4.427,unestimated
+F57,equal once first dense vs soft,paired TW blocks,384,236,231,17,12,5,1.302,unestimated
+F57,equal reset joint tied vs dense,paired TW blocks,384,379,377,2,0,2,0.521,unestimated
+F57,equal reset joint tied vs soft,paired TW blocks,384,379,376,3,0,3,0.781,unestimated
+F57,equal reset joint dense vs soft,paired TW blocks,384,377,376,1,0,1,0.26,unestimated
+F58,4x straight full 16 mid original vs pooled,FG placements,40,26,30,0,4,-4,-10.0,unestimated
+F58,4x straight full 16 mid original vs conditional,FG placements,40,26,31,0,5,-5,-12.5,unestimated
+F58,4x curve full 16 mid original vs pooled,FG placements,40,23,30,0,7,-7,-17.5,unestimated
+F58,4x curve full 16 mid original vs conditional,FG placements,40,23,32,0,9,-9,-22.5,unestimated
+F58,4x centre full 16 mid original vs pooled,FG placements,40,26,31,0,5,-5,-12.5,unestimated
+F58,4x centre full 16 mid original vs conditional,FG placements,40,26,32,0,6,-6,-15.0,unestimated
+F58,4x centre centre 2 mid original vs pooled,FG placements,40,32,40,0,8,-8,-20.0,unestimated
+F58,4x centre centre 2 mid original vs conditional,FG placements,40,32,40,0,8,-8,-20.0,unestimated
+F58,4x centre centre 4 mid original vs pooled,FG placements,40,16,33,0,17,-17,-42.5,unestimated
+F58,4x centre centre 4 mid original vs conditional,FG placements,40,16,34,0,18,-18,-45.0,unestimated
+F58,4x start full 16 mid original vs pooled,FG placements,40,26,34,0,8,-8,-20.0,unestimated
+F58,4x start full 16 mid original vs conditional,FG placements,40,26,36,0,10,-10,-25.0,unestimated
+F58,4x start start 2 mid original vs pooled,FG placements,40,35,40,0,5,-5,-12.5,unestimated
+F58,4x start start 2 mid original vs conditional,FG placements,40,35,40,0,5,-5,-12.5,unestimated
+F58,4x start start 2 active original vs pooled,FG placements,40,28,38,0,10,-10,-25.0,unestimated
+F58,4x start start 2 active original vs conditional,FG placements,40,28,39,0,11,-11,-27.5,unestimated
+F58,4x start start 4 mid original vs pooled,FG placements,40,24,38,0,14,-14,-35.0,unestimated
+F58,4x start start 4 mid original vs conditional,FG placements,40,24,38,0,14,-14,-35.0,unestimated
+F58,4x start start 4 active original vs pooled,FG placements,40,7,33,0,26,-26,-65.0,unestimated
+F58,4x start start 4 active original vs conditional,FG placements,40,7,34,0,27,-27,-67.5,unestimated
+F58,4x fade full 16 mid original vs pooled,FG placements,40,24,29,0,5,-5,-12.5,unestimated
+F58,4x fade full 16 mid original vs conditional,FG placements,40,24,31,0,7,-7,-17.5,unestimated
+F58,4x corner full 16 mid original vs pooled,FG placements,40,31,35,0,4,-4,-10.0,unestimated
+F58,4x corner full 16 mid original vs conditional,FG placements,40,31,36,0,5,-5,-12.5,unestimated
+F58,4x ripple full 16 mid original vs pooled,FG placements,40,25,29,0,4,-4,-10.0,unestimated
+F58,4x ripple full 16 mid original vs conditional,FG placements,40,25,31,0,6,-6,-15.0,unestimated
+F58,8x straight full 16 mid original vs pooled,FG placements,40,25,30,0,5,-5,-12.5,unestimated
+F58,8x straight full 16 mid original vs conditional,FG placements,40,25,31,0,6,-6,-15.0,unestimated
+F58,8x curve full 16 mid original vs pooled,FG placements,40,26,33,0,7,-7,-17.5,unestimated
+F58,8x curve full 16 mid original vs conditional,FG placements,40,26,33,0,7,-7,-17.5,unestimated
+F58,8x centre full 16 mid original vs pooled,FG placements,40,21,28,0,7,-7,-17.5,unestimated
+F58,8x centre full 16 mid original vs conditional,FG placements,40,21,29,0,8,-8,-20.0,unestimated
+F58,8x centre centre 2 mid original vs pooled,FG placements,40,27,40,0,13,-13,-32.5,unestimated
+F58,8x centre centre 2 mid original vs conditional,FG placements,40,27,30,2,5,-3,-7.5,unestimated
+F58,8x centre centre 4 mid original vs pooled,FG placements,40,13,33,0,20,-20,-50.0,unestimated
+F58,8x centre centre 4 mid original vs conditional,FG placements,40,13,24,0,11,-11,-27.5,unestimated
+F58,8x start full 16 mid original vs pooled,FG placements,40,27,35,0,8,-8,-20.0,unestimated
+F58,8x start full 16 mid original vs conditional,FG placements,40,27,34,0,7,-7,-17.5,unestimated
+F58,8x start start 2 mid original vs pooled,FG placements,40,37,40,0,3,-3,-7.5,unestimated
+F58,8x start start 2 mid original vs conditional,FG placements,40,37,36,1,0,1,2.5,unestimated
+F58,8x start start 2 active original vs pooled,FG placements,40,27,39,0,12,-12,-30.0,unestimated
+F58,8x start start 2 active original vs conditional,FG placements,40,27,26,3,2,1,2.5,unestimated
+F58,8x start start 4 mid original vs pooled,FG placements,40,22,36,0,14,-14,-35.0,unestimated
+F58,8x start start 4 mid original vs conditional,FG placements,40,22,24,4,6,-2,-5.0,unestimated
+F58,8x start start 4 active original vs pooled,FG placements,40,3,31,0,28,-28,-70.0,unestimated
+F58,8x start start 4 active original vs conditional,FG placements,40,3,15,1,13,-12,-30.0,unestimated
+F58,8x fade full 16 mid original vs pooled,FG placements,40,22,29,0,7,-7,-17.5,unestimated
+F58,8x fade full 16 mid original vs conditional,FG placements,40,22,28,0,6,-6,-15.0,unestimated
+F58,8x corner full 16 mid original vs pooled,FG placements,40,27,32,0,5,-5,-12.5,unestimated
+F58,8x corner full 16 mid original vs conditional,FG placements,40,27,32,0,5,-5,-12.5,unestimated
+F58,8x ripple full 16 mid original vs pooled,FG placements,40,27,29,0,2,-2,-5.0,unestimated
+F58,8x ripple full 16 mid original vs conditional,FG placements,40,27,32,0,5,-5,-12.5,unestimated
+F58,16x straight full 16 mid original vs pooled,FG placements,40,26,31,0,5,-5,-12.5,unestimated
+F58,16x straight full 16 mid original vs conditional,FG placements,40,26,29,0,3,-3,-7.5,unestimated
+F58,16x curve full 16 mid original vs pooled,FG placements,40,27,34,0,7,-7,-17.5,unestimated
+F58,16x curve full 16 mid original vs conditional,FG placements,40,27,34,0,7,-7,-17.5,unestimated
+F58,16x centre full 16 mid original vs pooled,FG placements,40,23,29,0,6,-6,-15.0,unestimated
+F58,16x centre full 16 mid original vs conditional,FG placements,40,23,29,0,6,-6,-15.0,unestimated
+F58,16x centre centre 2 mid original vs pooled,FG placements,40,29,40,0,11,-11,-27.5,unestimated
+F58,16x centre centre 2 mid original vs conditional,FG placements,40,29,26,3,0,3,7.5,unestimated
+F58,16x centre centre 4 mid original vs pooled,FG placements,40,14,36,0,22,-22,-55.0,unestimated
+F58,16x centre centre 4 mid original vs conditional,FG placements,40,14,16,3,5,-2,-5.0,unestimated
+F58,16x start full 16 mid original vs pooled,FG placements,40,25,36,0,11,-11,-27.5,unestimated
+F58,16x start full 16 mid original vs conditional,FG placements,40,25,34,0,9,-9,-22.5,unestimated
+F58,16x start start 2 mid original vs pooled,FG placements,40,36,40,0,4,-4,-10.0,unestimated
+F58,16x start start 2 mid original vs conditional,FG placements,40,36,36,0,0,0,0.0,unestimated
+F58,16x start start 2 active original vs pooled,FG placements,40,24,38,0,14,-14,-35.0,unestimated
+F58,16x start start 2 active original vs conditional,FG placements,40,24,22,4,2,2,5.0,unestimated
+F58,16x start start 4 mid original vs pooled,FG placements,40,24,37,0,13,-13,-32.5,unestimated
+F58,16x start start 4 mid original vs conditional,FG placements,40,24,21,6,3,3,7.5,unestimated
+F58,16x start start 4 active original vs pooled,FG placements,40,5,31,0,26,-26,-65.0,unestimated
+F58,16x start start 4 active original vs conditional,FG placements,40,5,7,2,4,-2,-5.0,unestimated
+F58,16x fade full 16 mid original vs pooled,FG placements,40,23,29,0,6,-6,-15.0,unestimated
+F58,16x fade full 16 mid original vs conditional,FG placements,40,23,28,0,5,-5,-12.5,unestimated
+F58,16x corner full 16 mid original vs pooled,FG placements,40,25,32,0,7,-7,-17.5,unestimated
+F58,16x corner full 16 mid original vs conditional,FG placements,40,25,32,0,7,-7,-17.5,unestimated
+F58,16x ripple full 16 mid original vs pooled,FG placements,40,25,29,0,4,-4,-10.0,unestimated
+F58,16x ripple full 16 mid original vs conditional,FG placements,40,25,32,0,7,-7,-17.5,unestimated
+F58,32x straight full 16 mid original vs pooled,FG placements,40,26,32,0,6,-6,-15.0,unestimated
+F58,32x straight full 16 mid original vs conditional,FG placements,40,26,26,0,0,0,0.0,unestimated
+F58,32x curve full 16 mid original vs pooled,FG placements,40,27,33,0,6,-6,-15.0,unestimated
+F58,32x curve full 16 mid original vs conditional,FG placements,40,27,33,0,6,-6,-15.0,unestimated
+F58,32x centre full 16 mid original vs pooled,FG placements,40,22,29,0,7,-7,-17.5,unestimated
+F58,32x centre full 16 mid original vs conditional,FG placements,40,22,26,0,4,-4,-10.0,unestimated
+F58,32x centre centre 2 mid original vs pooled,FG placements,40,27,40,0,13,-13,-32.5,unestimated
+F58,32x centre centre 2 mid original vs conditional,FG placements,40,27,22,5,0,5,12.5,unestimated
+F58,32x centre centre 4 mid original vs pooled,FG placements,40,12,33,0,21,-21,-52.5,unestimated
+F58,32x centre centre 4 mid original vs conditional,FG placements,40,12,12,1,1,0,0.0,unestimated
+F58,32x start full 16 mid original vs pooled,FG placements,40,26,35,0,9,-9,-22.5,unestimated
+F58,32x start full 16 mid original vs conditional,FG placements,40,26,26,1,1,0,0.0,unestimated
+F58,32x start start 2 mid original vs pooled,FG placements,40,35,40,0,5,-5,-12.5,unestimated
+F58,32x start start 2 mid original vs conditional,FG placements,40,35,35,0,0,0,0.0,unestimated
+F58,32x start start 2 active original vs pooled,FG placements,40,26,39,0,13,-13,-32.5,unestimated
+F58,32x start start 2 active original vs conditional,FG placements,40,26,21,5,0,5,12.5,unestimated
+F58,32x start start 4 mid original vs pooled,FG placements,40,25,37,0,12,-12,-30.0,unestimated
+F58,32x start start 4 mid original vs conditional,FG placements,40,25,20,5,0,5,12.5,unestimated
+F58,32x start start 4 active original vs pooled,FG placements,40,6,30,0,24,-24,-60.0,unestimated
+F58,32x start start 4 active original vs conditional,FG placements,40,6,1,5,0,5,12.5,unestimated
+F58,32x fade full 16 mid original vs pooled,FG placements,40,22,28,0,6,-6,-15.0,unestimated
+F58,32x fade full 16 mid original vs conditional,FG placements,40,22,24,0,2,-2,-5.0,unestimated
+F58,32x corner full 16 mid original vs pooled,FG placements,40,27,33,0,6,-6,-15.0,unestimated
+F58,32x corner full 16 mid original vs conditional,FG placements,40,27,27,0,0,0,0.0,unestimated
+F58,32x ripple full 16 mid original vs pooled,FG placements,40,27,31,0,4,-4,-10.0,unestimated
+F58,32x ripple full 16 mid original vs conditional,FG placements,40,27,32,0,5,-5,-12.5,unestimated
+F58,64x straight full 16 mid original vs pooled,FG placements,40,24,30,0,6,-6,-15.0,unestimated
+F58,64x straight full 16 mid original vs conditional,FG placements,40,24,24,0,0,0,0.0,unestimated
+F58,64x curve full 16 mid original vs pooled,FG placements,40,24,31,0,7,-7,-17.5,unestimated
+F58,64x curve full 16 mid original vs conditional,FG placements,40,24,24,0,0,0,0.0,unestimated
+F58,64x centre full 16 mid original vs pooled,FG placements,40,23,29,0,6,-6,-15.0,unestimated
+F58,64x centre full 16 mid original vs conditional,FG placements,40,23,23,0,0,0,0.0,unestimated
+F58,64x centre centre 2 mid original vs pooled,FG placements,40,26,40,0,14,-14,-35.0,unestimated
+F58,64x centre centre 2 mid original vs conditional,FG placements,40,26,23,3,0,3,7.5,unestimated
+F58,64x centre centre 4 mid original vs pooled,FG placements,40,14,33,0,19,-19,-47.5,unestimated
+F58,64x centre centre 4 mid original vs conditional,FG placements,40,14,11,3,0,3,7.5,unestimated
+F58,64x start full 16 mid original vs pooled,FG placements,40,21,30,0,9,-9,-22.5,unestimated
+F58,64x start full 16 mid original vs conditional,FG placements,40,21,21,0,0,0,0.0,unestimated
+F58,64x start start 2 mid original vs pooled,FG placements,40,34,40,0,6,-6,-15.0,unestimated
+F58,64x start start 2 mid original vs conditional,FG placements,40,34,33,1,0,1,2.5,unestimated
+F58,64x start start 2 active original vs pooled,FG placements,40,28,39,0,11,-11,-27.5,unestimated
+F58,64x start start 2 active original vs conditional,FG placements,40,28,24,4,0,4,10.0,unestimated
+F58,64x start start 4 mid original vs pooled,FG placements,40,23,36,0,13,-13,-32.5,unestimated
+F58,64x start start 4 mid original vs conditional,FG placements,40,23,19,4,0,4,10.0,unestimated
+F58,64x start start 4 active original vs pooled,FG placements,40,7,30,0,23,-23,-57.5,unestimated
+F58,64x start start 4 active original vs conditional,FG placements,40,7,3,4,0,4,10.0,unestimated
+F58,64x fade full 16 mid original vs pooled,FG placements,40,25,32,0,7,-7,-17.5,unestimated
+F58,64x fade full 16 mid original vs conditional,FG placements,40,25,25,0,0,0,0.0,unestimated
+F58,64x corner full 16 mid original vs pooled,FG placements,40,26,32,0,6,-6,-15.0,unestimated
+F58,64x corner full 16 mid original vs conditional,FG placements,40,26,26,0,0,0,0.0,unestimated
+F58,64x ripple full 16 mid original vs pooled,FG placements,40,33,34,0,1,-1,-2.5,unestimated
+F58,64x ripple full 16 mid original vs conditional,FG placements,40,33,33,0,0,0,0.0,unestimated
+F59,frozen same first four vs eight,paired TW blocks,384,145,148,0,3,-3,-0.781,unestimated
+F59,frozen same joint four vs eight,paired TW blocks,384,150,154,0,4,-4,-1.042,unestimated
+F59,frozen same first eight vs separate,paired TW blocks,384,148,148,0,0,0,0.0,unestimated
+F59,frozen same joint eight vs separate,paired TW blocks,384,154,154,0,0,0,0.0,unestimated
+F59,frozen same first separate vs average,paired TW blocks,384,148,127,47,26,21,5.469,unestimated
+F59,frozen same joint separate vs average,paired TW blocks,384,154,135,45,26,19,4.948,unestimated
+F59,frozen same first four vs average,paired TW blocks,384,145,127,47,29,18,4.688,unestimated
+F59,frozen same joint four vs average,paired TW blocks,384,150,135,45,30,15,3.906,unestimated
+F59,frozen small first four vs eight,paired TW blocks,384,136,166,16,46,-30,-7.812,unestimated
+F59,frozen small joint four vs eight,paired TW blocks,384,138,236,0,98,-98,-25.521,unestimated
+F59,frozen small first eight vs separate,paired TW blocks,384,166,152,40,26,14,3.646,unestimated
+F59,frozen small joint eight vs separate,paired TW blocks,384,236,216,55,35,20,5.208,unestimated
+F59,frozen small first separate vs average,paired TW blocks,384,152,120,64,32,32,8.333,unestimated
+F59,frozen small joint separate vs average,paired TW blocks,384,216,185,60,29,31,8.073,unestimated
+F59,frozen small first four vs average,paired TW blocks,384,136,120,62,46,16,4.167,unestimated
+F59,frozen small joint four vs average,paired TW blocks,384,138,185,32,79,-47,-12.24,unestimated
+F59,frozen large first four vs eight,paired TW blocks,384,219,185,57,23,34,8.854,unestimated
+F59,frozen large joint four vs eight,paired TW blocks,384,384,263,121,0,121,31.51,unestimated
+F59,frozen large first eight vs separate,paired TW blocks,384,185,155,55,25,30,7.812,unestimated
+F59,frozen large joint eight vs separate,paired TW blocks,384,263,221,74,32,42,10.938,unestimated
+F59,frozen large first separate vs average,paired TW blocks,384,155,121,59,25,34,8.854,unestimated
+F59,frozen large joint separate vs average,paired TW blocks,384,221,187,56,22,34,8.854,unestimated
+F59,frozen large first four vs average,paired TW blocks,384,219,121,121,23,98,25.521,unestimated
+F59,frozen large joint four vs average,paired TW blocks,384,384,187,197,0,197,51.302,unestimated
+F59,frozen uniform first four vs eight,paired TW blocks,384,188,167,54,33,21,5.469,unestimated
+F59,frozen uniform joint four vs eight,paired TW blocks,384,263,242,65,44,21,5.469,unestimated
+F59,frozen uniform first eight vs separate,paired TW blocks,384,167,160,37,30,7,1.823,unestimated
+F59,frozen uniform joint eight vs separate,paired TW blocks,384,242,213,56,27,29,7.552,unestimated
+F59,frozen uniform first separate vs average,paired TW blocks,384,160,133,55,28,27,7.031,unestimated
+F59,frozen uniform joint separate vs average,paired TW blocks,384,213,181,61,29,32,8.333,unestimated
+F59,frozen uniform first four vs average,paired TW blocks,384,188,133,91,36,55,14.323,unestimated
+F59,frozen uniform joint four vs average,paired TW blocks,384,263,181,120,38,82,21.354,unestimated
+F59,frozen outside first four vs eight,paired TW blocks,384,220,222,0,2,-2,-0.521,unestimated
+F59,frozen outside joint four vs eight,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,frozen outside first eight vs separate,paired TW blocks,384,222,221,1,0,1,0.26,unestimated
+F59,frozen outside joint eight vs separate,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,frozen outside first separate vs average,paired TW blocks,384,221,222,35,36,-1,-0.26,unestimated
+F59,frozen outside joint separate vs average,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,frozen outside first four vs average,paired TW blocks,384,220,222,36,38,-2,-0.521,unestimated
+F59,frozen outside joint four vs average,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,frozen once first four vs eight,paired TW blocks,384,239,241,13,15,-2,-0.521,unestimated
+F59,frozen once first eight vs separate,paired TW blocks,384,241,242,6,7,-1,-0.26,unestimated
+F59,frozen once first separate vs average,paired TW blocks,384,242,208,56,22,34,8.854,unestimated
+F59,frozen once first four vs average,paired TW blocks,384,239,208,60,29,31,8.073,unestimated
+F59,frozen reset first four vs eight,paired TW blocks,384,374,377,0,3,-3,-0.781,unestimated
+F59,frozen reset joint four vs eight,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,frozen reset first eight vs separate,paired TW blocks,384,377,374,3,0,3,0.781,unestimated
+F59,frozen reset joint eight vs separate,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,frozen reset first separate vs average,paired TW blocks,384,374,377,0,3,-3,-0.781,unestimated
+F59,frozen reset joint separate vs average,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,frozen reset first four vs average,paired TW blocks,384,374,377,2,5,-3,-0.781,unestimated
+F59,frozen reset joint four vs average,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,equal same first four vs eight,paired TW blocks,384,145,148,0,3,-3,-0.781,unestimated
+F59,equal same joint four vs eight,paired TW blocks,384,150,154,0,4,-4,-1.042,unestimated
+F59,equal same first eight vs separate,paired TW blocks,384,148,148,0,0,0,0.0,unestimated
+F59,equal same joint eight vs separate,paired TW blocks,384,154,154,0,0,0,0.0,unestimated
+F59,equal same first separate vs average,paired TW blocks,384,148,127,47,26,21,5.469,unestimated
+F59,equal same joint separate vs average,paired TW blocks,384,154,135,45,26,19,4.948,unestimated
+F59,equal same first four vs average,paired TW blocks,384,145,127,47,29,18,4.688,unestimated
+F59,equal same joint four vs average,paired TW blocks,384,150,135,45,30,15,3.906,unestimated
+F59,equal small first four vs eight,paired TW blocks,384,136,166,16,46,-30,-7.812,unestimated
+F59,equal small joint four vs eight,paired TW blocks,384,138,236,0,98,-98,-25.521,unestimated
+F59,equal small first eight vs separate,paired TW blocks,384,166,152,40,26,14,3.646,unestimated
+F59,equal small joint eight vs separate,paired TW blocks,384,236,216,55,35,20,5.208,unestimated
+F59,equal small first separate vs average,paired TW blocks,384,152,120,64,32,32,8.333,unestimated
+F59,equal small joint separate vs average,paired TW blocks,384,216,185,60,29,31,8.073,unestimated
+F59,equal small first four vs average,paired TW blocks,384,136,120,62,46,16,4.167,unestimated
+F59,equal small joint four vs average,paired TW blocks,384,138,185,32,79,-47,-12.24,unestimated
+F59,equal large first four vs eight,paired TW blocks,384,219,185,57,23,34,8.854,unestimated
+F59,equal large joint four vs eight,paired TW blocks,384,384,263,121,0,121,31.51,unestimated
+F59,equal large first eight vs separate,paired TW blocks,384,185,155,55,25,30,7.812,unestimated
+F59,equal large joint eight vs separate,paired TW blocks,384,263,221,74,32,42,10.938,unestimated
+F59,equal large first separate vs average,paired TW blocks,384,155,121,59,25,34,8.854,unestimated
+F59,equal large joint separate vs average,paired TW blocks,384,221,187,56,22,34,8.854,unestimated
+F59,equal large first four vs average,paired TW blocks,384,219,121,121,23,98,25.521,unestimated
+F59,equal large joint four vs average,paired TW blocks,384,384,187,197,0,197,51.302,unestimated
+F59,equal uniform first four vs eight,paired TW blocks,384,188,167,54,33,21,5.469,unestimated
+F59,equal uniform joint four vs eight,paired TW blocks,384,263,242,65,44,21,5.469,unestimated
+F59,equal uniform first eight vs separate,paired TW blocks,384,167,160,37,30,7,1.823,unestimated
+F59,equal uniform joint eight vs separate,paired TW blocks,384,242,213,56,27,29,7.552,unestimated
+F59,equal uniform first separate vs average,paired TW blocks,384,160,133,55,28,27,7.031,unestimated
+F59,equal uniform joint separate vs average,paired TW blocks,384,213,181,61,29,32,8.333,unestimated
+F59,equal uniform first four vs average,paired TW blocks,384,188,133,91,36,55,14.323,unestimated
+F59,equal uniform joint four vs average,paired TW blocks,384,263,181,120,38,82,21.354,unestimated
+F59,equal outside first four vs eight,paired TW blocks,384,220,222,0,2,-2,-0.521,unestimated
+F59,equal outside joint four vs eight,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,equal outside first eight vs separate,paired TW blocks,384,222,221,1,0,1,0.26,unestimated
+F59,equal outside joint eight vs separate,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,equal outside first separate vs average,paired TW blocks,384,221,222,35,36,-1,-0.26,unestimated
+F59,equal outside joint separate vs average,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,equal outside first four vs average,paired TW blocks,384,220,222,36,38,-2,-0.521,unestimated
+F59,equal outside joint four vs average,paired TW blocks,384,384,384,0,0,0,0.0,unestimated
+F59,equal once first four vs eight,paired TW blocks,384,239,242,13,16,-3,-0.781,unestimated
+F59,equal once first eight vs separate,paired TW blocks,384,242,243,6,7,-1,-0.26,unestimated
+F59,equal once first separate vs average,paired TW blocks,384,243,209,56,22,34,8.854,unestimated
+F59,equal once first four vs average,paired TW blocks,384,239,209,59,29,30,7.812,unestimated
+F59,equal reset first four vs eight,paired TW blocks,384,374,378,0,4,-4,-1.042,unestimated
+F59,equal reset joint four vs eight,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,equal reset first eight vs separate,paired TW blocks,384,378,375,3,0,3,0.781,unestimated
+F59,equal reset joint eight vs separate,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,equal reset first separate vs average,paired TW blocks,384,375,377,0,2,-2,-0.521,unestimated
+F59,equal reset joint separate vs average,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F59,equal reset first four vs average,paired TW blocks,384,374,377,2,5,-3,-0.781,unestimated
+F59,equal reset joint four vs average,paired TW blocks,384,382,382,0,0,0,0.0,unestimated
+F60,4x original vs setting aside background matches,FG placements across shapes,280,181,181,0,0,0,0.0,unestimated
+F60,4x pooled vs setting aside background matches,FG placements across shapes,280,218,218,0,0,0,0.0,unestimated
+F60,4x conditional vs setting aside background matches,FG placements across shapes,280,229,229,0,0,0,0.0,unestimated
+F60,8x original vs setting aside background matches,FG placements across shapes,280,175,175,0,0,0,0.0,unestimated
+F60,8x pooled vs setting aside background matches,FG placements across shapes,280,216,216,0,0,0,0.0,unestimated
+F60,8x conditional vs setting aside background matches,FG placements across shapes,280,219,219,0,0,0,0.0,unestimated
+F60,16x original vs setting aside background matches,FG placements across shapes,280,174,174,0,0,0,0.0,unestimated
+F60,16x pooled vs setting aside background matches,FG placements across shapes,280,220,220,0,0,0,0.0,unestimated
+F60,16x conditional vs setting aside background matches,FG placements across shapes,280,218,218,0,0,0,0.0,unestimated
+F60,32x original vs setting aside background matches,FG placements across shapes,280,177,177,0,0,0,0.0,unestimated
+F60,32x pooled vs setting aside background matches,FG placements across shapes,280,221,221,0,0,0,0.0,unestimated
+F60,32x conditional vs setting aside background matches,FG placements across shapes,280,194,194,0,0,0,0.0,unestimated
+F60,64x original vs setting aside background matches,FG placements across shapes,280,176,176,0,0,0,0.0,unestimated
+F60,64x pooled vs setting aside background matches,FG placements across shapes,280,218,218,0,0,0,0.0,unestimated
+F60,64x conditional vs setting aside background matches,FG placements across shapes,280,176,176,0,0,0,0.0,unestimated
