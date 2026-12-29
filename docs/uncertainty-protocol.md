@@ -98,3 +98,42 @@ Preserve the primary and the two-report limit. Report actual workload
 for each ratio, paired losses and gains, and sensitivity on bursts
 shorter than the gap. Treat cuts that reduce workload by losing targets
 as a tradeoff. The held-out strengths 8 and 32 are interpolations.
+
+## F59 · What happens when the shift crosses half a clock spacing?
+
+In F56 the four-bin movement limit made a joint match impossible at
+6.375 bins, despite many good first-visit frequencies. Exceeding half
+of the 9.38-bin clock spacing raises another problem. One visit's
+carrier can now be paired with the other visit's neighbouring peak.
+
+Keep the clock nominal. Use F51's generator and splits with seed 590.
+Draw fresh first frequencies and set the second displacement to zero,
+±2.125, ±6.375, a continuous uniform shift from −8 to +8 bins
+(default_rng([260592, pair])), or ±10 bins as an out-of-range check.
+Alternate fixed signs every two blocks. Also keep the first-visit-only
+and delayed phase-reset controls at zero shift. Reuse the F55–57
+calibration, paired controls, tolerances and one report.
+
+Compare F56's moving search with a four-bin bound and the equivalent
+eight-bin bound, both using a common harmonic order. At the eight-bin
+bound also test independent harmonic orders per visit, retaining only
+frequency pairs within eight bins after refinement. First use the F53
+32-start maximum, then F57's 128-start log mean exponential. Keep the
+same initial half-bin displacement grid for the three eight-bin models.
+Retain first-only and joint endpoints and record how often different
+orders were chosen. For every method also count alerts where one visit
+was correctly localised and the other was off by one pulse rate.
+
+## F60 · What are the extra reports on the bright-only controls?
+
+F58 found that FG04221 contributed 17 of 35 extra reports at 16×
+with the original rule. Its uninjected primary score was below the
+primary reporting threshold but above the original filter 8 cut.
+As a retrospective diagnostic, compare each extra report against
+the unmodified recording's winning frequency and drift within the
+usual half-bin and 0.01 Hz/s bounds. Also compare with the unmodified
+winner from the next evaluation file in FG key order, cyclically.
+Count both on the control and continuous-target arms. Estimate the
+change in workload and any true targets lost if these matches were
+set aside. This comparison uses the uninjected recording available
+in the lab and is unsuitable as a blind veto on real sky data.

@@ -74,10 +74,10 @@ def search(x, y):
     return np.column_stack([component for score in results for component in peak(score)])
 
 
-def signals(x, truth, rng, second):
+def signals(x, truth, rng, second, rotations=ROTATIONS):
     size, length = x.shape
     t = np.arange(length)/length
-    phase = rng.random((size, 1)) + t*ROTATIONS
+    phase = rng.random((size, 1)) + t*rotations
     cycle = phase.astype(int)
     on = phase-cycle < 1/GATES
     off = (phase+.5) % 1 < 1/GATES
@@ -86,7 +86,7 @@ def signals(x, truth, rng, second):
     yield "original", x
     yield "pulse", sky
     carrier = np.exp(2j*np.pi*(truth[:, None]*t+rng.random((size, 1))))
-    shifts = rng.random((size, int(np.ceil(ROTATIONS))+1))
+    shifts = rng.random((size, int(np.ceil(np.max(rotations)))+1))
     # The delayed window is wholly inside each rotation, away from the phase reset.
     reset = carrier*np.exp(2j*np.pi*shifts[np.arange(size)[:, None], cycle])
 

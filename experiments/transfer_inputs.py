@@ -58,17 +58,19 @@ def cases(key):
         yield from labels(key, j)
 
 
-def fixtures():
+def fixtures(recordings=streams, schedule=cases, seed=50001):
     t = time_axis(N, SAMPLE_RATE)
     shapes = {s: modulation(t/HALF, s) for s in SHAPES}
     gates = {(g, n): window(t/HALF, g, n) for g in GAPS for n in SPANS}
-    for i, src in enumerate(streams(), 1):
-        x = src.restore(50000+i)/np.sqrt(2)
-        for c, a, b in cases(src.key):
+    for i, src in enumerate(recordings()):
+        x = src.restore(seed+i)/np.sqrt(2)
+        current = None
+        for c, a, b in schedule(src.key):
             if c.placement < 0:
                 yield c, signs(x)
                 continue
-            if not c.ratio and c.target == "full":
+            if current != c.placement:
+                current = c.placement
                 bright = tone(t, c.centre*WIDTH, c.bright_rate)*np.exp(1j*a)*np.sqrt(128/N)
                 weak = tone(t, c.centre*WIDTH, c.rate)*np.exp(1j*b)*np.sqrt(128/N)
                 base = x
@@ -80,10 +82,10 @@ def fixtures():
                 yield c, signs(base+weak*gates.get((c.target, c.span), 1.))
 
 
-def prepare(verify):
-    ROOT.mkdir(parents=True, exist_ok=True)
-    with (ROOT/"inputs.bin").open("rb" if verify else "wb") as f:
-        for case, samples in fixtures():
+def prepare(verify, root=ROOT, **options):
+    root.mkdir(parents=True, exist_ok=True)
+    with (root/"inputs.bin").open("rb" if verify else "wb") as f:
+        for case, samples in fixtures(**options):
             data = np.packbits(samples > 0, bitorder="little").tobytes()
             if verify:
                 if f.read(N//4) != data:
@@ -99,17 +101,21 @@ def expected():
     return [c for key in KEYS for c, _, _ in cases(key)]
 
 
-if __name__ == "__main__":
+def main(root=ROOT, expected_cases=expected, **options):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     verify = parser.parse_args().verify
-    trials = list(prepare(verify))
-    if trials != expected():
+    trials = list(prepare(verify, root, **options))
+    if trials != expected_cases():
         raise ValueError("Unexpected fixture sequence")
     if not verify:
-        with (ROOT/"inputs.csv").open("w") as f:
+        with (root/"inputs.csv").open("w") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(Case._fields)
             writer.writerows(trials)
-        (ROOT/"settings.txt").write_text(f"{len(trials)} {threshold()}\n")
+        (root/"settings.txt").write_text(f"{len(trials)} {threshold()}\n")
     print(len(trials), "verified" if verify else "written")
+
+
+if __name__ == "__main__":
+    main()

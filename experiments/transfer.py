@@ -14,8 +14,9 @@ HEADER = ("ratio", "neighbour", "target", "span", "when", "policy", "n", "primar
           "extras_without_tw4")
 
 
-def index(rows):
-    cases = expected()
+def index(rows, cases=None):
+    if cases is None:
+        cases = expected()
     if len(rows) != len(cases):
         raise ValueError("Incomplete transfer scores")
     primary = threshold()
@@ -33,9 +34,10 @@ def index(rows):
     return groups
 
 
-def outcomes(groups):
+def outcomes(groups, policies=None):
     primary = threshold()
-    limits = frozen()
+    if policies is None:
+        policies = {m: (lambda row, c=c: select(row, c)) for m, c in frozen().items()}
     for key, group in groups.items():
         ratio, shape, target, span = key
         ctrl = groups[ratio, shape, "none", 0]
@@ -43,10 +45,10 @@ def outcomes(groups):
         if target == "start":
             points["active"] = (-1+span/16)*HALF
         for point, time in points.items():
-            for policy, cuts in limits.items():
+            for policy, choose in policies.items():
                 triggers, eight, twelve, hits, absent = (set() for _ in range(5))
                 for k, r in group.items():
-                    branch = select(r, cuts)
+                    branch = choose(r)
                     if score(r, "primary") > primary:
                         triggers.add(k)
                     if branch:
@@ -54,7 +56,7 @@ def outcomes(groups):
                     if target == "none":
                         continue
                     def found(row):
-                        m = select(row, cuts)
+                        m = choose(row)
                         return (matches(row, r, "primary", primary, time) or
                                 (m is not None and matches(row, r, m, 0., time)))
                     if found(ctrl[k if ratio else (k[0], -1)]):

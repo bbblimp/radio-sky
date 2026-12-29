@@ -1,4 +1,6 @@
-"""Independent NumPy check of six GPU inputs from the transfer study."""
+"""Independent NumPy checks of GPU peaks for F50 and F58."""
+
+import argparse
 
 import numpy as np
 
@@ -8,15 +10,27 @@ from experiments.transfer_inputs import KEYS, N, ROOT, SAMPLE_RATE, expected, ti
 from experiments.transfer_scores import METHODS
 
 
-def verify():
+def verify(mixture=False):
     # One case per recording. Exercise each ratio on a continuous signal and a burst.
     cases = dict(zip(KEYS, ((4, "corner", "full", 16), (4, "centre", "centre", 2),
                             (16, "fade", "full", 16), (16, "start", "start", 4),
                             (64, "ripple", "full", 16), (64, "centre", "centre", 8))))
-    gpu = {(int(r["id"]), r["method"]): r for r in read(ROOT/"transfer.csv")}
-    masks = {int(r["id"]): r for r in read(ROOT/"estimates.csv")}
-    with (ROOT/"inputs.bin").open("rb") as f:
-        for idx, c in enumerate(expected()):
+    root, schedule = ROOT, expected
+    if mixture:
+        from experiments.mixture_inputs import KEYS as FG, ROOT as MIX, TEST_RATIOS, expected as trials, training
+        from experiments.transfer_inputs import RATIOS, SHAPES
+
+        root, schedule = MIX, trials
+        train = sorted(training())
+        test = [k for k in FG if k not in train]
+        cases = {k: (RATIOS[j % 3], SHAPES[j], "none", 0) for j, k in enumerate(train)}
+        for j, k in enumerate(test):
+            kind = (SHAPES[j], "full", 16) if j < 5 else ("centre", "centre", 2 if j % 2 else 4)
+            cases[k] = (TEST_RATIOS[j % 5], *kind)
+    gpu = {(int(r["id"]), r["method"]): r for r in read(root/(root.name+".csv"))}
+    masks = {int(r["id"]): r for r in read(root/"estimates.csv")}
+    with (root/"inputs.bin").open("rb") as f:
+        for idx, c in enumerate(schedule()):
             if c.placement or cases.get(c.source) != (c.ratio, c.neighbour, c.target, c.span):
                 continue
             del cases[c.source]
@@ -50,4 +64,7 @@ def verify():
 
 
 if __name__ == "__main__":
-    emit(("id", "source", "method", "stage", "tick", "bin", "numpy", "gpu"), verify())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mixture", action="store_true")
+    emit(("id", "source", "method", "stage", "tick", "bin", "numpy", "gpu"),
+         verify(parser.parse_args().mixture))
