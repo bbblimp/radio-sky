@@ -9,7 +9,7 @@ import numpy as np
 from experiments.drift_search import FFT, N, SAMPLE_RATE, time_axis
 from experiments.refinement_scores import STEP, read
 from experiments.track_inputs import FIT, HALF, ROOT, WIDTH
-from experiments.track_scores import INTERRUPTIONS, methods
+from experiments.track_scores import INTERRUPTIONS, REACH, methods
 
 SEGMENTS = N//FFT
 EDGES = (np.arange(SEGMENTS+1)*FFT-N/2)/SAMPLE_RATE
@@ -28,10 +28,10 @@ def fit_offsets(power, centre):
     return len(which), 0, 0., 0., 0.
 
 
-def segment_offsets(power, centre):
-    offsets = np.arange(-32, 33)
+def segment_offsets(power, centre, radius=32, minimum=12):
+    offsets = np.arange(-radius, radius+1)
     window = power[:, (centre+offsets) % FFT]
-    return np.where(window.max(axis=1) > 12, offsets[window.argmax(axis=1)], np.nan)
+    return np.where(window.max(axis=1) > minimum, offsets[window.argmax(axis=1)], np.nan)
 
 
 def keep(delta, residual, method, coeff=None, local=None):
@@ -46,9 +46,9 @@ def keep(delta, residual, method, coeff=None, local=None):
         margin += abs(coeff[-1])/SEGMENTS**2
     low = np.minimum(ends[1:], ends[:-1])
     high = np.maximum(ends[1:], ends[:-1])
-    if method in ("local3", "local5"):
+    if method in ("local3", "local5", "reach12", "reach8"):
         if np.isfinite(local).sum() >= 4:
-            margin = int(method[-1])
+            margin = 3 if method == "local3" else 5
             low += local
             high += local
         method = "track"
@@ -81,7 +81,7 @@ def search(x, root, expected_offsets=None):
             total = p.sum(axis=0)
             for method in selected:
                 if bright:
-                    mask = keep(delta, (bright[0]-tick)*STEP, method, coeff, local)
+                    mask = keep(delta, (bright[0]-tick)*STEP, method, coeff, local.get(method))
                     total[indices] = (mask*p[:, indices]).sum(axis=0)
                 k = total.argmax()
                 if method not in best or total[k] > best[method][2]:
@@ -98,13 +98,15 @@ def search(x, root, expected_offsets=None):
 
     peaks = scan(["primary"])
     first = peaks["primary"][1]
-    fit, local = (), None
-    if root in (FIT, INTERRUPTIONS):
+    fit, local = (), {}
+    if root in (FIT, INTERRUPTIONS, REACH):
         spectrum = power(first[0])
         fit = fit_offsets(spectrum, first[1])
-        if root == INTERRUPTIONS:
-            local = segment_offsets(spectrum, first[1])
-            np.testing.assert_equal(local, expected_offsets)
+        if expected_offsets:
+            for method, expected in expected_offsets.items():
+                radius, minimum = (96, int(method[5:])) if method.startswith("reach") else (32, 12)
+                local[method] = segment_offsets(spectrum, first[1], radius, minimum)
+                np.testing.assert_equal(local[method], expected)
     peaks.update(scan(methods(root)[1:], first, fit[2:]))
     return peaks, fit
 
@@ -116,15 +118,15 @@ def verify(root):
     if root == FIT:
         wanted = {(key, energy, b) for key, energy in (("PG0009", "4096"), ("FG00091", "1024"))
                   for b in (0, 4, 16)}
-    if root == INTERRUPTIONS:
+    if root in (INTERRUPTIONS, REACH):
         wanted = {"straight", "curve", "centre", "start", "fade", "corner", "ripple"}
-    if root in (FIT, INTERRUPTIONS):
+    if root in (FIT, INTERRUPTIONS, REACH):
         estimates = {int(r["id"]): r for r in read(root/"estimates.csv")}
     saved = {(int(r["id"]), r["method"]): r for r in read(root/(root.name+".csv"))}
     with (root/"inputs.bin").open("rb") as f:
         for idx, r in enumerate(read(root/"inputs.csv")):
-            if root == INTERRUPTIONS:
-                if r["source"] != "FG00091" or r["target"] != "full":
+            if root in (INTERRUPTIONS, REACH):
+                if r["source"] != ("PG0009" if root == REACH else "FG00091") or r["target"] != "full":
                     continue
                 pair = r["neighbour"]
             elif root == FIT:
@@ -141,9 +143,18 @@ def verify(root):
             f.seek(idx*N//4)
             data = np.frombuffer(f.read(N//4), dtype=np.uint8)
             v = 2.*np.unpackbits(data, bitorder="little")-1
-            expected = None
-            if root == INTERRUPTIONS:
-                expected = np.array([float(estimates[idx][f"offset{i}"] or "nan") for i in range(16)])
+            expected = {}
+            if root in (INTERRUPTIONS, REACH):
+                est = estimates[idx]
+                offsets = np.array([float(est[f"offset{i}"] or "nan") for i in range(16)])
+                expected["local5"] = offsets
+                if root == INTERRUPTIONS:
+                    expected["local3"] = offsets
+                else:
+                    for level in (12, 8):
+                        active = int(est[f"active{level}"])
+                        expected[f"reach{level}"] = np.array([
+                            float(est[f"far{i}"]) if active & (1 << i) else np.nan for i in range(16)])
             peaks, fit = search((v[::2]+1j*v[1::2])/np.sqrt(2), root, expected)
             if fit:
                 actual = [float(estimates[idx][k]) for k in ("used", "fitted", "a", "b", "c")]
@@ -166,6 +177,7 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--fit", action="store_const", const=FIT, dest="root")
     group.add_argument("--interruptions", action="store_const", const=INTERRUPTIONS, dest="root")
+    group.add_argument("--reach", action="store_const", const=REACH, dest="root")
     args = parser.parse_args()
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(("id", "energy", "case", "method", "stage", "tick", "bin", "numpy", "gpu"))

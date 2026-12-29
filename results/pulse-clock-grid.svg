@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1100 563">
+<title>Finding a carrier with an external pulse clock</title>
+<desc>Many alerts land at offsets related to the pulse period. The mistimed clock finds no correct carriers in either pulsed case.</desc>
+<rect width="1100" height="563" rx="14" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="33" y="43" font-size="26" font-weight="bold" fill="#f4faff" text-anchor="start">When a pulse clock helps, where does the alert land?</text>
+<text x="33" y="75" font-size="16" font-weight="normal" fill="#bed2e2" text-anchor="start">1,280 injections per condition on ten Arecibo backgrounds   /   20 alerts per 1,280 control blocks</text>
+<rect x="34" y="98" width="14" height="14" fill="#60d8bd"/>
+<text x="56" y="111" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Correct carrier</text>
+<rect x="252" y="98" width="14" height="14" fill="#ffba72"/>
+<text x="274" y="111" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Offset by 1–4 clock harmonics</text>
+<rect x="591" y="98" width="14" height="14" fill="#93b5e3"/>
+<text x="613" y="111" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Other alert</text>
+<text x="855" y="149" font-size="15" font-weight="bold" fill="#60d8bd" text-anchor="middle">Correct</text>
+<text x="940" y="149" font-size="15" font-weight="bold" fill="#ffba72" text-anchor="middle">Offset</text>
+<text x="1033" y="149" font-size="15" font-weight="bold" fill="#93b5e3" text-anchor="middle">Other</text>
+<text x="33" y="149" font-size="18" font-weight="bold" fill="#f4faff" text-anchor="start">Carrier during the simulated noise pulse</text>
+<text x="45" y="181" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Whole block</text>
+<rect x="235" y="167" width="540" height="16" fill="#345268"/>
+<rect x="235" y="167" width="0.0" height="16" fill="#60d8bd"/>
+<text x="855" y="181" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">0</text>
+<rect x="235.0" y="167" width="2.5" height="16" fill="#ffba72"/>
+<text x="940" y="181" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">4</text>
+<rect x="237.5" y="167" width="13.75" height="16" fill="#93b5e3"/>
+<text x="1033" y="181" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">22</text>
+<text x="45" y="215" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Mistimed clock</text>
+<rect x="235" y="201" width="540" height="16" fill="#345268"/>
+<rect x="235" y="201" width="0.0" height="16" fill="#60d8bd"/>
+<text x="855" y="215" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">0</text>
+<rect x="235.0" y="201" width="0.0" height="16" fill="#ffba72"/>
+<text x="940" y="215" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">0</text>
+<rect x="235.0" y="201" width="8.75" height="16" fill="#93b5e3"/>
+<text x="1033" y="215" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">14</text>
+<text x="45" y="249" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Clock, original grid</text>
+<rect x="235" y="235" width="540" height="16" fill="#345268"/>
+<rect x="235" y="235" width="18.125" height="16" fill="#60d8bd"/>
+<text x="855" y="249" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">29</text>
+<rect x="253.125" y="235" width="45.625" height="16" fill="#ffba72"/>
+<text x="940" y="249" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">73</text>
+<rect x="298.75" y="235" width="10.625" height="16" fill="#93b5e3"/>
+<text x="1033" y="249" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">17</text>
+<text x="45" y="283" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Clock, finer grid</text>
+<rect x="235" y="269" width="540" height="16" fill="#345268"/>
+<rect x="235" y="269" width="23.75" height="16" fill="#60d8bd"/>
+<text x="855" y="283" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">38</text>
+<rect x="258.75" y="269" width="46.25" height="16" fill="#ffba72"/>
+<text x="940" y="283" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">74</text>
+<rect x="305.0" y="269" width="13.125" height="16" fill="#93b5e3"/>
+<text x="1033" y="283" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">21</text>
+<text x="33" y="327" font-size="18" font-weight="bold" fill="#f4faff" text-anchor="start">Carrier half a rotation later</text>
+<text x="45" y="359" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Whole block</text>
+<rect x="235" y="345" width="540" height="16" fill="#345268"/>
+<rect x="235" y="345" width="5.0" height="16" fill="#60d8bd"/>
+<text x="855" y="359" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">8</text>
+<rect x="240.0" y="345" width="20.0" height="16" fill="#ffba72"/>
+<text x="940" y="359" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">32</text>
+<rect x="260.0" y="345" width="10.625" height="16" fill="#93b5e3"/>
+<text x="1033" y="359" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">17</text>
+<text x="45" y="393" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Mistimed clock</text>
+<rect x="235" y="379" width="540" height="16" fill="#345268"/>
+<rect x="235" y="379" width="0.0" height="16" fill="#60d8bd"/>
+<text x="855" y="393" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">0</text>
+<rect x="235.0" y="379" width="0.0" height="16" fill="#ffba72"/>
+<text x="940" y="393" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">0</text>
+<rect x="235.0" y="379" width="9.375" height="16" fill="#93b5e3"/>
+<text x="1033" y="393" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">15</text>
+<text x="45" y="427" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Clock, original grid</text>
+<rect x="235" y="413" width="540" height="16" fill="#345268"/>
+<rect x="235" y="413" width="131.875" height="16" fill="#60d8bd"/>
+<text x="855" y="427" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">211</text>
+<rect x="366.875" y="413" width="341.25" height="16" fill="#ffba72"/>
+<text x="940" y="427" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">546</text>
+<rect x="708.125" y="413" width="16.875" height="16" fill="#93b5e3"/>
+<text x="1033" y="427" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">27</text>
+<text x="45" y="461" font-size="16" font-weight="normal" fill="#f4faff" text-anchor="start">Clock, finer grid</text>
+<rect x="235" y="447" width="540" height="16" fill="#345268"/>
+<rect x="235" y="447" width="176.875" height="16" fill="#60d8bd"/>
+<text x="855" y="461" font-size="16" font-weight="bold" fill="#60d8bd" text-anchor="middle">283</text>
+<rect x="411.875" y="447" width="302.5" height="16" fill="#ffba72"/>
+<text x="940" y="461" font-size="16" font-weight="bold" fill="#ffba72" text-anchor="middle">484</text>
+<rect x="714.375" y="447" width="11.875" height="16" fill="#93b5e3"/>
+<text x="1033" y="461" font-size="16" font-weight="bold" fill="#93b5e3" text-anchor="middle">19</text>
+<text x="235.0" y="486" font-size="14" font-weight="normal" fill="#bed2e2" text-anchor="middle">0</text>
+<text x="360.0" y="486" font-size="14" font-weight="normal" fill="#bed2e2" text-anchor="middle">200</text>
+<text x="485.0" y="486" font-size="14" font-weight="normal" fill="#bed2e2" text-anchor="middle">400</text>
+<text x="610.0" y="486" font-size="14" font-weight="normal" fill="#bed2e2" text-anchor="middle">600</text>
+<text x="735.0" y="486" font-size="14" font-weight="normal" fill="#bed2e2" text-anchor="middle">800</text>
+<text x="34" y="516" font-size="15" font-weight="normal" fill="#bed2e2" text-anchor="start">Bars show alert counts. Only the green portion passes the carrier frequency test.</text>
+<text x="34" y="540" font-size="15" font-weight="normal" fill="#bed2e2" text-anchor="start">The finer grid samples quarter bins. Whole-block and mistimed searches also use the finer grid.</text>
+</g></svg>

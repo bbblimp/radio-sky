@@ -1,5 +1,6 @@
 """F46. A supplied pulse period, unknown phase, and fractional carrier bins on FG signs."""
 
+import argparse
 from typing import NamedTuple
 
 import numpy as np
@@ -23,10 +24,10 @@ class Peak(NamedTuple):
     index: np.ndarray
 
 
-def best(x, samples):
-    power = abs(np.fft.fft(x, axis=1))**2
+def best(x, samples, factor=1):
+    power = abs(np.fft.fft(x, n=x.shape[1]*factor, axis=1))**2
     k = power.argmax(axis=1)
-    return Peak(power[np.arange(len(x)), k]/samples, k)
+    return Peak(power[np.arange(len(x)), k]/samples, k/factor)
 
 
 def choose(a, b):
@@ -34,20 +35,20 @@ def choose(a, b):
     return Peak(np.where(take, b.score, a.score), np.where(take, b.index, a.index))
 
 
-def gated(x, rotations):
+def gated(x, rotations, factor=1):
     phase = (np.arange(x.shape[1])*rotations/x.shape[1] % 1 * GATES).astype(int)
     peak = None
     for k in range(GATES):
         mask = phase == k
-        candidate = best(x*mask, mask.sum())
+        candidate = best(x*mask, mask.sum(), factor)
         peak = candidate if peak is None else choose(peak, candidate)
     return peak
 
 
-def search(x):
-    whole = best(x, x.shape[1])
-    clock = gated(x, ROTATIONS)
-    wrong = gated(x, ROTATIONS+1)
+def search(x, factor=1):
+    whole = best(x, x.shape[1], factor)
+    clock = gated(x, ROTATIONS, factor)
+    wrong = gated(x, ROTATIONS+1, factor)
     combined = choose(whole, Peak(clock.score-np.log(GATES), clock.index))
     return dict(zip(METHODS, (whole, clock, wrong, combined)))
 
@@ -83,16 +84,20 @@ def signals(x, rng):
         yield label, truth, sky+z
 
 
-def simulate():
+def simulate(fine=False):
     streams = sources()
     train = {s.key for s in sorted(streams, key=lambda s: s.jd)[:5]}
     data = {}
     for s in streams:
         i = KEYS.index(s.key)
-        x = s.restore(46000+i).reshape(BLOCKS, LENGTH)/np.sqrt(2)
+        x = s.restore((48000 if fine else 46000)+i).reshape(BLOCKS, LENGTH)/np.sqrt(2)
         split = "train" if s.key in train else "test"
-        for label, truth, samples in signals(x, np.random.default_rng([260460, i])):
-            data[split, s.key, label] = (truth, search(quantise(samples)))
+        for label, truth, samples in signals(x, np.random.default_rng([260480 if fine else 260460, i])):
+            samples = quantise(samples)
+            peaks = search(samples)
+            if fine:
+                peaks.update({name+"4": p for name, p in search(samples, 4).items()})
+            data[split, s.key, label] = (truth, peaks)
             if split == "train" and label == "pulse":
                 break
     return data
@@ -109,9 +114,10 @@ def harmonic(index, truth):
 
 
 def summarize(data):
+    methods = tuple(next(iter(data.values()))[1])
     for mode, calibration, budget in (("frozen", "train", 10), ("equal", "test", 20)):
         cuts = {}
-        for m in METHODS:
+        for m in methods:
             values = np.concatenate([peaks[m].score for (split, key, label), (_, peaks) in data.items()
                                      if split == calibration and label == "pulse"])
             if len(values) != budget*64:
@@ -121,8 +127,8 @@ def summarize(data):
             if split == "train" and mode == "equal":
                 continue
             control = data[split, key, "pulse"][1]
-            absent = {m: accepted(control[m], truth, cuts[m]) for m in METHODS}
-            hits = {m: accepted(peaks[m], truth, cuts[m]) & ~absent[m] for m in METHODS}
+            absent = {m: accepted(control[m], truth, cuts[m]) for m in methods}
+            hits = {m: accepted(peaks[m], truth, cuts[m]) & ~absent[m] for m in methods}
             for m, peak in peaks.items():
                 alert = peak.score > cuts[m]
                 metrics = [""]*(3+2*len(METHODS))
@@ -134,5 +140,8 @@ def summarize(data):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fine", action="store_true", help="F48 fresh placements and quarter-bin trials")
+    args = parser.parse_args()
     emit(("split", "source", "case", "mode", "method", "n", "cut", "alerts", "positive", "absent",
-          "harmonic", *(x+"_"+m for m in METHODS for x in ("gain", "loss"))), summarize(simulate()))
+          "harmonic", *(x+"_"+m for m in METHODS for x in ("gain", "loss"))), summarize(simulate(args.fine)))

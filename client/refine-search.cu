@@ -57,20 +57,14 @@ struct TwoPass {
         coarse.launch(x, exclude);
         finish(result, {Mask::fixed, exclude, 0, {}, {}});
     }
-    Estimate estimate(const Winner& first, Positions& positions) {
+    void nearby(const Winner& first, int radius, Peak (&peaks_out)[segments]) {
+        if (radius < 0 || 2*radius+1 > threads) throw std::invalid_argument("Peak window");
         const int delta = first.final_tick-(first.initial-10)*16;
         const float2* spectrum = delta ? values+(delta+(delta < 0 ? 16 : 15))*N
                                        : coarse.data+first.initial*N;
-        Peak nearby[segments];
-        nearby_peaks<<<segments,threads>>>(spectrum,first.refined.bin,partial);
+        nearby_peaks<<<segments,threads>>>(spectrum,first.refined.bin,radius,partial);
         check(cudaGetLastError());
-        check(cudaMemcpy(nearby, partial, sizeof(nearby), cudaMemcpyDeviceToHost));
-        for (int s=0; s<segments; ++s) {
-            if (nearby[s].power <= 12) continue;
-            positions.active |= 1u<<s;
-            positions.delta[s] = nearby[s].bin;
-        }
-        return estimate_curve(nearby);
+        check(cudaMemcpy(peaks_out, partial, sizeof(peaks_out), cudaMemcpyDeviceToHost));
     }
     // The primary's coarse spectra survive refinement. Re-score them for
     // each guard, then recompute fine spectra around that guard's own winner.
@@ -156,7 +150,8 @@ void backup(TwoPass& device, std::vector<char2>& x, std::ostream& log, const std
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             const std::string& root, const std::string& mode) {
     const int noise_checks = mode == "curves" ? 0 : 4096;
-    const bool local = mode == "interruptions";
+    const bool reach = mode == "reach";
+    const bool local = mode == "interruptions" || reach;
     const bool fit = local || mode == "fit";
     std::ifstream config(root+"settings.txt"), data(root+"inputs.bin",std::ios::binary);
     int count;
@@ -169,11 +164,16 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
     if (fit) {
         masks = {Mask::track, Mask::wide, Mask::fit};
         if (local) masks = {Mask::track, Mask::fit, Mask::local3, Mask::local5};
+        if (reach) masks = {Mask::track, Mask::fit, Mask::local5, Mask::reach12, Mask::reach8};
         estimates.exceptions(std::ios::badbit | std::ios::failbit);
         estimates.open(root+"estimates.csv");
         estimates.precision(16);
         estimates << "id,used,fitted,a,b,c";
         if (local) for (int s=0; s<segments; ++s) estimates << ",offset" << s;
+        if (reach) {
+            estimates << ",active12,active8";
+            for (int s=0; s<segments; ++s) estimates << ",far" << s;
+        }
         estimates << '\n';
     }
     std::mt19937 gen(260331);
@@ -193,11 +193,12 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
         save(log,i,"primary",first,0);
         if (first.refined.power > cut) {
             Curve curve{};
-            Positions positions{};
-            int used = 0;
+            Positions positions{}, far12{}, far8{};
             if (fit) {
-                Estimate est = device.estimate(first,positions);
-                used = est.used;
+                Peak nearby[segments];
+                device.nearby(first,32,nearby);
+                Estimate est = estimate_curve(nearby);
+                for (int s=0; s<segments; ++s) positions.add(s,nearby[s],12);
                 curve = est.curve;
                 estimates << i << ',' << est.used << ',' << est.fitted << ',' << curve.a
                           << ',' << curve.b << ',' << curve.c;
@@ -205,12 +206,26 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
                     estimates << ',';
                     if (positions.active & (1u<<s)) estimates << positions.delta[s];
                 }
+                if (reach) {
+                    device.nearby(first,96,nearby);
+                    for (int s=0; s<segments; ++s) {
+                        far12.add(s,nearby[s],12);
+                        far8.add(s,nearby[s],8);
+                    }
+                    estimates << ',' << far12.active << ',' << far8.active;
+                    for (int s=0; s<segments; ++s) {
+                        estimates << ',';
+                        if (far8.active & (1u<<s)) estimates << far8.delta[s];
+                    }
+                }
                 estimates << '\n';
             }
             for (auto m : masks) {
-                const bool fallback = (m == Mask::local3 || m == Mask::local5) && used < 4;
+                const Positions& p = m == Mask::reach12 ? far12 : m == Mask::reach8 ? far8 : positions;
+                const bool fallback = (m == Mask::local3 || m == Mask::local5 ||
+                                       m == Mask::reach12 || m == Mask::reach8) && p.count < 4;
                 device.secondary(first,fallback ? Mask::track : m,next,
-                                 m == Mask::fit ? curve : Curve{},positions);
+                                 m == Mask::fit ? curve : Curve{},p);
                 save(log,i,mask_name(m),next,0);
             }
         }
@@ -222,9 +237,10 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 
 int main(int argc, char** argv) try {
     std::string mode = argc == 2 ? argv[1] : "";
-    bool masked = mode == "tracks" || mode == "curves" || mode == "fit" || mode == "interruptions";
+    bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
+                  mode == "interruptions" || mode == "reach";
     if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
-        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit or interruptions");
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions or reach");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)

@@ -1,10 +1,10 @@
 // F42. Estimate curvature from the first winner's spectra before reusing them.
 #pragma once
 
-__global__ void nearby_peaks(const float2* spectrum, int centre, Peak* output) {
-    const int delta = int(threadIdx.x)-32;
+__global__ void nearby_peaks(const float2* spectrum, int centre, int radius, Peak* output) {
+    const int delta = int(threadIdx.x)-radius;
     Peak p{-1, delta};
-    if (delta <= 32) {
+    if (delta <= radius) {
         float2 z = spectrum[blockIdx.x*L + (centre+delta+L)%L];
         p.power = (z.x*z.x + z.y*z.y)/L;
     }

@@ -138,3 +138,25 @@ control. Recalibrate the maximum for each method and grid. Report
 paired changes in correct carriers and counts of harmonic offsets.
 Keep phase resets and missed rotations separate. This comparison
 changes frequency sampling while fixing the available data duration.
+
+## F49 · Can the two segment thresholds share one slot?
+
+The F47 results suggested threshold 8 helps with continuous carriers
+but can lose a burst during a gap. Compare its frozen cut, threshold
+12's frozen cut, and a cascade with exactly the same two report slots.
+The primary always comes first. Set the threshold-8 branch for seven
+extras on the original 280 F47 training controls. Only when that branch
+does not pass, allow the threshold-12 branch, setting its cut for seven
+more extras among the remaining training controls. Never report both
+secondary winners. No tuning on the evaluation scores.
+
+Replay PG separately as an exploratory comparison. For a fresh check
+use the ten later FG recordings from F43 with four new placements per
+recording, seed [260490, FG index, placement] and restoration seed
+49000 + index. Reuse all F43 input types, including burst-only and
+target-free controls. Keep the same calibration recordings as F47.
+Compare at the original F47 training budget, with unchanged decisions
+on the F33 primary. Also count extra reports in the existing F47 noise
+replay. Report actual control loads on each evaluation sample, repeated
+use of placements, paired losses and gains, and separate burst outcomes.
+These are new placements, not unseen sky observations.

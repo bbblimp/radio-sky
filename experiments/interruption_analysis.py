@@ -3,11 +3,11 @@
 from collections import defaultdict
 from itertools import product
 
-from experiments.interruption_inputs import GAPS, SHAPES
+from experiments.interruption_inputs import GAPS, REACH, ROOT, SHAPES, directory
 from experiments.neighbours import threshold
 from experiments.refinement_scores import RESULTS, emit, read
 from experiments.track_inputs import HALF, WIDTH
-from experiments.track_scores import LOCAL_METHODS
+from experiments.track_scores import LOCAL_METHODS, methods
 
 MODES = ("original", "frozen", "pooled", "within")
 MASKS = LOCAL_METHODS[1:]
@@ -24,7 +24,7 @@ def limit(rows, method, budget):
     return values[budget]
 
 
-def index(rows):
+def index(rows, root=ROOT):
     """Return keyed arms, rejecting missing controls, duplicate placements and changed truths."""
     groups = defaultdict(dict)
     for r in rows:
@@ -33,11 +33,11 @@ def index(rows):
         if who in groups[key]:
             raise ValueError(f"Duplicate {key} {who}")
         groups[key][who] = r
-    for split, n in (("train", 5), ("test", 10)):
+    for split, n in (("train", 5), ("test", 4 if root == REACH else 10)):
         originals = groups[split, "none", "none"]
         if len(originals) != n or any(j != -1 for _, j in originals):
             raise ValueError("Unmatched originals")
-        names = {(s, j) for s, _ in originals for j in range(8)}
+        names = {(s, j) for s, _ in originals for j in range(16 if n == 4 else 8)}
         full = groups[split, "none", "full"]
         for shape in ("none", *SHAPES):
             for target in ("none", "full", *GAPS):
@@ -54,16 +54,17 @@ def index(rows):
     return groups
 
 
-def cuts(groups, original):
+def cuts(groups, original, root):
     controls = {split: [r for shape in SHAPES for r in groups[split, shape, "none"].values()]
                 for split in ("train", "test")}
     result = {}
-    for m in MASKS:
+    for m in methods(root)[1:]:
         result["original", m, "*"] = original
         result["frozen", m, "*"] = limit(controls["train"], m, 14)
-        result["pooled", m, "*"] = limit(controls["test"], m, 28)
-        for shape in SHAPES:
-            result["within", m, shape] = limit(groups["test", shape, "none"].values(), m, 4)
+        result["pooled", m, "*"] = limit(controls["test"], m, 22 if root == REACH else 28)
+        if root == ROOT:
+            for shape in SHAPES:
+                result["within", m, shape] = limit(groups["test", shape, "none"].values(), m, 4)
     return result
 
 
@@ -89,14 +90,14 @@ def outcomes(group, controls, method, primary, cut, when=0.):
     return hits, coincidences
 
 
-def results(groups):
+def results(groups, root):
     primary = threshold()
-    limits = cuts(groups, primary)
+    limits = cuts(groups, primary, root)
     for (split, shape, target), group in groups.items():
-        for mode in MODES:
+        for mode in MODES[:-1] if root == REACH else MODES:
             if (split != "test" and mode in ("pooled", "within")) or (mode == "within" and shape == "none"):
                 continue
-            for method in LOCAL_METHODS:
+            for method in methods(root):
                 if method == "primary" and mode != "original":
                     continue
                 cut = primary if method == "primary" else limits[mode, method, shape if mode == "within" else "*"]
@@ -142,11 +143,23 @@ def comparisons(data):
                        get(other, target, mode, method, point), get(target, target, mode, method, point))
 
 
-def analyse():
-    return dict(results(index(read(RESULTS/"interruption-scores.csv"))))
+def reach_pairs(data):
+    for shape in SHAPES:
+        for mode, ref, method in product(MODES[:-1], ("fit", "local5"), ("reach12", "reach8")):
+            targets = ("full", *GAPS) if shape in GAPS else ("full",)
+            for target in targets:
+                for point in ("mid", "active") if target == "start" else ("mid",):
+                    base = data["test",shape,target,mode,ref][4][point][0]
+                    other = data["test",shape,target,mode,method][4][point][0]
+                    yield f"{shape} {target} {point} {mode} {ref} vs {method}", base, other
+
+
+def analyse(root=ROOT):
+    path = RESULTS/("reach-scores.csv" if root == REACH else "interruption-scores.csv")
+    return dict(results(index(read(path), root), root))
 
 
 if __name__ == "__main__":
     emit(("split", "neighbour", "target", "mode", "method", "n", "secondary_cut",
           "primary", "extra", "positive", "absent", "active_positive", "active_absent"),
-         table(analyse()))
+         table(analyse(directory())))

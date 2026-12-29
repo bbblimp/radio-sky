@@ -6,16 +6,19 @@ from math import isfinite
 from experiments.neighbours import threshold
 from experiments.refinement_scores import RESULTS, check, emit, hit, peak, read
 from experiments.track_inputs import FIT, ROOT, Trial, directory, prepare
-from experiments.interruption_inputs import ROOT as INTERRUPTIONS
+from experiments.interruption_inputs import REACH, ROOT as INTERRUPTIONS
 
 MASKS = ("fixed", "narrow", "sweep", "track")
 METHODS = ("primary", *MASKS)
 FIT_METHODS = ("primary", "track", "wide", "fit")
 LOCAL_METHODS = ("primary", "track", "fit", "local3", "local5")
+REACH_METHODS = ("primary", "track", "fit", "local5", "reach12", "reach8")
 FIT_FIELDS = ("used", "fitted", "a", "b", "c")
 
 
 def methods(root):
+    if root == REACH:
+        return REACH_METHODS
     if root == INTERRUPTIONS:
         return LOCAL_METHODS
     return FIT_METHODS if root == FIT else METHODS
@@ -26,7 +29,7 @@ def selections(trials, cut, root):
     if int(n) != len(trials) or float(saved) != cut:
         raise ValueError("Stale run settings")
     noise = []
-    if root in (ROOT, FIT, INTERRUPTIONS):
+    if root in (ROOT, FIT, INTERRUPTIONS, REACH):
         noise = [r for r in read(RESULTS/"drift-noise.csv") if r["sample"] == "check"]
         if len(noise) != 4096:
             raise ValueError("Missing noise checks")
