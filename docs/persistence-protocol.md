@@ -1,0 +1,103 @@
+# Signal persistence, interference and drift · design before scoring
+
+Starting point is Radio Sky `17ba01a`. These are new challenges on
+previously studied data. Keep all misses, control coincidences and failed
+checks. Each comparison has its own denominator.
+
+## F23 · Broader modulation search
+
+Use the five earliest FG recordings only for calibration. Evaluate the
+other ten FG and four PG streams. Use the upstream reference workunit
+as a separate check, new to this modulation experiment. Verify decoded
+sample hashes against F18. Use groups of eight successive, non-overlapping
+256-sample blocks within each stream. This gives 512 groups per stream.
+
+Reuse the F19 sign restoration and requantisation model. Use RNG seed
+[260230, stream index] in chronological FG order, then PG order then
+reference. Use 23000 plus index for magnitudes. Draw one centre uniformly
+in bins 80–175 and four independent phases per group. Generate each signal
+continuously across the group. Normalise each injected group to energy 64
+before quantisation, including off-grid cases. Pair all methods with
+exactly the same injections and original controls.
+
+Test a tone, one FM carrier and three carriers with common sinusoidal
+phase modulation of index 2. For triplets cross rates of 3 and 3.5 cycles
+per block with spacings 13 and 16 bins. Also test random continuous rates
+2.4–4.1, gaps 10.5–19.5 and centre offsets ±0.5 bin together, a triangular
+phase waveform at 3 cycles and gap 16, and the matched triplet in only
+one block (all 64 energy units there). The last case checks the cost
+for transients.
+
+Compare a plain FFT, F19's fixed models and a wider bank with rates
+2.5, 3, 3.5 and 4, four phases each, unmodified data and all integer
+gaps 11–19. Evaluate every eligible bin, taking the best single or
+triplet score per bin as in F19. Use one winning bin per group for
+comparing detector families. Never give the detector the true bin or
+injected parameters.
+
+## F24 · Does requiring repeat evidence help?
+
+Compare three scores for each centre using those same eight blocks.
+
+1. The largest score in any block.
+2. The largest minimum of two adjacent block scores at the same bin.
+3. The sum of all eight block scores at the same bin.
+
+Select the best centre after combining. Template identity may vary by
+block. Count a correct centre within half a bin, including and excluding
+matches on the paired control. Report gains and losses against plain
+and against the same bank's single best block. Also test two simultaneous
+reports using the plain and wide sums at half the candidate budget each,
+collapsing duplicate centres.
+
+Set each single-method threshold for 40 reports per 2,560 unmodified
+calibration groups. Freeze before evaluating other streams. Report actual
+control load by stream. For a descriptive equal-load comparison also
+set thresholds on the pooled 7,168 evaluation controls for 112 reports
+each, excluding the reference. Do not use this second set for claims of
+independent validation. Split before deduplication for the two reports.
+Use strict thresholds and record shortfalls from ties or duplicates.
+Compare adjacent-block control triggers against one within-stream random
+block permutation per evaluation recording (seed 24000 plus index).
+These rates concern short groups in selected recordings, separate from
+persistence across sky visits.
+
+## F25 · One published interference filter
+
+Apply the [SETI@home back-end paper, §VI.4.1](https://arxiv.org/html/2506.14737v1)
+to F20's new 15 FG and F22's 12 PG pairs at primary origin zero.
+Flag spikes and Gaussians with FFT length strictly above 32,768 and
+absolute reported drift strictly below 0.086 Hz/s. Check the completed
+stream and spread, overlap and merged after type limits. Record losses
+of individual matching reports and of the last match to a target.
+Require the earlier disjoint match test and absence of a control match.
+These deliberately short drift runs cannot measure survey prevalence.
+
+## F26 · A real return to a known source
+
+Check the five P595 Vela observations in chronological order. Keep the
+F05 rules of at least 10 seconds per row and positive channel weights.
+Test a wider common band 1,200.5–1,711.5 MHz at 1 MHz spacing. Require
+profile correlation of at least 0.8 with 1,404.5 MHz and lag within
+four bins of the expected dispersion curve at DM 67.7, allowing phase
+wrap. The curve comes from earlier analysis of the central channels.
+Use a quarter-turn displacement of the predicted lag as a negative
+control. Require a strict majority of the eligible time rows in a visit,
+counting missing channels as unavailable. Report the availability, new
+recoveries, losses and repeated recoveries by channel relative to July.
+Keep all five dates, including the short September subset.
+
+## F27 · Drift search on the desktop
+
+Compare the same search in NumPy double precision, six-thread FFTW and
+CUDA single precision. Use four PG streams with unmodified controls and
+continuous, centred-bin tones at 0, +0.06, −0.16 and +0.07 Hz/s. The
+last is between trials. Use energy 512, centres drawn from bins 8000–25000
+and phase from a uniform turn with seed [260270, PG index]. Restore
+magnitudes with seed 27000 plus index. Reference frequency is at the
+workunit midpoint. Try 21 drift rates from −0.20 through +0.20 in
+0.02 Hz/s steps. Sum power across sixteen consecutive 65,536-point
+transforms for each trial. Return peak power and bin per rate. Compare
+winners, per-rate bins, scores and recovery within half a bin and
+half a rate step. Time warm batches including GPU transfers, excluding
+shared reusable plan and coefficient setup. Keep all numerical mismatches.
