@@ -89,3 +89,27 @@ the 21 F31 subbands and original central reference. Compare F31 with
 the exact SUBINT DM at steps 0, 1 and 8. Compare the two F39 channels
 using their shared local reference at steps 0, 4, 5, 8 and 16 under
 both DM choices. Keep paired changes and the alternate date separate.
+
+## F41 · Does tracking survive a curved neighbour?
+
+After F37–38 we saw the largest advantage of tracking at a shared
+midpoint and with the brightest straight neighbour. A narrow guard
+sometimes did better at smaller brightness contrasts. Freeze the four
+methods, primary gate and cut, and use the four PG recordings in F27
+order. They are new to the comparison of guards, previously used for
+other experiments. No new noise checks or changes to the detector.
+
+Draw 16 new placements per recording with the F37 parameter distributions,
+seed [260410, PG index, placement], restoration 41000 + index. Draw a
+final independent ±1 sign. Keep a straight weak target of energy 128
+with midpoint gap 0 or 8 bins. Include unmodified and weak-only arms.
+Use energy 4096 for the bright neighbour. Add a signed quadratic term
+to its instantaneous frequency equal to 0, 1, 4 or 16 bins at the ends,
+zero at the midpoint, and integrate to keep continuous phase. Reuse
+the same sign for all three bends. Keep a bright-only control for each.
+
+Measure extra reports, coincidences in controls and correct weak
+localisations. The bright signal no longer has constant drift. Avoid
+using a linear match to classify its physical recovery. A straight
+model fitting one part of a curved signal can report it more than once.
+Keep zero and eight bins, and all curvature settings, separate.
