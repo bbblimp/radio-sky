@@ -22,3 +22,21 @@ $(OBJ)/%.o: %.cpp $(OBJ)/sah_config.h
 # Optional comparison against upstream's native XML field reader.
 $(OBJ)/decoded-lengths: scripts/decoded-lengths.cpp $(OBJ)/xml_util.o
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $^ $(LIB)/libboinc.a -o $@
+
+# Optional standalone experiment. The stock executable and source stay intact.
+lab_units := main analyzeReport analyzeFuncs
+lab_objects := $(addprefix out/lab/,$(addsuffix .o,$(lab_units)))
+lab_original := $(addprefix $(OBJ)/,$(addsuffix .o,$(lab_units)))
+out/lab/ready: scripts/prepare-lab.py $(addprefix $(SRC)/client/,$(addsuffix .cpp,$(lab_units)))
+	python3 scripts/prepare-lab.py
+	touch $@
+$(lab_objects): out/lab/%.o: out/lab/ready client/retention.hpp $(OBJ)/sah_config.h
+	$(CXX) $(CPPFLAGS) -Iclient $(CXXFLAGS) -c out/lab/$*.cpp -o $@
+out/lab/radio-sky: $(filter-out $(lab_original),$(objects)) $(lab_objects)
+	$(CXX) -pthread -o $@ $^ $(LIB)/libboinc_api.a $(LIB)/libboinc.a $(LIB)/libfftw3f.a -lm -ldl
+-include $(lab_objects:.o=.d)
+
+# Optional standalone microbenchmark. Requires the CUDA toolkit even for --cpu-only.
+out/fft-probe: scripts/fft-probe.cpp
+	mkdir -p out
+	$(CXX) -std=c++11 -O2 -Wall -I$(SYS)/include $< $(LIB)/libfftw3f.a -lcufft -lcudart -lm -o $@

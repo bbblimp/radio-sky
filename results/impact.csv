@@ -1,0 +1,16 @@
+finding,comparison,population,n,baseline_misses,alternative_misses,gained,lost,net_gain,net_percentage_points,archive_misses
+F03,first30 vs 10 Hz,selected injections,16,16,0,16,0,16,100.0,unestimated
+F04,localised 30s separate vs joined,simulated injections,40000,19251,18093,1337,179,1158,2.895,unestimated
+F04,localised 60s separate vs joined,simulated injections,40000,21339,17733,3842,236,3606,9.015,unestimated
+F07,one vs four peaks,selected injections,24,8,0,8,0,8,33.333,unestimated
+F07,chronological vs grouped,selected injections,24,16,0,16,0,16,66.667,unestimated
+F08,aligned first30 vs full,selected injections,3,3,2,1,0,1,33.333,unestimated
+F08,opposite first30 vs full,selected injections,3,3,0,3,0,3,100.0,unestimated
+F08,continuous first30 vs full,selected injections,3,3,0,3,0,3,100.0,unestimated
+F09,aligned whole vs combined,simulated injections,30000,29020,23065,6078,123,5955,19.85,unestimated
+F09,opposite whole vs combined,simulated injections,30000,29020,3375,25652,7,25645,85.483,unestimated
+F09,continuous whole vs combined,simulated injections,30000,2220,2996,12,788,-776,-2.587,unestimated
+F10,with vs without steady tone,selected injections,6,6,2,4,0,4,66.667,unestimated
+F11,first30 vs spread,selected injections,36,36,1,35,0,35,97.222,unestimated
+F11,near grouped vs spread,selected injections,18,6,1,5,0,5,27.778,unestimated
+F11,wide grouped vs spread,selected injections,18,0,0,0,0,0,0.0,unestimated

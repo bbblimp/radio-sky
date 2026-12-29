@@ -79,17 +79,31 @@ pairs, regenerated the score tables and tracked costs, controls and
 accidental frequency overlap. Independent exposure remains far too short
 to quote a blind survey false-alarm rate.
 
+## 2026-12-29 · Reporting, pulse timing and return visits
+
+The [standalone v8 experiment](lab.md) matched the offline selector on
+40 inputs. Its spread rule retained 35 of 36 fresh placements after the
+count check. We kept the one remaining miss as a regression case.
+The [pulse and timing experiments](clock.md) separate report crowding,
+detectability during a bright pulse and the cost of adding a phase search.
+Return visits are still modelled. The [compute comparison](compute.md)
+now includes a compiled FFT probe with CPU checks. The device was not
+visible inside the project session.
+
+The [finding register](findings.md) links each result to a test. The
+[impact analysis](impact.md) records both directions of change and defines
+a draw of 20,000 groups. We have no complete manifest or archive estimate.
+
 ### Next work, in order
 
-1. Freeze the reporting methods on these examples. Test other epochs of
-   real interference, target spacings and group boundaries. Measure false
-   alarms per observing hour on held-out data. Benchmark a bounded
-   implementation against the current offline selector.
-2. Compare a single tone with FM and multiple carriers sharing modulation
-   at equal energy. Include off-grid frequencies and phase discontinuities.
-   Vary exposure and timing independently from detectability.
-3. Resolve how PULSE@Parkes grouped and timed the profiles. The
-   [Parkes question](parkes-question.md) is still unsent.
-4. Trace deployed client and server versions, ingestion and RFI decisions.
+1. Test the fixed rules on new epochs and group boundaries, including
+   pulse losses, negative controls and false alarms per observing hour.
+   Request a documented sampling frame before scaling to the survey.
+2. Trace deployed client and server versions, ingestion and RFI decisions.
    Check the last samples of unrelated workunits with independent provenance.
-5. Compare repeated observations of the same field under changing interference.
+3. Compare repeated observations of a field under changing interference.
+   Include a known pulsar with an independent timing solution.
+4. Profile the whole search and compare the GPU and CPU outputs. Test FM
+   and related carriers at equal energy, with frequency offsets and phase gaps.
+5. Resolve how PULSE@Parkes grouped and timed the profiles. The
+   [Parkes question](parkes-question.md) is still unsent.

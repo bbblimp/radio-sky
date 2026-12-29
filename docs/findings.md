@@ -1,0 +1,49 @@
+# Findings and individually runnable checks
+
+Use the F-number when referring to a finding. Each test module runs
+independently from the repository root with Python and NumPy. For example,
+
+```sh
+python3 -m unittest -v tests.findings.test_f08_pulsar
+python3 -m unittest discover -s tests -q
+python3 -m experiments.impact
+```
+
+Mechanism tests build small inputs in memory. Regression tests use small
+checked-in tables from larger experiments. The latter can catch a changed
+result or calculation. Verifying the original data requires the linked
+replay. Neither the test suite nor the impact summary downloads data.
+
+| ID and check | Result and evidence | What to count for a larger study |
+| --- | --- | --- |
+| [F01 · guards](../tests/findings/test_f01_guards.py) | [One historical copy](report-limits.md) treats equality differently across four reporters. The pinned v8 source is consistent. | Verify deployed versions first. Count results reaching equality and compare downstream decisions by version. |
+| [F02 · replay](../tests/findings/test_f02_voyager.py) | [Voyager](voyager.md) and [client replay](client.md) match 30/30 and 9,977/10,000 records exactly. | A compatibility check. Count changed scientific decisions per workunit separately from numerical differences. |
+| [F03 · crowding](../tests/findings/test_f03_crowding.py) | [Initial pairs](injection.md) and [16 new targets](offsets.md) disappear in the first 30. The 10 Hz selector recovers all 16. | Sample groups across the full range of interference, including quiet ones. Compare identical injected tracks. |
+| [F04 · windows](../tests/findings/test_f04_seams.py) | [Window overlap](time-overlap.md) and [burst simulations](seams.md) show losses and gains at boundaries. | Draw consecutive same-stream pairs, weight by real exposure, sample start times including interiors, count each event once. |
+| [F05 · Vela](../tests/findings/test_f05_vela.py) | [Pulse delays](vela.md) and [five dates](p595.md) support a possible axis correction. Processing remains unconfirmed. | Separate Parkes population. Count profiles outside a prespecified timing or dispersion tolerance by processing version. |
+| [F06 · end samples](../tests/findings/test_f06_tail.py) | [Both Voyager files](voyager-tail.md) lack four encoded samples. One alternate ending changes a reported frequency. | Audit lengths by format and provenance. Replay paired original and independently verified endings before scoring losses. |
+| [F07 · peak and count limits](../tests/findings/test_f07_selection.py) | [Eight peaks](fields.md) recover six crowded targets before the count check and four after grouping and counts. | Score each stage under deployed headers. Count unique injected targets and overlaps between causes. |
+| [F08 · pulsar](../tests/findings/test_f08_pulsar.py) | [Pulse reports](clock.md) fill all 30 slots in nine superpositions. | Compare on-pulse, off-pulse and control exposures with known timing. Weight by actual beam overlap for a survey estimate. |
+| [F09 · phase search](../tests/findings/test_f09_phase.py) | [Combining phase and whole-record power](clock.md) helps gated signals and hurts continuous tones. | Test an independent timing catalogue and control sky. Match false alarms per observing hour across all trials. |
+| [F10 · revisits](../tests/findings/test_f10_revisits.py) | [Removing an added interferer](clock.md) restores four of six targets. A model explores lasting interference. | Draw sky and frequency cells, trace all eligible visits together, count never recovered and recovered twice. |
+| [F11 · v8 experiment](../tests/findings/test_f11_client.py) | [Native selector](lab.md) matches 40 offline lists. Spread retains 35/36 new placements after counts. | Compare the two binaries with identical search settings on fresh groups. Include losses of other report types. |
+| [F12 · impact](../tests/findings/test_f12_impact.py) | [Paired scoring and sampling](impact.md) reject incomplete draws and track gains and losses. | Method check. No physical loss count applies. |
+
+The [standalone C++ selector test](../tests/test_retention.cpp) also checks
+the cap, spike reservation, ordering and malformed input. See [build commands](lab.md#reproduce).
+To rebuild [the small baseline fixture](../results/baselines.json), fetch
+the historical source and Vela inputs as in the [README](../README.md#run-it-yourself),
+run both [client replays](client.md) including `--reference`, then run
+`python3 -m experiments.baselines > out/baselines.json`. Use `--replays`
+and `--reference` for alternate replay directories.
+
+## Adding a finding
+
+Reserve a stable ID. Keep the smallest reproducer, an expected outcome,
+a negative control or counterexample and one independently runnable test.
+Link the raw-input provenance and regeneration command. Record units,
+software revision, the denominator, paired gains and losses, false alarms,
+uncertainty and any selection bias. Add a row to the [impact table](../results/impact.csv)
+when paired outcomes exist. State which population and data would allow
+extrapolation, or why a miss rate does not apply. Preserve failed cases
+when introducing a replacement method.

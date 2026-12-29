@@ -1,0 +1,17 @@
+case,method,trials,threshold,accepted,only_method,only_whole
+null,whole,30000,7.46502,260,0,0
+null,folded,30000,9.49498,300,294,254
+null,one_slip,30000,9.47998,282,276,254
+null,combined,30000,8.10768,280,150,130
+aligned,whole,30000,7.46502,980,0,0
+aligned,folded,30000,9.49498,8173,7496,303
+aligned,one_slip,30000,9.47998,62,47,965
+aligned,combined,30000,8.10768,6935,6078,123
+opposite,whole,30000,7.46502,980,0,0
+opposite,folded,30000,9.49498,27448,26484,16
+opposite,one_slip,30000,9.47998,62,47,965
+opposite,combined,30000,8.10768,26625,25652,7
+continuous,whole,30000,7.46502,27780,0,0
+continuous,folded,30000,9.49498,2892,24,24912
+continuous,one_slip,30000,9.47998,2252,7,25535
+continuous,combined,30000,8.10768,27004,12,788

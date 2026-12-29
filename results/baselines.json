@@ -1,0 +1,101 @@
+{
+  "guards": [
+    [
+      142,
+      "result_spike",
+      ">="
+    ],
+    [
+      162,
+      "result_gaussian",
+      ">"
+    ],
+    [
+      280,
+      "ReportTripletEvent",
+      ">"
+    ],
+    [
+      391,
+      "ReportPulseEvent",
+      ">"
+    ]
+  ],
+  "lags": {
+    "uwl_260918_022658_b2.rf": [
+      258.848556,
+      217.918929,
+      178.712683,
+      140.605212,
+      103.676395,
+      67.960053,
+      33.328679,
+      0.0
+    ],
+    "uwl_261210_221035_b2.rf": [
+      259.017609,
+      217.990965,
+      178.599986,
+      140.409847,
+      103.449613,
+      67.765579,
+      33.291167,
+      0.0
+    ]
+  },
+  "replays": {
+    "raised": {
+      "changes": {
+        "peak_power": 15,
+        "period": 8
+      },
+      "count": 10000,
+      "exact": 9977,
+      "max_abs": {
+        "peak_power": 1.525879000041641e-05,
+        "period": 1.9073490022947226e-06
+      }
+    },
+    "reference": {
+      "changes": {
+        "chisqr": 4,
+        "null_chisqr": 5,
+        "peak_power": 11
+      },
+      "count": 22,
+      "exact": 6,
+      "max_abs": {
+        "chisqr": 2.5391578699851536e-05,
+        "null_chisqr": 2.5272369399864658e-05,
+        "peak_power": 5.722045997913483e-06
+      }
+    },
+    "standard": {
+      "changes": {},
+      "count": 30,
+      "exact": 30,
+      "max_abs": {}
+    }
+  },
+  "supplied": {
+    "voyager_data_channel_result.sah": {
+      "counts": {
+        "pulse": 1,
+        "spike": 27,
+        "triplet": 2
+      },
+      "same_header_and_prefix": true,
+      "zero": 30
+    },
+    "voyager_data_channel_unlimited_result.sah": {
+      "counts": {
+        "autocorr": 378168,
+        "pulse": 245266,
+        "spike": 422719,
+        "triplet": 12137
+      },
+      "same_header_and_prefix": true,
+      "zero": 191
+    }
+  }
+}

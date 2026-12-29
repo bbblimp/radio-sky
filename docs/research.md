@@ -1,5 +1,17 @@
 # Research plan
 
+## Evidence required for each finding
+
+Use the [finding register](findings.md) to link one independently runnable
+check to the evidence, comparison population and remaining uncertainty.
+Measure both gains and losses on the same inputs. Follow the [sampling
+plan](impact.md) before estimating a survey-wide effect.
+
+The [standalone v8 experiment](lab.md) tests improvements to reporting.
+The [pulsar and repeat-visit study](clock.md) tests when timing or another
+observation might recover a target. The [compute plan](compute.md)
+compares a native baseline with Rust, CUDA and OpenACC options.
+
 ## Parkes
 
 [Five matched archive observations](p595.md) now test the classroom time and frequency scales.

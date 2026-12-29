@@ -13,22 +13,45 @@ are one part of that search.
 
 ## Where can a weak signal disappear?
 
-We injected weak tones into archived SETI@home samples from Arecibo and
-Green Bank. **Finding a signal and keeping it are two separate problems.**
-In the toughest follow-up, we placed six targets among three added drifting
-tones on the two Voyager 1 subbands. The first 30 reports missed all six.
-With the client looking for up to eight peaks in each spectrum and finishing
-a short drift search, all six appeared. We kept 30 reports spread across
-frequencies. Four targets survived the simulated server count limits.
+We tested a [standalone modification of the SETI@home v8 client](docs/lab.md).
+It keeps searching after the first 30 reports, reserves room for spikes at
+different frequencies and returns up to 30 detections. The original client
+remains our reference.
+
+We placed **36 new weak targets** among three stronger drifting tones on
+six recorded Arecibo and Green Bank backgrounds. With eight peaks per
+spectrum and the same short drift search, all 36 targets appeared somewhere
+in the completed output. Here is how many survived each reporting rule
+and a simulated server count check.
+
+| Reporting rule | Targets retained |
+| --- | ---: |
+| First 30 reports | 0 / 36 |
+| Group by frequency, then prioritise distinct 100 Hz intervals | 30 / 36 |
+| Reserve spike slots and spread them across frequency | **35 / 36** |
+
+The last target appeared 525 times. Its one retained spike ranked 11th
+when only eight would pass. We reused six backgrounds, including two
+subbands of one Voyager 1 observation. These results demonstrate a failure
+mode under controlled conditions. **How often this happened in the archive
+remains unknown.** The [sampling plan](docs/impact.md) specifies how to
+measure gains, losses and coincidental matches per finding.
+
+The figure traces six earlier cases that motivated the new test.
 
 [![Matching reports through each selection step](results/field-stages.svg)](docs/fields.md)
 
-Both remaining losses were close to a stronger signal. A wider search
-also costs more and can keep unrelated detections. The six placements
-share one observation. They demonstrate how losses occur under test
-conditions and give no estimate of how often this affected the archive.
+[Findings and individual tests](docs/findings.md) · [Recorded backgrounds](docs/fields.md)
+· [Voyager end samples](docs/voyager-tail.md) · [Rust, CUDA and OpenACC](docs/compute.md)
 
-[Recorded-background experiment](docs/fields.md) · [Check the last four Voyager samples](docs/voyager-tail.md)
+## Could a pulsar hide a signal? Would another pass help?
+
+In [nine simulated mixtures](docs/clock.md), periodic noise pulses filled
+all 30 stock report slots. Searching past that limit helped. A second,
+timing-aware simulation found more gated signals but lost some continuous
+tones. Removing an unrelated interferer on recorded backgrounds restored
+four of six targets. We modelled repeat observations separately because
+coverage, source activity and persistent interference all matter.
 
 ## How we got here
 
@@ -110,13 +133,15 @@ python3 -m experiments.time_overlap
 ```
 
 For the offline test suite and classroom profile analysis, install NumPy in a virtual
-environment. The tests use synthetic inputs and run offline.
+environment. The tests run offline using generated inputs and small committed results.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
+python3 -m unittest -v tests.findings.test_f08_pulsar
+python3 -m experiments.impact
 ```
 
 The next commands download two small [PULSE@Parkes](https://research.csiro.au/pulseatparkes/data-analysis/)
