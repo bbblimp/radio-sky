@@ -89,3 +89,46 @@ bound cannot represent seven bins. Add an unrestricted pair of winners
 (one per half, any separation) at the same control load to distinguish
 the effect of limiting the search from this structural difference.
 Keep the original two methods and report both endpoints for all three.
+
+## F35 · Limit false steps after seeing F34
+
+The bounded detector often reported a change on a steady FM signal.
+Compare fixed, bounded at midpoint, bounded with penalty ln(8), and
+bounded with candidate changes after blocks 2, 3, 4, 5 or 6 with penalty
+ln(40). Penalise only nonzero changes and prefer the fixed model on ties.
+Use the F34 wide bank. Penalties reflect the number of nonzero alternatives
+per initial bin and are heuristic. Recalibrate all four methods on
+the original training controls to 40 alerts. Keep frozen and pooled-load
+comparisons separate. Count wrong steps on steady centres, correct tracks
+and the fraction of correct tracks that also localise a real change in time.
+
+Use fresh random draws from seed [260350, index] and restore with 35000
+plus index. Draw initial centres 80–175, two phases, two independent
+modulation rates 2.4–4.1, transition after block 2–6, direction and integer
+jump magnitude 1–4. Generate continuous phase with total energy 64 on
+the same backgrounds. Compare steady FM, rate switch alone, switch and
+jump halfway, and switch and jump at the random position. Do not provide
+the detector with the true change time, rate or frequency.
+
+## F36 · Preserve another candidate in a crowded recording
+
+All 120 F33 crowded runs chose the added interferer. For a follow-up,
+keep the original two-stage winner. Only if it clears the frozen fine
+threshold, repeat both stages with a circular exclusion of ±160 bins
+(about ±24 Hz) around its midpoint frequency in all trial spectra.
+This margin covers about half a workunit of residual drift at 0.40 Hz/s.
+Keep the second winner if it clears the same threshold. Report separate
+candidate load on unmodified, interference-only and synthetic controls.
+Test F33's paired inputs and all 4,096 independent synthetic checks.
+Replicate the first winner exactly. These are exploratory comparisons.
+
+Before running, add four new placements per FG recording. Draw a stronger
+tone with midpoint bin 8000–24000, two independent drifts within ±0.16
+Hz/s, two phases in a full turn and a direction using [260360, FG index,
+placement]. Use continuous bins. Keep strong and weak energies 256 and
+128, restoration seed 36000 plus FG index. Place the weak target at 80,
+160 and 800 bins separation, using the same brighter-only control in
+each triple. Require F33 tolerances with no control coincidence under
+the corresponding method. Include all primary detections and losses.
+Do not extrapolate to the archive or rate these follow-ups as independently
+confirmed on new sky data.
