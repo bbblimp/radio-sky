@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+# Local observations, derived data and third-party source checkouts
+/data/
+/out/
+/vendor/
+*.fits
+*.fil
+*.raw
