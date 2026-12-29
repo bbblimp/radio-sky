@@ -305,6 +305,10 @@ def validation():
         yield row("F47", description, "PG evaluation placements", 64, len(before), len(after),
                   len(after-before), len(before-after))
     yield from clock_comparisons("F48", "pulse-grid")
+    from experiments.shared_slot import comparisons as slot_pairs, study
+    for description, n, before, after in slot_pairs(study()[1]):
+        yield row("F49", description, "shared-slot placements", n, len(before), len(after),
+                  len(after-before), len(before-after))
 
 
 def clock_comparisons(finding, file):

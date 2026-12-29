@@ -6,7 +6,7 @@ from math import isfinite
 from experiments.neighbours import threshold
 from experiments.refinement_scores import RESULTS, check, emit, hit, peak, read
 from experiments.track_inputs import FIT, ROOT, Trial, directory, prepare
-from experiments.interruption_inputs import REACH, ROOT as INTERRUPTIONS
+from experiments.interruption_inputs import REACH, RESERVE, ROOT as INTERRUPTIONS
 
 MASKS = ("fixed", "narrow", "sweep", "track")
 METHODS = ("primary", *MASKS)
@@ -17,7 +17,7 @@ FIT_FIELDS = ("used", "fitted", "a", "b", "c")
 
 
 def methods(root):
-    if root == REACH:
+    if root in (REACH, RESERVE):
         return REACH_METHODS
     if root == INTERRUPTIONS:
         return LOCAL_METHODS

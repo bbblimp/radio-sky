@@ -198,16 +198,36 @@ placements, with one loss on a straight pair. During verification we
 included the chord allowance in the GPU's early range check. This
 changed no saved scores. We kept the same noise controls throughout.
 
+## 2026-12-30 · Intermittent neighbours and pulse clocks
+
+We set the [neighbour and clock tests](interruptions-protocol.md) in
+`4ca747f` and `b2e1ad5`. In F43–45 all four methods lost every weak
+target after calibration on a mixture of seven bright neighbours.
+F46 found coherent carriers using a supplied period but often selected
+a frequency displaced by a multiple of the clock rate.
+
+We kept both failures and specified F47–48 in `861b2b4`. A wider
+measurement window recovered continuous carriers at the cost of some
+bursts. A [finer clock grid](pulse-blocks.md) helped, but left 484 of
+786 delayed-carrier alerts near clock offsets at equal control load.
+No method recovered carriers with independent phase resets.
+
+We set F49 in `8f4b1c3`. On fresh FG placements [one shared slot](interruptions.md)
+recovered 28 of 40 central bursts versus 20 and 30 for the single
+filters, retaining the continuous matches from both. We then traced
+which burst segments each mask excluded at a fixed peak. Reusing the
+benchmarks limits generalisation. No enquiry has been sent.
+
 ### Next work, in order
 
 1. Check the Parkes channel weighting against documentation or expert
    guidance. Compare calibrated and uncalibrated profiles where available.
-2. Compare the fitted and straight paths on intermittent neighbours and
-   changes of drift outside the quadratic model. Match the total number
-   of reports on independent controls and keep a separate weak-only arm.
-3. Measure threshold transfer to new, unrelated recordings, including
-   quiet observations. Keep a separate test for bursts and changing
-   carriers with fractional frequency offsets.
+2. Test the two filters and shared report on new, unrelated recordings.
+   Vary the energy ratio and burst duration. Retain quiet, bright-only
+   and weak-only controls and count the extra work per hour of data.
+3. Check if repeated observations can resolve pulse-frequency offsets
+   without increasing the report count. Include a power search across
+   separate rotations to test carriers that lose phase coherence.
 4. Trace the remaining interference filters and repeat-visit grouping.
    Establish archive coverage and deployed configurations before
    estimating the prevalence of any loss mechanism.

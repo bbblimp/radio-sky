@@ -1309,26 +1309,32 @@ F47,straight full mid original fit vs reach12,PG evaluation placements,64,36,36,
 F47,straight full mid original fit vs reach8,PG evaluation placements,64,36,36,0,0,0,0.0,unestimated
 F47,straight full mid original local5 vs reach12,PG evaluation placements,64,36,36,0,0,0,0.0,unestimated
 F47,straight full mid original local5 vs reach8,PG evaluation placements,64,36,36,0,0,0,0.0,unestimated
+F47,straight full mid original reach12 vs reach8,PG evaluation placements,64,36,36,0,0,0,0.0,unestimated
 F47,straight full mid frozen fit vs reach12,PG evaluation placements,64,64,40,24,0,24,37.5,unestimated
 F47,straight full mid frozen fit vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
 F47,straight full mid frozen local5 vs reach12,PG evaluation placements,64,64,40,24,0,24,37.5,unestimated
 F47,straight full mid frozen local5 vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
+F47,straight full mid frozen reach12 vs reach8,PG evaluation placements,64,40,36,4,0,4,6.25,unestimated
 F47,straight full mid pooled fit vs reach12,PG evaluation placements,64,64,40,24,0,24,37.5,unestimated
 F47,straight full mid pooled fit vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
 F47,straight full mid pooled local5 vs reach12,PG evaluation placements,64,64,40,24,0,24,37.5,unestimated
 F47,straight full mid pooled local5 vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
+F47,straight full mid pooled reach12 vs reach8,PG evaluation placements,64,40,36,4,0,4,6.25,unestimated
 F47,curve full mid original fit vs reach12,PG evaluation placements,64,37,37,0,0,0,0.0,unestimated
 F47,curve full mid original fit vs reach8,PG evaluation placements,64,37,37,0,0,0,0.0,unestimated
 F47,curve full mid original local5 vs reach12,PG evaluation placements,64,37,37,0,0,0,0.0,unestimated
 F47,curve full mid original local5 vs reach8,PG evaluation placements,64,37,37,0,0,0,0.0,unestimated
+F47,curve full mid original reach12 vs reach8,PG evaluation placements,64,37,37,0,0,0,0.0,unestimated
 F47,curve full mid frozen fit vs reach12,PG evaluation placements,64,64,41,23,0,23,35.938,unestimated
 F47,curve full mid frozen fit vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
 F47,curve full mid frozen local5 vs reach12,PG evaluation placements,64,64,41,23,0,23,35.938,unestimated
 F47,curve full mid frozen local5 vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
+F47,curve full mid frozen reach12 vs reach8,PG evaluation placements,64,41,37,4,0,4,6.25,unestimated
 F47,curve full mid pooled fit vs reach12,PG evaluation placements,64,64,40,24,0,24,37.5,unestimated
 F47,curve full mid pooled fit vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
 F47,curve full mid pooled local5 vs reach12,PG evaluation placements,64,64,40,24,0,24,37.5,unestimated
 F47,curve full mid pooled local5 vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
+F47,curve full mid pooled reach12 vs reach8,PG evaluation placements,64,40,37,3,0,3,4.688,unestimated
 F47,centre full mid original fit vs reach12,PG evaluation placements,64,39,33,6,0,6,9.375,unestimated
 F47,centre centre mid original fit vs reach12,PG evaluation placements,64,53,6,47,0,47,73.438,unestimated
 F47,centre start mid original fit vs reach12,PG evaluation placements,64,23,23,3,3,0,0.0,unestimated
@@ -1345,6 +1351,10 @@ F47,centre full mid original local5 vs reach8,PG evaluation placements,64,33,34,
 F47,centre centre mid original local5 vs reach8,PG evaluation placements,64,8,44,2,38,-36,-56.25,unestimated
 F47,centre start mid original local5 vs reach8,PG evaluation placements,64,24,24,1,1,0,0.0,unestimated
 F47,centre start active original local5 vs reach8,PG evaluation placements,64,3,2,1,0,1,1.562,unestimated
+F47,centre full mid original reach12 vs reach8,PG evaluation placements,64,33,34,0,1,-1,-1.562,unestimated
+F47,centre centre mid original reach12 vs reach8,PG evaluation placements,64,6,44,0,38,-38,-59.375,unestimated
+F47,centre start mid original reach12 vs reach8,PG evaluation placements,64,23,24,0,1,-1,-1.562,unestimated
+F47,centre start active original reach12 vs reach8,PG evaluation placements,64,2,2,0,0,0,0.0,unestimated
 F47,centre full mid frozen fit vs reach12,PG evaluation placements,64,64,35,29,0,29,45.312,unestimated
 F47,centre centre mid frozen fit vs reach12,PG evaluation placements,64,64,11,53,0,53,82.812,unestimated
 F47,centre start mid frozen fit vs reach12,PG evaluation placements,64,64,23,41,0,41,64.062,unestimated
@@ -1361,6 +1371,10 @@ F47,centre full mid frozen local5 vs reach8,PG evaluation placements,64,64,34,30
 F47,centre centre mid frozen local5 vs reach8,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,centre start mid frozen local5 vs reach8,PG evaluation placements,64,64,24,40,0,40,62.5,unestimated
 F47,centre start active frozen local5 vs reach8,PG evaluation placements,64,64,2,62,0,62,96.875,unestimated
+F47,centre full mid frozen reach12 vs reach8,PG evaluation placements,64,35,34,2,1,1,1.562,unestimated
+F47,centre centre mid frozen reach12 vs reach8,PG evaluation placements,64,11,43,1,33,-32,-50.0,unestimated
+F47,centre start mid frozen reach12 vs reach8,PG evaluation placements,64,23,24,0,1,-1,-1.562,unestimated
+F47,centre start active frozen reach12 vs reach8,PG evaluation placements,64,2,2,0,0,0,0.0,unestimated
 F47,centre full mid pooled fit vs reach12,PG evaluation placements,64,64,35,29,0,29,45.312,unestimated
 F47,centre centre mid pooled fit vs reach12,PG evaluation placements,64,64,11,53,0,53,82.812,unestimated
 F47,centre start mid pooled fit vs reach12,PG evaluation placements,64,64,23,41,0,41,64.062,unestimated
@@ -1377,6 +1391,10 @@ F47,centre full mid pooled local5 vs reach8,PG evaluation placements,64,64,34,30
 F47,centre centre mid pooled local5 vs reach8,PG evaluation placements,64,64,39,25,0,25,39.062,unestimated
 F47,centre start mid pooled local5 vs reach8,PG evaluation placements,64,64,24,40,0,40,62.5,unestimated
 F47,centre start active pooled local5 vs reach8,PG evaluation placements,64,64,2,62,0,62,96.875,unestimated
+F47,centre full mid pooled reach12 vs reach8,PG evaluation placements,64,35,34,2,1,1,1.562,unestimated
+F47,centre centre mid pooled reach12 vs reach8,PG evaluation placements,64,11,39,1,29,-28,-43.75,unestimated
+F47,centre start mid pooled reach12 vs reach8,PG evaluation placements,64,23,24,0,1,-1,-1.562,unestimated
+F47,centre start active pooled reach12 vs reach8,PG evaluation placements,64,2,2,0,0,0,0.0,unestimated
 F47,start full mid original fit vs reach12,PG evaluation placements,64,64,39,25,0,25,39.062,unestimated
 F47,start centre mid original fit vs reach12,PG evaluation placements,64,64,51,13,0,13,20.312,unestimated
 F47,start start mid original fit vs reach12,PG evaluation placements,64,64,25,39,0,39,60.938,unestimated
@@ -1393,6 +1411,10 @@ F47,start full mid original local5 vs reach8,PG evaluation placements,64,39,40,0
 F47,start centre mid original local5 vs reach8,PG evaluation placements,64,51,51,0,0,0,0.0,unestimated
 F47,start start mid original local5 vs reach8,PG evaluation placements,64,20,50,1,31,-30,-46.875,unestimated
 F47,start start active original local5 vs reach8,PG evaluation placements,64,0,38,0,38,-38,-59.375,unestimated
+F47,start full mid original reach12 vs reach8,PG evaluation placements,64,39,40,0,1,-1,-1.562,unestimated
+F47,start centre mid original reach12 vs reach8,PG evaluation placements,64,51,51,0,0,0,0.0,unestimated
+F47,start start mid original reach12 vs reach8,PG evaluation placements,64,25,50,1,26,-25,-39.062,unestimated
+F47,start start active original reach12 vs reach8,PG evaluation placements,64,3,38,0,35,-35,-54.688,unestimated
 F47,start full mid frozen fit vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,start centre mid frozen fit vs reach12,PG evaluation placements,64,64,62,2,0,2,3.125,unestimated
 F47,start start mid frozen fit vs reach12,PG evaluation placements,64,64,25,39,0,39,60.938,unestimated
@@ -1409,6 +1431,10 @@ F47,start full mid frozen local5 vs reach8,PG evaluation placements,64,64,40,24,
 F47,start centre mid frozen local5 vs reach8,PG evaluation placements,64,64,49,15,0,15,23.438,unestimated
 F47,start start mid frozen local5 vs reach8,PG evaluation placements,64,64,50,14,0,14,21.875,unestimated
 F47,start start active frozen local5 vs reach8,PG evaluation placements,64,64,38,26,0,26,40.625,unestimated
+F47,start full mid frozen reach12 vs reach8,PG evaluation placements,64,43,40,4,1,3,4.688,unestimated
+F47,start centre mid frozen reach12 vs reach8,PG evaluation placements,64,62,49,13,0,13,20.312,unestimated
+F47,start start mid frozen reach12 vs reach8,PG evaluation placements,64,25,50,1,26,-25,-39.062,unestimated
+F47,start start active frozen reach12 vs reach8,PG evaluation placements,64,3,38,0,35,-35,-54.688,unestimated
 F47,start full mid pooled fit vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,start centre mid pooled fit vs reach12,PG evaluation placements,64,64,62,2,0,2,3.125,unestimated
 F47,start start mid pooled fit vs reach12,PG evaluation placements,64,64,25,39,0,39,60.938,unestimated
@@ -1425,42 +1451,55 @@ F47,start full mid pooled local5 vs reach8,PG evaluation placements,64,64,40,24,
 F47,start centre mid pooled local5 vs reach8,PG evaluation placements,64,64,47,17,0,17,26.562,unestimated
 F47,start start mid pooled local5 vs reach8,PG evaluation placements,64,64,50,14,0,14,21.875,unestimated
 F47,start start active pooled local5 vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
+F47,start full mid pooled reach12 vs reach8,PG evaluation placements,64,43,40,4,1,3,4.688,unestimated
+F47,start centre mid pooled reach12 vs reach8,PG evaluation placements,64,62,47,15,0,15,23.438,unestimated
+F47,start start mid pooled reach12 vs reach8,PG evaluation placements,64,25,50,1,26,-25,-39.062,unestimated
+F47,start start active pooled reach12 vs reach8,PG evaluation placements,64,3,37,0,34,-34,-53.125,unestimated
 F47,fade full mid original fit vs reach12,PG evaluation placements,64,40,30,11,1,10,15.625,unestimated
 F47,fade full mid original fit vs reach8,PG evaluation placements,64,40,30,10,0,10,15.625,unestimated
 F47,fade full mid original local5 vs reach12,PG evaluation placements,64,58,30,28,0,28,43.75,unestimated
 F47,fade full mid original local5 vs reach8,PG evaluation placements,64,58,30,29,1,28,43.75,unestimated
+F47,fade full mid original reach12 vs reach8,PG evaluation placements,64,30,30,2,2,0,0.0,unestimated
 F47,fade full mid frozen fit vs reach12,PG evaluation placements,64,64,33,31,0,31,48.438,unestimated
 F47,fade full mid frozen fit vs reach8,PG evaluation placements,64,64,30,34,0,34,53.125,unestimated
 F47,fade full mid frozen local5 vs reach12,PG evaluation placements,64,64,33,31,0,31,48.438,unestimated
 F47,fade full mid frozen local5 vs reach8,PG evaluation placements,64,64,30,34,0,34,53.125,unestimated
+F47,fade full mid frozen reach12 vs reach8,PG evaluation placements,64,33,30,5,2,3,4.688,unestimated
 F47,fade full mid pooled fit vs reach12,PG evaluation placements,64,64,33,31,0,31,48.438,unestimated
 F47,fade full mid pooled fit vs reach8,PG evaluation placements,64,64,30,34,0,34,53.125,unestimated
 F47,fade full mid pooled local5 vs reach12,PG evaluation placements,64,64,33,31,0,31,48.438,unestimated
 F47,fade full mid pooled local5 vs reach8,PG evaluation placements,64,64,30,34,0,34,53.125,unestimated
+F47,fade full mid pooled reach12 vs reach8,PG evaluation placements,64,33,30,5,2,3,4.688,unestimated
 F47,corner full mid original fit vs reach12,PG evaluation placements,64,39,38,5,4,1,1.562,unestimated
 F47,corner full mid original fit vs reach8,PG evaluation placements,64,39,38,5,4,1,1.562,unestimated
 F47,corner full mid original local5 vs reach12,PG evaluation placements,64,62,38,24,0,24,37.5,unestimated
 F47,corner full mid original local5 vs reach8,PG evaluation placements,64,62,38,24,0,24,37.5,unestimated
+F47,corner full mid original reach12 vs reach8,PG evaluation placements,64,38,38,0,0,0,0.0,unestimated
 F47,corner full mid frozen fit vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,corner full mid frozen fit vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
 F47,corner full mid frozen local5 vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,corner full mid frozen local5 vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
+F47,corner full mid frozen reach12 vs reach8,PG evaluation placements,64,43,37,6,0,6,9.375,unestimated
 F47,corner full mid pooled fit vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,corner full mid pooled fit vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
 F47,corner full mid pooled local5 vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,corner full mid pooled local5 vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
+F47,corner full mid pooled reach12 vs reach8,PG evaluation placements,64,43,37,6,0,6,9.375,unestimated
 F47,ripple full mid original fit vs reach12,PG evaluation placements,64,64,43,21,0,21,32.812,unestimated
 F47,ripple full mid original fit vs reach8,PG evaluation placements,64,64,37,27,0,27,42.188,unestimated
 F47,ripple full mid original local5 vs reach12,PG evaluation placements,64,60,43,17,0,17,26.562,unestimated
 F47,ripple full mid original local5 vs reach8,PG evaluation placements,64,60,37,23,0,23,35.938,unestimated
+F47,ripple full mid original reach12 vs reach8,PG evaluation placements,64,43,37,7,1,6,9.375,unestimated
 F47,ripple full mid frozen fit vs reach12,PG evaluation placements,64,64,46,18,0,18,28.125,unestimated
 F47,ripple full mid frozen fit vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
 F47,ripple full mid frozen local5 vs reach12,PG evaluation placements,64,64,46,18,0,18,28.125,unestimated
 F47,ripple full mid frozen local5 vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
+F47,ripple full mid frozen reach12 vs reach8,PG evaluation placements,64,46,36,11,1,10,15.625,unestimated
 F47,ripple full mid pooled fit vs reach12,PG evaluation placements,64,64,45,19,0,19,29.688,unestimated
 F47,ripple full mid pooled fit vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
 F47,ripple full mid pooled local5 vs reach12,PG evaluation placements,64,64,45,19,0,19,29.688,unestimated
 F47,ripple full mid pooled local5 vs reach8,PG evaluation placements,64,64,36,28,0,28,43.75,unestimated
+F47,ripple full mid pooled reach12 vs reach8,PG evaluation placements,64,45,36,10,1,9,14.062,unestimated
 F48,frozen continuous whole vs clock,FG pulse blocks,1280,216,1257,0,1041,-1041,-81.328,unestimated
 F48,frozen continuous wrong vs clock,FG pulse blocks,1280,1259,1257,23,21,2,0.156,unestimated
 F48,frozen continuous whole vs wrong,FG pulse blocks,1280,216,1259,0,1043,-1043,-81.484,unestimated
@@ -1551,3 +1590,55 @@ F48,equal reset whole vs whole4,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestim
 F48,equal reset clock vs clock4,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
 F48,equal reset wrong vs wrong4,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
 F48,equal reset combined vs combined4,FG pulse blocks,1280,1280,1280,0,0,0,0.0,unestimated
+F49,PG straight full reach8 vs shared,shared-slot placements,64,36,36,0,0,0,0.0,unestimated
+F49,PG straight full reach12 vs shared,shared-slot placements,64,40,36,4,0,4,6.25,unestimated
+F49,PG curve full reach8 vs shared,shared-slot placements,64,37,37,0,0,0,0.0,unestimated
+F49,PG curve full reach12 vs shared,shared-slot placements,64,41,37,4,0,4,6.25,unestimated
+F49,PG centre full reach8 vs shared,shared-slot placements,64,34,34,0,0,0,0.0,unestimated
+F49,PG centre full reach12 vs shared,shared-slot placements,64,35,34,2,1,1,1.562,unestimated
+F49,PG centre centre reach8 vs shared,shared-slot placements,64,43,20,24,1,23,35.938,unestimated
+F49,PG centre centre reach12 vs shared,shared-slot placements,64,11,20,1,10,-9,-14.062,unestimated
+F49,PG centre start reach8 vs shared,shared-slot placements,64,24,24,0,0,0,0.0,unestimated
+F49,PG centre start reach8 vs shared active,shared-slot placements,64,2,2,0,0,0,0.0,unestimated
+F49,PG centre start reach12 vs shared,shared-slot placements,64,23,24,0,1,-1,-1.562,unestimated
+F49,PG centre start reach12 vs shared active,shared-slot placements,64,2,2,0,0,0,0.0,unestimated
+F49,PG start full reach8 vs shared,shared-slot placements,64,40,40,0,0,0,0.0,unestimated
+F49,PG start full reach12 vs shared,shared-slot placements,64,43,40,4,1,3,4.688,unestimated
+F49,PG start centre reach8 vs shared,shared-slot placements,64,49,50,0,1,-1,-1.562,unestimated
+F49,PG start centre reach12 vs shared,shared-slot placements,64,62,50,12,0,12,18.75,unestimated
+F49,PG start start reach8 vs shared,shared-slot placements,64,50,31,19,0,19,29.688,unestimated
+F49,PG start start reach8 vs shared active,shared-slot placements,64,38,11,27,0,27,42.188,unestimated
+F49,PG start start reach12 vs shared,shared-slot placements,64,25,31,1,7,-6,-9.375,unestimated
+F49,PG start start reach12 vs shared active,shared-slot placements,64,3,11,0,8,-8,-12.5,unestimated
+F49,PG fade full reach8 vs shared,shared-slot placements,64,30,30,0,0,0,0.0,unestimated
+F49,PG fade full reach12 vs shared,shared-slot placements,64,33,30,5,2,3,4.688,unestimated
+F49,PG corner full reach8 vs shared,shared-slot placements,64,37,37,0,0,0,0.0,unestimated
+F49,PG corner full reach12 vs shared,shared-slot placements,64,43,37,6,0,6,9.375,unestimated
+F49,PG ripple full reach8 vs shared,shared-slot placements,64,36,36,0,0,0,0.0,unestimated
+F49,PG ripple full reach12 vs shared,shared-slot placements,64,46,36,11,1,10,15.625,unestimated
+F49,FG straight full reach8 vs shared,shared-slot placements,40,25,25,0,0,0,0.0,unestimated
+F49,FG straight full reach12 vs shared,shared-slot placements,40,29,25,4,0,4,10.0,unestimated
+F49,FG curve full reach8 vs shared,shared-slot placements,40,29,29,0,0,0,0.0,unestimated
+F49,FG curve full reach12 vs shared,shared-slot placements,40,32,29,3,0,3,7.5,unestimated
+F49,FG centre full reach8 vs shared,shared-slot placements,40,23,23,0,0,0,0.0,unestimated
+F49,FG centre full reach12 vs shared,shared-slot placements,40,24,23,1,0,1,2.5,unestimated
+F49,FG centre centre reach8 vs shared,shared-slot placements,40,20,12,8,0,8,20.0,unestimated
+F49,FG centre centre reach12 vs shared,shared-slot placements,40,10,12,4,6,-2,-5.0,unestimated
+F49,FG centre start reach8 vs shared,shared-slot placements,40,11,11,0,0,0,0.0,unestimated
+F49,FG centre start reach8 vs shared active,shared-slot placements,40,1,1,0,0,0,0.0,unestimated
+F49,FG centre start reach12 vs shared,shared-slot placements,40,11,11,0,0,0,0.0,unestimated
+F49,FG centre start reach12 vs shared active,shared-slot placements,40,1,1,0,0,0,0.0,unestimated
+F49,FG start full reach8 vs shared,shared-slot placements,40,27,26,1,0,1,2.5,unestimated
+F49,FG start full reach12 vs shared,shared-slot placements,40,29,26,3,0,3,7.5,unestimated
+F49,FG start centre reach8 vs shared,shared-slot placements,40,30,30,0,0,0,0.0,unestimated
+F49,FG start centre reach12 vs shared,shared-slot placements,40,38,30,8,0,8,20.0,unestimated
+F49,FG start start reach8 vs shared,shared-slot placements,40,25,21,4,0,4,10.0,unestimated
+F49,FG start start reach8 vs shared active,shared-slot placements,40,15,8,7,0,7,17.5,unestimated
+F49,FG start start reach12 vs shared,shared-slot placements,40,14,21,0,7,-7,-17.5,unestimated
+F49,FG start start reach12 vs shared active,shared-slot placements,40,3,8,0,5,-5,-12.5,unestimated
+F49,FG fade full reach8 vs shared,shared-slot placements,40,23,23,0,0,0,0.0,unestimated
+F49,FG fade full reach12 vs shared,shared-slot placements,40,26,23,3,0,3,7.5,unestimated
+F49,FG corner full reach8 vs shared,shared-slot placements,40,26,26,0,0,0,0.0,unestimated
+F49,FG corner full reach12 vs shared,shared-slot placements,40,30,26,4,0,4,10.0,unestimated
+F49,FG ripple full reach8 vs shared,shared-slot placements,40,28,28,0,0,0,0.0,unestimated
+F49,FG ripple full reach12 vs shared,shared-slot placements,40,33,28,5,0,5,12.5,unestimated

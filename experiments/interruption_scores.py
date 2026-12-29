@@ -2,7 +2,7 @@
 
 from math import isfinite
 
-from experiments.interruption_inputs import REACH, ROOT, Trial, directory, prepare
+from experiments.interruption_inputs import REACH, RESERVE, ROOT, Trial, directory, prepare
 from experiments.neighbours import threshold
 from experiments.refinement_scores import RESULTS, emit, read
 from experiments.track_scores import FIT_FIELDS, methods, selections
@@ -41,14 +41,14 @@ def verify_fit(idx, peaks, est):
 def table(root=ROOT):
     trials = list(prepare(root, verify=True))
     meta = read(root/"inputs.csv")
-    if len(trials) != (2193 if root == REACH else 2535) or len(meta) != len(trials):
+    if len(trials) != {ROOT: 2535, REACH: 2193, RESERVE: 850}[root] or len(meta) != len(trials):
         raise ValueError("Unexpected trial count")
     for r, t in zip(meta, trials):
         if tuple(r.values()) != tuple("" if v is None else str(v) for v in t):
             raise ValueError("Trial labels changed")
     estimates = iter(read(root/"estimates.csv"))
-    previous = {int(r["placement"]): r for r in read(RESULTS/"fit-scores.csv")
-                if r["case"] == "noise"}
+    previous = {} if root == RESERVE else {
+        int(r["placement"]): r for r in read(RESULTS/"fit-scores.csv") if r["case"] == "noise"}
     for idx, t, peaks in selections(trials, threshold(), root):
         if idx >= len(trials):
             old = previous.pop(t.placement)
@@ -57,7 +57,7 @@ def table(root=ROOT):
                     raise ValueError("F42 noise replay changed")
             t = Trial("noise", "noise", t.placement, "none", "none", None, None, None, None)
         values = (verify_fit(idx, peaks, next(estimates, None)) if len(peaks) > 1
-                  else [""]*(len(FIELDS)+(len(FAR) if root == REACH else 0)))
+                  else [""]*(len(FIELDS)+(len(FAR) if root != ROOT else 0)))
         for m in methods(root):
             values.extend(peaks.get(m, ("", "", "")))
         yield idx, *t, *values
@@ -67,6 +67,6 @@ def table(root=ROOT):
 
 if __name__ == "__main__":
     root = directory()
-    extra = FAR if root == REACH else ()
+    extra = FAR if root != ROOT else ()
     emit(("id", *Trial._fields, *FIELDS, *extra,
           *(m+"_"+k for m in methods(root) for k in ("rate", "bin", "score"))), list(table(root)))

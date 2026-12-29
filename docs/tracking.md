@@ -169,9 +169,9 @@ seeing F41 and we tested it on exactly quadratic disturbances. Repeated
 placements share signs, restored magnitudes and control inputs. The FG
 and PG samples are selected benchmarks. We cannot infer how often this
 occurs on the sky, whether a source was intentionally hidden, or how
-many archived observations contain such signals. A useful next check
-would measure this on bright signals with changing strength, brief gaps
-or motion outside the fitted family, at matched review load.
+many archived observations contain such signals. The [follow-up](interruptions.md)
+tested changing strength, brief gaps and more complex motion. It also
+checked how the report thresholds transferred between recordings.
 
 ## Reproduce
 

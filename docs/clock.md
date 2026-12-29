@@ -6,6 +6,10 @@ periodic source can use up the client's report budget before the search
 gets to that signal. A clock could also help us find it when we know
 which parts of a recording to combine.
 
+Our [follow-up on recorded backgrounds](pulse-blocks.md) supplies only
+the period. It checks unknown starting phase, a mistimed clock, missing
+rotations and reports displaced from the true frequency.
+
 A transmitter could use a pulsar for timing anywhere it can see the
 pulsar. That alone does not place both signals in our telescope beam
 or line up their arrivals. A real search would need an ephemeris, a

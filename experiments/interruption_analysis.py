@@ -3,7 +3,7 @@
 from collections import defaultdict
 from itertools import product
 
-from experiments.interruption_inputs import GAPS, REACH, ROOT, SHAPES, directory
+from experiments.interruption_inputs import GAPS, REACH, RESERVE, ROOT, SHAPES, directory
 from experiments.neighbours import threshold
 from experiments.refinement_scores import RESULTS, emit, read
 from experiments.track_inputs import HALF, WIDTH
@@ -37,7 +37,8 @@ def index(rows, root=ROOT):
         originals = groups[split, "none", "none"]
         if len(originals) != n or any(j != -1 for _, j in originals):
             raise ValueError("Unmatched originals")
-        names = {(s, j) for s, _ in originals for j in range(16 if n == 4 else 8)}
+        repeats = 4 if split == "test" and root == RESERVE else 16 if n == 4 else 8
+        names = {(s, j) for s, _ in originals for j in range(repeats)}
         full = groups[split, "none", "full"]
         for shape in ("none", *SHAPES):
             for target in ("none", "full", *GAPS):
@@ -144,8 +145,9 @@ def comparisons(data):
 
 
 def reach_pairs(data):
+    pairs = [*product(("fit", "local5"), ("reach12", "reach8")), ("reach12", "reach8")]
     for shape in SHAPES:
-        for mode, ref, method in product(MODES[:-1], ("fit", "local5"), ("reach12", "reach8")):
+        for mode, (ref, method) in product(MODES[:-1], pairs):
             targets = ("full", *GAPS) if shape in GAPS else ("full",)
             for target in targets:
                 for point in ("mid", "active") if target == "start" else ("mid",):
@@ -162,4 +164,4 @@ def analyse(root=ROOT):
 if __name__ == "__main__":
     emit(("split", "neighbour", "target", "mode", "method", "n", "secondary_cut",
           "primary", "extra", "positive", "absent", "active_positive", "active_absent"),
-         table(analyse(directory())))
+         table(analyse(directory(include_reserve=False))))

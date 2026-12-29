@@ -14,6 +14,7 @@ from experiments.track_inputs import HALF, WIDTH, placement
 
 ROOT = Path("out/interruptions")
 REACH = Path("out/reach")
+RESERVE = Path("out/reserve")
 GAPS = ("centre", "start")
 SHAPES = ("straight", "curve", *GAPS, "fade", "corner", "ripple")
 
@@ -58,12 +59,14 @@ def modulation(u, name):
     return np.exp(2j*np.pi*WIDTH*HALF*phase)*amplitude/np.sqrt(np.mean(amplitude**2))
 
 
-def inputs(reach=False):
+def inputs(root=ROOT):
     streams = sources()
     train = {s.key for s in sorted(streams, key=lambda s: s.jd)[:5]}
-    if reach:
+    if root == REACH:
         streams = [s for s in streams if s.key in train]+[Recording.load(k) for k in PG]
-    seed, restore = (260470, 47000) if reach else (260430, 43000)
+    elif root == RESERVE:
+        streams = [s for s in streams if s.key not in train]
+    seed, restore = {ROOT: (260430, 43000), REACH: (260470, 47000), RESERVE: (260490, 49000)}[root]
     t = time_axis(N, SAMPLE_RATE)
     u = t/HALF
     shapes = {name: modulation(u, name) for name in SHAPES}
@@ -75,7 +78,8 @@ def inputs(reach=False):
         split = "train" if s.key in train else "test"
         x = s.restore(restore+i)/np.sqrt(2)
         yield Trial(s.key, split, -1, "none", "none", None, None, None, None), signs(x)
-        for j in range(16 if s.key in PG else 8):
+        repeats = 4 if root == RESERVE else 16 if s.key in PG else 8
+        for j in range(repeats):
             f, strong, weak, a, b, direction = placement(np.random.default_rng([seed, i, j]))
             def case(neighbour, target):
                 return Trial(s.key, split, j, neighbour, target, f, weak, strong, direction)
@@ -95,7 +99,7 @@ def inputs(reach=False):
 def prepare(root=ROOT, verify=False):
     root.mkdir(parents=True, exist_ok=True)
     with (root/"inputs.bin").open("rb" if verify else "wb") as f:
-        for trial, samples in inputs(root == REACH):
+        for trial, samples in inputs(root):
             data = np.packbits(samples > 0, bitorder="little").tobytes()
             if verify:
                 if f.read(N//4) != data:
@@ -107,10 +111,13 @@ def prepare(root=ROOT, verify=False):
             raise ValueError("Extra inputs")
 
 
-def directory():
+def directory(include_reserve=True):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reach", action="store_true", help="Separate PG evaluation for F47")
-    return REACH if parser.parse_args().reach else ROOT
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--reach", action="store_const", const=REACH, dest="root", help="PG evaluation for F47")
+    if include_reserve:
+        group.add_argument("--reserve", action="store_const", const=RESERVE, dest="root", help="FG evaluation for F49")
+    return parser.parse_args().root or ROOT
 
 
 if __name__ == "__main__":

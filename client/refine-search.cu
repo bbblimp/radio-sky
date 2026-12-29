@@ -149,8 +149,8 @@ void backup(TwoPass& device, std::vector<char2>& x, std::ostream& log, const std
 
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             const std::string& root, const std::string& mode) {
-    const int noise_checks = mode == "curves" ? 0 : 4096;
-    const bool reach = mode == "reach";
+    const int noise_checks = (mode == "curves" || mode == "reserve") ? 0 : 4096;
+    const bool reach = mode == "reach" || mode == "reserve";
     const bool local = mode == "interruptions" || reach;
     const bool fit = local || mode == "fit";
     std::ifstream config(root+"settings.txt"), data(root+"inputs.bin",std::ios::binary);
@@ -238,9 +238,9 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 int main(int argc, char** argv) try {
     std::string mode = argc == 2 ? argv[1] : "";
     bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
-                  mode == "interruptions" || mode == "reach";
+                  mode == "interruptions" || mode == "reach" || mode == "reserve";
     if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
-        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions or reach");
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach or reserve");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)

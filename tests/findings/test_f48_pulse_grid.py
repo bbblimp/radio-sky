@@ -1,8 +1,10 @@
 import unittest
+from pathlib import Path
 
 import numpy as np
 
 from experiments.pulse_blocks import best
+from experiments.pulse_plot import render
 from tests.findings import rows
 
 
@@ -17,6 +19,7 @@ class PulseGridTests(unittest.TestCase):
         self.assertGreater(fine.score[0], coarse.score[0])
 
     def test_harmonic_ambiguity_remains(self):
+        self.assertEqual(render(rows("pulse-grid")), Path("results/pulse-clock-grid.svg").read_text())
         data = [r for r in rows("pulse-grid") if r["split"] == "test" and r["mode"] == "equal"]
         def count(case, method, metric):
             group = [r for r in data if r["case"] == case and r["method"] == method]

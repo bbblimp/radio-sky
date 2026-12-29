@@ -11,6 +11,31 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## Can the search hide the signal we're looking for?
+
+When a bright signal fades, the search can start treating a weak burst
+as the interference it should remove. We traced the effect to individual
+time segments. In all 14 central bursts lost on ten Arecibo recordings,
+the more aggressive filter discarded part of the burst at its previously
+correct frequency and drift.
+
+We let two filters compete for a single extra report. On fresh injections
+this recovered **28 of 40 bursts** during the gap, up from 20. It also
+kept all 99 continuous signals the aggressive filter found and gained
+one. The gentler filter alone found 30 bursts, but only 77 continuous
+signals. [See the controls, report counts and failures](docs/interruptions.md).
+
+## Could a pulsar serve as a clock?
+
+We supplied the period of a simulated pulse train on recorded backgrounds.
+The search had to find the timing offset and the carrier. At the same
+control workload, a finer frequency grid raised correct identifications
+from **211 to 283 of 1,280** for signals halfway between pulses. Another
+484 alerts fell near multiples of the clock frequency away from the carrier.
+Randomising the carrier phase each rotation defeated both grids.
+
+[![Where the pulse search placed each alert](results/pulse-clock-grid.svg)](docs/pulse-blocks.md)
+
 ## Can we find a weak signal as a brighter one crosses it?
 
 We added two drifting tones to 15 Arecibo recordings. Both tones
@@ -87,8 +112,8 @@ instrument context and open question for Parkes](docs/returns.md).
   peak recovered 62 of 120 weak targets hidden by a steady neighbour.
   [Closer targets remained difficult](docs/refined-search.md).
 
-[42 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
-· [Latest experimental design](docs/track-protocol.md)
+[49 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [Latest experimental design](docs/interruptions-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?
 

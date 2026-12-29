@@ -99,6 +99,19 @@ Never add overlapping effects from different rows.
   F39 compares a channel with a different frequency at equal distance
   from a reference. F40 scores the same channels at two dispersion
   values. Neither measures how many distinct sources a survey would miss.
+- [F43–45, F47 and F49](interruptions.md) compare the same weak target
+  on the same background with the same neighbour, except where F45
+  deliberately moves the gap. Each shape reuses the placements. The
+  FG results in F49 use four new placements on each of ten previously
+  used recordings. PG repeats F47. A row marked `active` refers to
+  frequency at the initial burst centre. Other rows use the observation
+  midpoint. Frozen thresholds use separate calibration controls. Pooled
+  and within-shape cuts use evaluation controls and are descriptive.
+- [F46 and F48](pulse-blocks.md) count correctly localised carriers in
+  1,280 blocks from ten recordings. An alert at a clock harmonic is
+  still a missed carrier. F48 changes the random draws. Compare grids
+  within F48. Adding counts across grids, scenarios or cuts would
+  double count many of the same blocks.
 
 ## A first archive sample for workunit comparisons
 
