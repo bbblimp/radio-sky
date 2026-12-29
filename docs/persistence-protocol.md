@@ -143,3 +143,18 @@ plus index for magnitudes. Keep the continuous parameters identical
 across the four durations. This is a conditional sensitivity comparison.
 It cannot independently verify the threshold calibration or establish
 a population mixture of sky sources.
+
+## F30 · Follow-up on Parkes subband edges
+
+In F26, four of the five never-matching channels were the final 1 MHz
+channel of successive 128 MHz receiver subbands. This observation motivated
+the test. Exclude all five subbands touched by F26. Use the other 21
+(zero-based indices 0–2 and 8–25 starting at 704 MHz), on the same five
+dates. Compare the last channel to the preceding channel and to a nearby
+interior channel 8 MHz inward. Repeat at the lower edge. Use a local
+reference channel at offset 63.5 MHz from each subband's lower boundary.
+Keep the F26 correlation, wrapped dispersion and row criteria. Require a
+valid reference. Track unusable data and report per-band variation,
+including subbands where neither member passes. A subband and date is a
+pair. Multiple dates and bands are correlated. This checks a recurring
+pattern and cannot by itself identify an instrumental cause.
