@@ -10,6 +10,9 @@ These are two Python experiments with injected signals. The [v8 reporting
 test](fg.md) asks a different question about retaining detections.
 Neither modulation experiment attempts to recover message content.
 
+The [follow-up with separate candidates](dual-search.md) tests whether
+retaining the ordinary peak alongside a second report avoids this trade-off.
+
 ## F15 · Equal energy in Gaussian noise
 
 The [design](modulation-protocol.md) fixes the total signal energy at

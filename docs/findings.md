@@ -33,9 +33,16 @@ replay. Neither the test suite nor the impact summary downloads data.
 | [F15 · common FM](../tests/findings/test_f15_modulation.py) | [Equal-energy simulations](modulation.md) separate alarms anywhere from correct centre recovery. | Class-conditional recovery only. Estimate the prevalence of each signal family before projecting losses. |
 | [F16 · sign blocks](../tests/findings/test_f16_signs.py) | [Recorded sign samples](modulation.md) confirm the FM gain and plain-tone loss on ten evaluation streams. | Group by observing session, calibrate on separate data, and measure false alarms after persistence checks. |
 | [F17 · pulse planning](../tests/findings/test_f17_windows.py) | [Pulse FFT eligibility](pulse-window.md) changes under a multi-beam setting. The revised planner recovers two periods and misses a third. | Establish deployed beam settings first. Compare moving-beam injections by angle, period, drift and interference. |
+| [F18 · beam settings](../tests/findings/test_f18_history.py) | [All 22 distinct example inputs](pulse-window.md) specify one crossing. | Obtain production counts by configuration, version and epoch. Copies and embedded headers cannot establish exposure. |
+| [F19 · two candidates](../tests/findings/test_f19_dual.py) | [Second candidate](dual-search.md) adds 1,477 FM centre recoveries and 24 candidates on controls. | Measure persistence at equal review load on separate sessions and count paired coincidences. |
+| [F20 · overlapping groups](../tests/findings/test_f20_overlap.py) | [Alternating grids](overlap.md) rescue eight of nine close misses and displace detections on new placements. | Stratify by interference, gap and drift. Include each observation once per comparison. |
+| [F21 · CUDA detector](../tests/findings/test_f21_compute.py) | [Both native implementations](dual-search.md) agree with NumPy on all tested winning bins and threshold flags. | Numerical and timing check. Measure changes in candidate decisions on other hardware and near ties. |
+| [F22 · reranking](../tests/findings/test_f22_merged.py) | [Merging two lists](overlap.md) gains three and loses one in 12 new placements at the original origin. | Compare both selection stages on fresh sky visits. Repeated placements share backgrounds. |
 
 The [standalone C++ selector test](../tests/test_retention.cpp) also checks
 the cap, spike reservation, ordering and malformed input. See [build commands](lab.md#reproduce).
+The [two-grid C++ test](../tests/test_overlap.cpp) checks deduplication,
+ordering, ties and fixed non-spike slots [separately](overlap.md#reproduce).
 To rebuild [the small baseline fixture](../results/baselines.json), fetch
 the historical source and Vela inputs as in the [README](../README.md#run-it-yourself),
 run both [client replays](client.md) including `--reference`, then run

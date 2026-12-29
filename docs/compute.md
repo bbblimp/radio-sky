@@ -64,6 +64,15 @@ the study. Check for a zero exit status each time. The committed CSV adds
 a run number to each row. The [offline test](../tests/findings/test_f13_fft.py)
 checks this evidence without requiring a GPU.
 
+## F21 · A detector running on both processors
+
+The [FM and three-carrier benchmark](dual-search.md) extends the test to
+five phase hypotheses, transforms, scoring, peak selection and threshold
+decisions. Including transfers, the RTX 4060 took 0.933 ms per batch
+compared with 4.453 ms for six CPU threads. The CPU and GPU agreed with
+the reference on all 114,688 blocks. The historical client's drift trials
+and pulse folding are separate workloads.
+
 ## Implementation choices
 
 | Route | First experiment | What would justify continuing? |

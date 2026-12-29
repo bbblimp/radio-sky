@@ -46,6 +46,21 @@ Never add overlapping effects from different rows.
 - [F17](pulse-window.md) compares the first 30 reports at four beam
   crossings. The two deliberately selected workunits originally used
   one crossing. No historical prevalence can be inferred from them.
+- [F18](pulse-window.md) audits a configuration setting. Production
+  exposure remains unknown. [F21](dual-search.md) verifies that all
+  114,688 tested blocks gave identical threshold decisions and winning
+  bins across implementations. Neither supplies an archive loss estimate.
+- [F19](dual-search.md) reports both centre matches and positive-only
+  matches after removing coincidences with unmodified blocks. On 16,384
+  PG blocks, preserve reduced positive-only FM misses from 16,382 to
+  14,905. The ordinary tone remained at 7,688 misses with one gain and
+  one loss. The candidate load increased by 24 on controls.
+- [F20 and F22](overlap.md) use disjoint frequency windows and count
+  positive-only matches after the type limits. The 15 FG backgrounds
+  recur across cases. The 12 PG pairs come from four backgrounds, three
+  placements each. At origin zero, merging reduced PG misses from five
+  to three with three gains and one loss. Changing the origin gave one
+  gain and one loss. Treat placements as repeated measures.
 
 ## A first archive sample for workunit comparisons
 

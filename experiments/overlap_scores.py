@@ -1,11 +1,14 @@
 """Replay both grids without consulting the injected tracks during selection."""
 
+import argparse
 from concurrent.futures import ProcessPoolExecutor
 import csv
 from itertools import product
 import subprocess
 import sys
 
+from experiments import grid_check
+from experiments.recordings import Recording
 from experiments.fg_scores import coverage, pulse_match, read
 from experiments.fg_trials import boundary, OUTPUT, payloads, sources
 from experiments.inject import DRIFT
@@ -13,7 +16,7 @@ from experiments.offsets import count_filter
 from experiments.overlap_trials import OUTPUT as NEW, challenge, design
 from experiments.replay import fields
 
-MODES = ("spread", "overlap", "detail")
+MODES = ("spread", "overlap", "detail", "merged")
 ORIGINS = (0, 8.5)
 PAIRS = (("close", "crowd"), ("near", "crowd"), ("mixed", "pulse"), ("present", "absent"))
 
@@ -29,6 +32,8 @@ def select(source, records):
         kinds.append(k)
     output = subprocess.check_output(["out/replay-overlap"], input=b"\n".join(lines)+b"\n")
     choices = {}
+    if len(output.splitlines()) != len(ORIGINS)*len(MODES):
+        raise ValueError("Recompile the selector for the new grid comparison")
     for key, line in zip(product(ORIGINS, MODES), output.splitlines()):
         ids = list(map(int, line.split()))
         if (len(ids) != min(30, len(records)) or len(ids) != len(set(ids))
@@ -42,9 +47,7 @@ def select(source, records):
         if key == (0, "spread"):
             primary = [records[i] for i in ids]
         kept = [j-1 for j in count_filter((i+1 for i in ids), kinds)]
-        choices[key] = [(kinds[i], values[i]) for i in kept]
-    if len(choices) != len(ORIGINS)*len(MODES):
-        raise ValueError("Missing grid")
+        choices[key] = ([(kinds[i], values[i]) for i in ids], [(kinds[i], values[i]) for i in kept])
     return choices, primary
 
 
@@ -83,25 +86,50 @@ def replay(source):
     rows = []
     for case, control in PAIRS:
         if case == "present":
-            neighbour, gap, side, amp = design(source.key)
+            target = design(source.key)
         else:
-            neighbour, side, amp = boundary(source.key)-1, 1, .06
-            gap = 8.25 if case == "close" else 18.25
-        for origin, method in product(ORIGINS, MODES):
-            key = origin, method
-            positive, clock, _ = score(source, selected[case][key], neighbour, gap, side)
-            absent, blank_clock, area = score(source, selected[control][key], neighbour, gap, side)
-            rows.append((source.key, case, round(neighbour, 6), round(side*gap, 6), round(amp, 6),
-                         origin, method, positive, absent, int(positive > 0 and absent == 0),
-                         clock, blank_clock, area))
+            target = boundary(source.key)-1, 8.25 if case == "close" else 18.25, 1, .06
+        rows.extend(comparison(source, case, target, selected[case], selected[control]))
+    return rows
+
+
+def comparison(source, case, target, positive, control):
+    neighbour, gap, side, amplitude = target
+    for origin, method in product(ORIGINS, MODES):
+        key = origin, method
+        hits, clock, _ = score(source, positive[key][1], *target[:3])
+        absent, blank_clock, area = score(source, control[key][1], *target[:3])
+        before = score(source, positive[key][0], *target[:3])[0]
+        blank_before = score(source, control[key][0], *target[:3])[0]
+        yield (source.key, case, round(neighbour, 6), round(side*gap, 6), round(amplitude, 6),
+               origin, method, hits, absent, int(hits > 0 and absent == 0), clock, blank_clock,
+               area, before, blank_before)
+
+
+def pg_check(key):
+    source = Recording.load(key)
+    rows = []
+    for i in range(3):
+        selected = {}
+        for case, payload in grid_check.challenge(source, i):
+            folder = grid_check.ROOT/key/str(i)/case
+            if (folder/"work_unit.sah").read_bytes() != source.unit(payload, peaks=8):
+                raise ValueError(f"Unexpected input in {folder}")
+            selected[case], _ = select(source, read(folder)[0])
+        rows.extend(comparison(source, f"pg{i}", grid_check.design(key, i),
+                               selected["present"], selected["absent"]))
     return rows
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pg", action="store_true")
+    args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("source", "case", "neighbour_hz", "signed_gap_hz", "amplitude",
                      "origin", "method", "matches", "absent", "positive_only",
-                     "clock", "control_clock", "control_coverage"))
+                     "clock", "control_clock", "control_coverage", "before", "absent_before"))
     with ProcessPoolExecutor(max_workers=4) as pool:
-        for group in pool.map(replay, sources()):
+        jobs = pool.map(pg_check, grid_check.PG) if args.pg else pool.map(replay, sources())
+        for group in jobs:
             writer.writerows(group)

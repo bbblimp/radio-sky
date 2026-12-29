@@ -59,3 +59,57 @@ F16,mismatch centre fft vs weighted,FG sign blocks,40960,40951,40935,23,7,16,0.0
 F17,four beams 0.5 s stock vs plan,selected injections,2,2,0,2,0,2,100.0,unestimated
 F17,four beams 0.425 s stock vs plan,selected injections,2,2,0,2,0,2,100.0,unestimated
 F17,four beams 0.8 s stock vs plan,selected injections,2,2,2,0,0,0,0.0,unestimated
+F19,tone centre plain vs preserve,PG sign blocks,16384,7687,7686,1,0,1,0.006,unestimated
+F19,tone positive-only plain vs preserve,PG sign blocks,16384,7688,7688,1,1,0,0.0,unestimated
+F19,tone centre plain vs split,PG sign blocks,16384,7687,7838,1,152,-151,-0.922,unestimated
+F19,tone positive-only plain vs split,PG sign blocks,16384,7688,7840,1,153,-152,-0.928,unestimated
+F19,fm centre plain vs preserve,PG sign blocks,16384,16381,14904,1477,0,1477,9.015,unestimated
+F19,fm positive-only plain vs preserve,PG sign blocks,16384,16382,14905,1477,0,1477,9.015,unestimated
+F19,fm centre plain vs split,PG sign blocks,16384,16381,14904,1477,0,1477,9.015,unestimated
+F19,fm positive-only plain vs split,PG sign blocks,16384,16382,14905,1477,0,1477,9.015,unestimated
+F19,triple centre plain vs preserve,PG sign blocks,16384,15887,14976,911,0,911,5.56,unestimated
+F19,triple positive-only plain vs preserve,PG sign blocks,16384,15888,14977,911,0,911,5.56,unestimated
+F19,triple centre plain vs split,PG sign blocks,16384,15887,14993,911,17,894,5.457,unestimated
+F19,triple positive-only plain vs split,PG sign blocks,16384,15888,14994,911,17,894,5.457,unestimated
+F19,common centre plain vs preserve,PG sign blocks,16384,16381,15911,470,0,470,2.869,unestimated
+F19,common positive-only plain vs preserve,PG sign blocks,16384,16381,15911,470,0,470,2.869,unestimated
+F19,common centre plain vs split,PG sign blocks,16384,16381,15911,470,0,470,2.869,unestimated
+F19,common positive-only plain vs split,PG sign blocks,16384,16381,15911,470,0,470,2.869,unestimated
+F19,offgrid centre plain vs preserve,PG sign blocks,16384,16383,16335,48,0,48,0.293,unestimated
+F19,offgrid positive-only plain vs preserve,PG sign blocks,16384,16384,16336,48,0,48,0.293,unestimated
+F19,offgrid centre plain vs split,PG sign blocks,16384,16383,16335,48,0,48,0.293,unestimated
+F19,offgrid positive-only plain vs split,PG sign blocks,16384,16384,16336,48,0,48,0.293,unestimated
+F19,mismatch centre plain vs preserve,PG sign blocks,16384,16380,16378,2,0,2,0.012,unestimated
+F19,mismatch positive-only plain vs preserve,PG sign blocks,16384,16381,16379,2,0,2,0.012,unestimated
+F19,mismatch centre plain vs split,PG sign blocks,16384,16380,16378,2,0,2,0.012,unestimated
+F19,mismatch positive-only plain vs split,PG sign blocks,16384,16381,16379,2,0,2,0.012,unestimated
+F20,FG close origin 0 spread vs overlap,selected injections,15,9,1,8,0,8,53.333,unestimated
+F20,FG close origin 0 spread vs detail,selected injections,15,9,0,9,0,9,60.0,unestimated
+F22,FG close origin 0 spread vs merged,selected injections,15,9,3,6,0,6,40.0,unestimated
+F20,FG near origin 0 spread vs overlap,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG near origin 0 spread vs detail,selected injections,15,0,0,0,0,0,0.0,unestimated
+F22,FG near origin 0 spread vs merged,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG mixed origin 0 spread vs overlap,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG mixed origin 0 spread vs detail,selected injections,15,0,4,0,4,-4,-26.667,unestimated
+F22,FG mixed origin 0 spread vs merged,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG present origin 0 spread vs overlap,selected injections,15,3,3,1,1,0,0.0,unestimated
+F20,FG present origin 0 spread vs detail,selected injections,15,3,10,0,7,-7,-46.667,unestimated
+F22,FG present origin 0 spread vs merged,selected injections,15,3,0,3,0,3,20.0,unestimated
+F20,FG close origin 8.5 spread vs overlap,selected injections,15,15,1,14,0,14,93.333,unestimated
+F20,FG close origin 8.5 spread vs detail,selected injections,15,15,0,15,0,15,100.0,unestimated
+F22,FG close origin 8.5 spread vs merged,selected injections,15,15,1,14,0,14,93.333,unestimated
+F20,FG near origin 8.5 spread vs overlap,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG near origin 8.5 spread vs detail,selected injections,15,0,0,0,0,0,0.0,unestimated
+F22,FG near origin 8.5 spread vs merged,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG mixed origin 8.5 spread vs overlap,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG mixed origin 8.5 spread vs detail,selected injections,15,0,4,0,4,-4,-26.667,unestimated
+F22,FG mixed origin 8.5 spread vs merged,selected injections,15,0,0,0,0,0,0.0,unestimated
+F20,FG present origin 8.5 spread vs overlap,selected injections,15,2,6,0,4,-4,-26.667,unestimated
+F20,FG present origin 8.5 spread vs detail,selected injections,15,2,9,1,8,-7,-46.667,unestimated
+F22,FG present origin 8.5 spread vs merged,selected injections,15,2,2,0,0,0,0.0,unestimated
+F22,PG placements origin 0 spread vs overlap,selected injections,12,5,3,4,2,2,16.667,unestimated
+F22,PG placements origin 0 spread vs detail,selected injections,12,5,8,1,4,-3,-25.0,unestimated
+F22,PG placements origin 0 spread vs merged,selected injections,12,5,3,3,1,2,16.667,unestimated
+F22,PG placements origin 8.5 spread vs overlap,selected injections,12,3,2,2,1,1,8.333,unestimated
+F22,PG placements origin 8.5 spread vs detail,selected injections,12,3,6,0,3,-3,-25.0,unestimated
+F22,PG placements origin 8.5 spread vs merged,selected injections,12,3,3,1,1,0,0.0,unestimated

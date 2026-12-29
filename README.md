@@ -11,7 +11,40 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
-## New results from 15 Arecibo recordings
+## Can we add an FM search without losing ordinary tones?
+
+We kept the ordinary Fourier peak and allowed one more candidate for a
+frequency-modulated signal or three related carriers. On four Arecibo
+recordings, we injected each signal into 16,384 short blocks and compared
+each block with its unmodified counterpart.
+
+| Injected signal | Ordinary search | With second candidate |
+| --- | ---: | ---: |
+| Tone | 8,696 | 8,696 |
+| Single FM carrier | 2 | 1,479 |
+| Three carriers | 496 | 1,407 |
+| Three with shared FM | 3 | 473 |
+
+These counts exclude matches that also occurred without the injection.
+For ordinary tones, one gain and one newly ambiguous match cancelled out.
+**The price was 24 extra candidates** on the unmodified recordings,
+from 167 to 191. Changing the modulation rate and carrier spacing together
+reduced the last result to just five. [See the controls and limits](docs/dual-search.md).
+
+The RTX 4060 ran this search **4.77 times as fast** as six CPU threads,
+including GPU transfers. All winning bins and threshold decisions agreed
+with the reference over 114,688 blocks. The [benchmark](docs/dual-search.md)
+covers this detector separately from the historical client.
+
+Two further checks concern the original search.
+
+- [Overlapping frequency groups](docs/overlap.md) rescued some weak
+  signals while displacing others under the same reporting limit.
+- All 22 distinct [example inputs](docs/pulse-window.md) requested one
+  beam crossing. Our [draft question for the project team](docs/review-brief.md)
+  asks whether any production workunits used a longer pulse window.
+
+## Earlier comparison on 15 Arecibo recordings
 
 We tested a question from the start of the project. **Could several weak
 carriers become recognisable if we looked for what they share?** We

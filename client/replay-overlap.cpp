@@ -21,6 +21,7 @@ struct Grid {
         emit(first);
         emit(radiosky::interleave(first, shifted.ordered(true)));
         emit(radiosky::interleave(first, detail.ordered(true)));
+        emit(radiosky::merged(first, shifted.ordered(true)));
     }
 };
 

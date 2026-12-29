@@ -13,17 +13,25 @@ from experiments.recordings import execute
 OUTPUT = Path("out/overlap")
 
 
-def design(key):
-    index = KEYS.index(key)
-    rng = np.random.default_rng([260200, index])
-    neighbour = boundary(key) + rng.uniform(0, 10)
+def placement(edge, index, seed):
+    rng = np.random.default_rng(seed)
+    neighbour = edge + rng.uniform(0, 10)
     return neighbour, rng.uniform(7.5, 12), (-1)**index, rng.uniform(.055, .075)
 
 
+def design(key):
+    index = KEYS.index(key)
+    return placement(boundary(key), index, [260200, index])
+
+
 def challenge(source):
-    x = source.restore(20000 + KEYS.index(source.key))
+    return inject(source, 20000+KEYS.index(source.key), design(source.key))
+
+
+def inject(source, seed, target):
+    x = source.restore(seed)
     t = np.arange(N)/source.rate
-    neighbour, gap, side, amplitude = design(source.key)
+    neighbour, gap, side, amplitude = target
     for hz, drift in (CROWD[0], (neighbour, 0), CROWD[2]):
         x += .16*tone(t, -hz, drift)
     x += .30*tone(t, -PULSE_HZ)*((t/PERIOD) % 1 < .125)

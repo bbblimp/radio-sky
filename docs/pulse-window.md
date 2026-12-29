@@ -100,3 +100,64 @@ python3 -m experiments.pulse_window --planner --run > out/pulse-plan.csv
 python3 -m experiments.pulse_challenge --run > out/pulse-challenge.csv
 python3 -m unittest tests.findings.test_f17_windows
 ```
+
+## F18 · Was a longer pulse window ever deployed?
+
+**Every input we checked requested one beam crossing.** That makes the
+four-beam case a useful regression test. Its historical relevance depends
+on what the production splitter actually sent.
+
+We inspected the [pinned upstream checkout](client.md) at
+`5b28be211280b60d003c11c582568af25a358cd4` and the [FG archive](fg.md)
+on 29 December 2026. The [inventory](../results/beam-history.csv) counts
+tracked `.wu` and `.sah` files and analysis configuration XML separately.
+Every recorded `pulse_beams` field was 1.0.
+
+| Source | Appearances | Distinct input payloads |
+| --- | ---: | ---: |
+| Reference workunit | 32 | 1 |
+| PG examples | 34 | 4 |
+| Voyager examples | 2 | 2 |
+| FG archive | 15 | 15 |
+| Headers embedded in result files | 19 | Excluded |
+| Analysis configurations with the field | 20 | Excluded |
+
+We used SHA-256 of the decoded stored sample bytes, excluding any
+padding after the declared count. We did not supply the [missing Voyager
+bytes](voyager-tail.md). The two Voyager payloads are simultaneous
+subbands. The **22 distinct inputs** are selected examples with repeated
+copies and shared provenance. They cannot support a population confidence
+bound. A separately inspected [2011 example in Mebro](https://github.com/rclmenezes/Mebro/blob/410b31f5ceb272362df92d404883cb580eab4aba/media/seti_work_unit#L649)
+also has 1.0. We excluded it from the inventory because we checked only
+the header and have no independent processing history.
+
+Three pieces of evidence help interpret the setting.
+
+- Upstream `checkin_notes` lines 1232–1243 describe adding analysis
+  configuration 4 on 15 January 2004 with the value 1.0. Lines 1427–1439
+  describe a temporary hard-coded 1.0 on 8 February. Lines 1469–1475
+  describe the switch to reading the workunit configuration on 12 February.
+- In `splitter_pfb/mb_splitter.cpp` lines 434–439 a root configuration
+  comes from the database and can be selected explicitly. In
+  `splitter_pfb/mb_wufiles.cpp` lines 102–114 and 169–207, the splitter
+  fetches or builds a configuration keyed partly by pointing change and
+  adjusts thresholds. The XML examples cannot enumerate the live rows.
+- The [published front-end description, §IV.3](https://arxiv.org/html/2506.14718v1)
+  describes a pulse segment spanning one crossing at half power, capped
+  at 40,960 time samples, with adjacent segments overlapping by half.
+  This agrees with the examples. Production counts would settle whether
+  exceptions existed.
+
+The [technical brief](review-brief.md) specifies the aggregate data that
+would resolve the question. If all relevant client versions used one beam,
+we can close this particular discrepancy for that population. Periods
+outside the one-beam search window remain a separate sensitivity question.
+
+With a clean pinned checkout and [verified FG archive](fg.md#reproduce),
+run the following from the project root.
+
+```sh
+python3 -m experiments.beam_history > out/beam-history.csv
+cmp out/beam-history.csv results/beam-history.csv
+python3 -m unittest tests.findings.test_f18_history
+```

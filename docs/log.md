@@ -120,14 +120,34 @@ v8 executable and vendor checkout remain intact. The two 0.8 s trials
 remain failures. We used Python 3.10.12 and NumPy 1.21.5. The generators and archive
 digest cover the unsuccessful cases as well as the recoveries. No observatory has been contacted.
 
+## 2026-12-29 · Second candidates, competing reports and GPU execution
+
+The [protocol](continuation-protocol.md) at `78b040b` fixes F19–F21.
+[Preserving the plain peak](dual-search.md) kept all existing tone alerts
+and added 24 control candidates on four PG streams. After rejecting
+coincidences, one ordinary-tone gain offset one loss. The GPU and native
+CPU agreed on the bins and decisions. The measured speedup applies to
+the five-transform search only.
+
+[Overlapping frequency groups](overlap.md) recovered close targets but
+displaced others. We recorded those results and the F22 design in
+`878583b` before the PG check. Across 54 new stock runs we kept the
+30-report output and downstream count rules fixed during replay.
+Reranking still lost targets. Keep the current standalone selector as a
+comparison and avoid choosing a replacement from these samples alone.
+
+The [configuration audit](pulse-window.md) found only one-beam examples.
+The [discussion draft](review-brief.md) asks for aggregate settings.
+Neither that draft nor the Parkes question has been sent.
+
 ### Next work, in order
 
-1. Find which deployed workunits used pulse windows longer than one
-   crossing. Test the planner on new backgrounds with a moving beam
-   envelope. Vary period and frequency independently around the misses.
-2. Preserve the ordinary tone branch while calibrating shared-pattern
-   searches. Require persistence on new sky observations. Evaluate
-   candidate load and chance agreement at substantially lower trigger rates.
+1. Compare the two-candidate search at matched review load, including
+   persistence across blocks, independent changes in modulation rate and
+   spacing, and tests on fresh recordings. Measure chance coincidences.
+2. Establish whether any production pulse windows exceeded one crossing.
+   Test a moving beam envelope and vary period and frequency independently
+   around the misses. Keep the ordinary one-beam limit separate.
 3. Trace the server and RFI filters. Obtain a sampling frame before making
    an archive estimate. Compare repeated visits to the same sky and band.
 4. Profile the complete search, including GPU-resident drift trials.

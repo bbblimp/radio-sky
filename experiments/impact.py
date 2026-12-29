@@ -98,6 +98,32 @@ def comparisons():
                      [(trials[k, p, "stock"]["first30"], trials[k, p, "plan"]["first30"])
                       for k, p, method in trials if p == period and method == "stock"])
 
+    dual = load("dual-search")
+    for case in dict.fromkeys(r["case"] for r in dual if r["case"] != "original"):
+        def total(policy, key):
+            return sum(int(r[key]) for r in dual if r["case"] == case and r["policy"] == policy)
+        for mode in ("preserve", "split"):
+            yield row("F19", f"{case} centre plain vs {mode}", "PG sign blocks",
+                      total(mode, "blocks"), total("plain", "centres"), total(mode, "centres"),
+                      total(mode, "gained"), total(mode, "lost"))
+
+            yield row("F19", f"{case} positive-only plain vs {mode}", "PG sign blocks",
+                      total(mode, "blocks"), total("plain", "centres") - total("plain", "both"),
+                      total(mode, "centres") - total(mode, "both"),
+                      total(mode, "positive_gain"), total(mode, "positive_loss"))
+
+    for file, sample in (("overlap-scores", "FG"), ("grid-check", "PG")):
+        grid = load(file)
+        for origin in ("0", "8.5"):
+            for case in (("close", "near", "mixed", "present") if sample == "FG" else ("placements",)):
+                hits = {(r["source"], r["case"], r["method"]): r["positive_only"]
+                        for r in grid if r["origin"] == origin and
+                        (sample == "PG" or r["case"] == case)}
+                for mode in ("overlap", "detail", "merged"):
+                    finding = "F22" if mode == "merged" or sample == "PG" else "F20"
+                    yield paired(finding, f"{sample} {case} origin {origin} spread vs {mode}",
+                                 [(hits[s,c,k], hits[s,c,mode]) for s,c,k in hits if k == "spread"])
+
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")
