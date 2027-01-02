@@ -59,3 +59,51 @@ the main FG placements and report TW separately with the exact
 same rules. Count coincident reports, controls and localisation
 losses. Do not classify bursts from timing alone. Every steady
 line also has a loudest window.
+
+## F71 · Does the displaced power look like the same bright signal?
+
+After F69, the anchored mask issued 48 extra reports in 48 TW
+single-jump controls and lost 28/28 previously recovered short
+bursts on that arm. Fix two exploratory alternatives on the same
+placements. Both start with the F67 ten-segment alignment check.
+In the primary frame, examine each of the remaining local maxima
+farther than two bins and above power 8. Sum their powers and
+divide by the median aligned peak power. Also try summing the
+five bins around each displaced peak, normalising by the median
+five-bin sum around aligned peaks. With either ratio at least two
+use the original mask, otherwise allow anchoring. Apply the choice
+separately to each target and control, without truth inputs.
+Compare control workload and localisations against both fixed
+policies, including at the true burst centre. Keep the original
+cuts. This is a replay motivated by failures on these data.
+
+## F72 · A third report for overlapping components
+
+On every F69 input where the anchored primary and reported secondary
+both exceed 200, run a third drift search. Mask a corridor of three
+bins on either side of each measured straight track including travel
+through each segment. Keep the first two reports and offer one more
+at the pooled filter 8 cut. Compare to the anchored two reports.
+Report the number of extra searches, third reports on foreground-only
+controls and paired gains and losses on each arm. Include jumping
+controls because one emitter can take both slots. Check both passes
+against independent double-precision calculations.
+
+## F73 · Weighting and the Parkes average
+
+F31–40 exposed weaker individual edge profiles. The UWL instrument
+paper describes an earlier five-channel exclusion. We have seen the
+header metadata. Before scoring averages, compare the recorded weights
+with omitting the outer five channels on each side, and with dropping
+ten interior channels instead. Use F31's ten named visits, 21 subbands
+each, eligible rows of at least ten seconds and file dispersion.
+Keep channels 56 through 71 exclusively for a reference profile.
+The other 112 channels form the baseline. For the matched-size control
+omit indices 24–28 and 99–103. Rotate profiles by the predicted delay
+to the subband centre before averaging. Retain the stored weights and
+amplitude scales, compare the zero-lag correlation to the disjoint
+reference and repeat a quarter rotation away. Count bands exceeding
+0.8 in a strict majority of rows and report paired changes in
+correlation by date. Also compare uniform weights as a check.
+Treat these tests as sensitivity to a processing choice. Audit the
+available observation types before claiming a calibration comparison.

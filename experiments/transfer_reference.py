@@ -10,7 +10,7 @@ from experiments.transfer_inputs import KEYS, N, ROOT, SAMPLE_RATE, expected, ti
 from experiments.transfer_scores import METHODS
 
 
-def verify(mixture=False, nearby=False, spacing=False, gap=False, anchor=False):
+def verify(mixture=False, nearby=False, spacing=False, gap=False, switch=False, anchor=False):
     # One case per recording. Exercise each ratio on a continuous signal and a burst.
     cases = dict(zip(KEYS, ((4, "corner", "full", 16), (4, "centre", "centre", 2),
                             (16, "fade", "full", 16), (16, "start", "start", 4),
@@ -27,7 +27,12 @@ def verify(mixture=False, nearby=False, spacing=False, gap=False, anchor=False):
         for j, k in enumerate(test):
             kind = (SHAPES[j], "full", 16) if j < 5 else ("centre", "centre", 2 if j % 2 else 4)
             cases[k] = (TEST_RATIOS[j % 5], *kind)
-    if gap:
+    if switch:
+        from experiments.switch_inputs import ARMS, ROOT as CHANGE, SOURCES, TW, expected as switched
+
+        root, schedule = CHANGE, switched
+        selected = {(k, 0, 16, arm, "burst", 2) for k, arm in zip((*SOURCES[:3], *TW[:4]), ARMS)}
+    elif gap:
         from experiments.gap_inputs import ARMS, KEYS as TW, RATIOS, ROOT as GAP, expected as gaps
 
         root, schedule = GAP, gaps
@@ -97,5 +102,6 @@ if __name__ == "__main__":
     group.add_argument("--nearby", action="store_true")
     group.add_argument("--spacing", action="store_true")
     group.add_argument("--gap", action="store_true")
+    group.add_argument("--switch", action="store_true")
     emit(("id", "source", "method", "stage", "tick", "bin", "numpy", "gpu"),
          verify(**vars(parser.parse_args())))

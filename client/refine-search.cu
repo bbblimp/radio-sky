@@ -211,7 +211,7 @@ void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 
 bool uses_transfer_search(const std::string& mode) {
     return mode == "transfer" || mode == "shared" || mode == "mixture" ||
-           mode == "nearby" || mode == "spacing" || mode == "gap";
+           mode == "nearby" || mode == "spacing" || mode == "gap" || mode == "switch";
 }
 
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
@@ -325,13 +325,14 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 int main(int argc, char** argv) try {
     const std::string mode = argc >= 2 ? argv[1] : "";
     const bool anchor = argc == 3 && std::string(argv[2]) == "anchor";
-    if (argc > 2 && (!anchor || (mode != "spacing" && mode != "mixture" && mode != "gap")))
-        throw std::runtime_error("Only spacing, mixture and gap support the anchor option");
+    if (argc > 2 && (!anchor || (mode != "spacing" && mode != "mixture" &&
+                                 mode != "gap" && mode != "switch")))
+        throw std::runtime_error("Only spacing, mixture, gap and switch support the anchor option");
     bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
                   mode == "interruptions" || mode == "reach" || mode == "reserve" ||
                   uses_transfer_search(mode);
     if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
-        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve, transfer, shared, mixture, nearby, spacing or gap");
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve, transfer, shared, mixture, nearby, spacing, gap or switch");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)
