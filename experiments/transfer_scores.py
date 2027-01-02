@@ -20,15 +20,15 @@ def frozen():
     return calibrate(controls)
 
 
-def extract(root=ROOT, expected_cases=expected):
+def extract(root=ROOT, expected_cases=expected, anchor=False):
     primary = threshold()
     cases = expected_cases()
     labels = read(root/"inputs.csv")
     if (len(cases) != len(labels) or
             (root/"settings.txt").read_text().split() != [str(len(cases)), str(primary)]):
         raise ValueError("Unexpected transfer settings")
-    scan = iter(read(root/(root.name+".csv")))
-    positions = iter(read(root/"estimates.csv"))
+    scan = iter(read(root/("anchor.csv" if anchor else root.name+".csv")))
+    positions = iter(read(root/("anchor-estimates.csv" if anchor else "estimates.csv")))
     for i, (case, meta) in enumerate(zip(cases, labels)):
         if ["" if x is None else str(x) for x in case] != list(meta.values()):
             raise ValueError(f"Changed metadata at {i}")

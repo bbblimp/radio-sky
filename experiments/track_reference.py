@@ -61,7 +61,14 @@ def keep(delta, residual, method, coeff=None, local=None):
     return use
 
 
-def search(x, root, expected_offsets=None):
+def anchor_offsets(offsets, strong):
+    """F67. Test support using the 12-power measurements in both passes."""
+    if np.count_nonzero(abs(strong) <= 1) < 10:
+        return offsets
+    return np.where(abs(offsets) <= 2, offsets, np.nan)
+
+
+def search(x, root, expected_offsets=None, anchor=False):
     """Share a spectrum only among methods requesting the same trial tick."""
     phase = -1j*np.pi*STEP*time_axis(N, SAMPLE_RATE)**2
 
@@ -106,6 +113,8 @@ def search(x, root, expected_offsets=None):
             for method, expected in expected_offsets.items():
                 radius, minimum = (96, int(method[5:])) if method.startswith("reach") else (32, 12)
                 local[method] = segment_offsets(spectrum, first[1], radius, minimum)
+                if anchor and method.startswith("reach"):
+                    local[method] = anchor_offsets(local[method], segment_offsets(spectrum, first[1], 96, 12))
                 np.testing.assert_equal(local[method], expected)
     peaks.update(scan(methods(root)[1:], first, fit[2:]))
     return peaks, fit

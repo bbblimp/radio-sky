@@ -152,7 +152,8 @@ struct SharedCuts { double first, second; };
 // F50/F54. Measure once before either secondary pass overwrites the refined spectra.
 // Each device call ends in a synchronous host copy. Keep I/O outside the timers.
 void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
-              std::ostream& estimates, int i, double cut, const SharedCuts* shared) {
+              std::ostream& estimates, int i, double cut, const SharedCuts* shared,
+              bool anchor) {
     using Clock = std::chrono::steady_clock;
     auto elapsed = [](Clock::time_point start) {
         return std::chrono::duration<double,std::milli>(Clock::now()-start).count();
@@ -166,7 +167,14 @@ void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
     Positions loose{}, strict{};
     start = Clock::now();
     device.nearby(first, 96, nearby);
+    // F67. A persistent line can be silent while another peak takes over.
+    int aligned = 0;
+    if (anchor) {
+        for (const auto& p: nearby)
+            if (p.power > 12 && std::abs(p.bin) <= 1) ++aligned;
+    }
     for (int s=0; s<segments; ++s) {
+        if (aligned >= 10 && std::abs(nearby[s].bin) > 2) continue;
         loose.add(s, nearby[s], 8);
         strict.add(s, nearby[s], 12);
     }
@@ -207,7 +215,7 @@ bool uses_transfer_search(const std::string& mode) {
 }
 
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
-            const std::string& root, const std::string& mode) {
+            const std::string& root, const std::string& mode, bool anchor) {
     const bool transfer_run = uses_transfer_search(mode);
     const int noise_checks = (mode == "curves" || mode == "reserve" || transfer_run) ? 0 : 4096;
     const bool reach = mode == "reach" || mode == "reserve";
@@ -231,7 +239,7 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
         estimates << "id,branch,secondary_ms\n";
     } else if (transfer_run) {
         estimates.exceptions(std::ios::badbit | std::ios::failbit);
-        estimates.open(root+"estimates.csv");
+        estimates.open(root+(anchor ? "anchor-estimates.csv" : "estimates.csv"));
         estimates.precision(10);
         estimates << "id,active8,active12,ms\n";
     }
@@ -264,7 +272,7 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             noise(gen,x);
         }
         if (transfer_run) {
-            transfer(device, x, log, estimates, i, cut, mode == "shared" ? &cuts : nullptr);
+            transfer(device, x, log, estimates, i, cut, mode == "shared" ? &cuts : nullptr, anchor);
             continue;
         }
         Winner first, next;
@@ -315,7 +323,10 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 }
 
 int main(int argc, char** argv) try {
-    std::string mode = argc == 2 ? argv[1] : "";
+    const std::string mode = argc >= 2 ? argv[1] : "";
+    const bool anchor = argc == 3 && std::string(argv[2]) == "anchor";
+    if (argc > 2 && (!anchor || (mode != "spacing" && mode != "mixture")))
+        throw std::runtime_error("Only spacing and mixture support the anchor option");
     bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
                   mode == "interruptions" || mode == "reach" || mode == "reserve" ||
                   uses_transfer_search(mode);
@@ -337,12 +348,12 @@ int main(int argc, char** argv) try {
     std::vector<char2> x(N);
     Winner a, b;
     const std::string root=mode == "shared" ? "out/transfer/" : masked ? "out/"+mode+"/" : "out/refine/";
-    std::ofstream log(root+mode+".csv");
+    std::ofstream log(root+(anchor ? "anchor" : mode)+".csv");
     log.exceptions(std::ios::badbit | std::ios::failbit);
     log.precision(10);
     log << "id,method,coarse_tick,coarse_bin,coarse_score,fine_tick,fine_bin,fine_score,ms\n";
     if (masked) {
-        tracks(device, x, log, root, mode);
+        tracks(device, x, log, root, mode, anchor);
     } else if (mode == "backup") {
         backup(device, x, log, root);
     } else if (mode == "noise") {

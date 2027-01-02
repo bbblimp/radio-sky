@@ -152,3 +152,23 @@ check. Require unchanged primaries and identical secondary peaks
 where masks agree. Preserve disjoint controls for each placement.
 Check independent NumPy searches including a gap burst. These are
 exploratory replays on the cases that motivated the change.
+
+## F68 · Does anchoring transfer to other backgrounds?
+
+F67 recovered 297 of 448 central bursts on the FG spacing replay.
+Freeze the mask, the original F58 pooled cuts and this last transfer
+test before measuring on TW1–6. These six backgrounds have been used
+for other studies, including F50 and the visit simulations. They
+played no part in F66 or the choice of the F67 mask.
+
+Use eight fresh placements per TW workunit, fractional bins and
+matched uniform drift in ±0.16 Hz/s as in F66. Repeat at bright
+energy ratios 4, 16 and 64. Keep a steady neighbour or give it a
+four-segment gap centred on segments 7–8 or 3–4 (zero based).
+Use two-segment bursts at 3, 8 and 16 bins from the neighbour.
+Put the burst in the gap, or at 7–8 with a steady neighbour.
+Include a matching bright-only control for each arm. The gap
+position is never supplied to the detector. Report paired changes
+at workunit midpoint, additional reports per distinct control,
+and sensitivity to removing TW4. Also check location at the
+active centre for the earlier burst. No tuning on these outputs.

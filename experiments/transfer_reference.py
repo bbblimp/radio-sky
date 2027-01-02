@@ -10,7 +10,7 @@ from experiments.transfer_inputs import KEYS, N, ROOT, SAMPLE_RATE, expected, ti
 from experiments.transfer_scores import METHODS
 
 
-def verify(mixture=False, nearby=False, spacing=False):
+def verify(mixture=False, nearby=False, spacing=False, anchor=False):
     # One case per recording. Exercise each ratio on a continuous signal and a burst.
     cases = dict(zip(KEYS, ((4, "corner", "full", 16), (4, "centre", "centre", 2),
                             (16, "fade", "full", 16), (16, "start", "start", 4),
@@ -45,8 +45,8 @@ def verify(mixture=False, nearby=False, spacing=False):
     else:
         selected = {(k, 0, *trial) for k, trial in cases.items()}
 
-    gpu = {(int(r["id"]), r["method"]): r for r in read(root/(root.name+".csv"))}
-    masks = {int(r["id"]): r for r in read(root/"estimates.csv")}
+    gpu = {(int(r["id"]), r["method"]): r for r in read(root/("anchor.csv" if anchor else root.name+".csv"))}
+    masks = {int(r["id"]): r for r in read(root/("anchor-estimates.csv" if anchor else "estimates.csv"))}
     with (root/"inputs.bin").open("rb") as f:
         for idx, c in enumerate(schedule()):
             if c[:6] not in selected:
@@ -63,12 +63,14 @@ def verify(mixture=False, nearby=False, spacing=False):
             offsets = {}
             for minimum in (8, 12):
                 values = segment_offsets(powers, k, 96, minimum)
+                if anchor and np.count_nonzero(abs(segment_offsets(powers, k, 96, 12)) <= 1) >= 10:
+                    values[abs(values) > 2] = np.nan
                 active = sum(1 << j for j in np.flatnonzero(np.isfinite(values)))
                 if active != int(masks[idx][f"active{minimum}"]):
                     raise ValueError("Changed segment eligibility")
                 offsets[f"reach{minimum}"] = values
             offsets["local5"] = segment_offsets(powers, k)
-            peaks, _ = search(x, REACH, offsets)
+            peaks, _ = search(x, REACH, offsets, anchor=anchor)
             for method in METHODS:
                 r = gpu[idx, method]
                 for stage, (tick, k, value) in zip(("coarse", "fine"), peaks[method]):
@@ -83,6 +85,7 @@ def verify(mixture=False, nearby=False, spacing=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--anchor", action="store_true")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mixture", action="store_true")
     group.add_argument("--nearby", action="store_true")
