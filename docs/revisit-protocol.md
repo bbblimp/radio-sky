@@ -80,3 +80,31 @@ controls. Calibrate each score to four alerts per 256 FG controls.
 Show TW counts under those cuts and a descriptive comparison at
 four TW control alerts. Track control coincidences, and count
 spurious third support even when the first pair is correct.
+
+## F65 · Can we keep a good pair when the third carrier is gone?
+
+Follow-up after F64. With continued motion we recovered 168 pairs
+versus 130. With reversal or disappearance the same rule recovered
+75 or 112. Freeze this comparison before running fresh seeds.
+
+Use the same backgrounds, first two searches and extrapolation.
+Calibrate the **pair** alert once on 256 FG pulse-only controls at
+four reports. Keep this exact alert set for every method on TW.
+Only the choice of frequencies within a report can change. Compare
+the original pair, always taking the F64 prediction, and two guards.
+
+1. Change a pair only if the re-ranked prediction's third-visit power
+   exceeds the fifth-highest such value in 256 FG trials with a carrier
+   on visits one and two and **no carrier** on visit three.
+2. Instead require an improvement in total score over the original
+   pair plus its blind third power. Calibrate the improvement cut on
+   the same FG missing trials for at most four changes.
+
+Keep strict comparisons. Do not use TW cases to choose cuts. Report
+pair gains, losses, wrong alerts, changed pairs and supported triples.
+For all methods, flag third support using the first guard's power cut.
+Test continued motion, stationary, reversal, disappearance, a third
+clock slip and an independent third displacement uniform in ±8 bins.
+The latter can put power at a misleading location even though the
+third signal is present. Retain both pulse controls. The backgrounds
+are reused, so this challenges the rule with new injections only.
