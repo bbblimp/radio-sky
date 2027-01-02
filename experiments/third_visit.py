@@ -54,26 +54,34 @@ def search(x, y, z):
     return rank(p, q, centre, step, spectrum(z, ROTATIONS))
 
 
-def trajectory(i, case):
-    rng = np.random.default_rng([260640, i])
+def cases(i, guard):
+    if i < 2:
+        return ("pulse", "missing") if guard else ("pulse",)
+    return CASES+("independent",) if guard else CASES
+
+
+def trajectory(i, case, guard=False):
+    rng = np.random.default_rng([260650 if guard else 260640, i])
     a = rng.uniform(900, 3200, BLOCKS)
     d = rng.uniform(-8, 8, BLOCKS) if case != "stationary" else np.zeros(BLOCKS)
+    if case == "independent":
+        return a, d, a+d+rng.uniform(-8, 8, BLOCKS)
     return a, d, a+(0.5 if case == "reverse" else 1.5)*d
 
 
 def triple_rows(task):
-    i, triple = task
-    blocks = [s.restore(64000+3*i+j).reshape(BLOCKS, LENGTH)/np.sqrt(2) for j, s in enumerate(triple)]
+    i, triple, guard = task
+    blocks = [s.restore((65000 if guard else 64000)+3*i+j).reshape(BLOCKS, LENGTH)/np.sqrt(2) for j, s in enumerate(triple)]
     output = []
-    for case in (CASES[:1] if i < 2 else CASES):
-        a, d, c = trajectory(i, case)
+    for case in cases(i, guard):
+        a, d, c = trajectory(i, case, guard)
         visits = []
         for j, (x, freq) in enumerate(zip(blocks, (a, a+d, c))):
             label = "pulse" if case.endswith("pulse") or (j == 2 and case == "missing") else "delayed"
             rate = ROTATIONS
             if j == 2 and case.startswith("slip"):
                 rate += ((1-2*(np.arange(BLOCKS) % 2))/8)[:, None]
-            rng = np.random.default_rng([260641, i, j])
+            rng = np.random.default_rng([260651 if guard else 260641, i, j])
             wave = next(w for k, w in signals(x, freq, rng, bool(j), rate) if k == label)
             visits.append(quantise(wave))
         for start in range(0, BLOCKS, 8):
@@ -84,14 +92,15 @@ def triple_rows(task):
     return output
 
 
-def run(jobs):
+def run(jobs, guard=False):
     bank = sorted(sources(), key=lambda s: s.jd)[:6]+streams()
     with ProcessPoolExecutor(max_workers=jobs) as pool:
-        for rows in pool.map(triple_rows, [(i, bank[3*i:3*i+3]) for i in range(4)]):
+        for rows in pool.map(triple_rows, [(i, bank[3*i:3*i+3], guard) for i in range(4)]):
             yield from rows
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=1)
-    emit(HEADER, run(parser.parse_args().jobs))
+    parser.add_argument("--guard", action="store_true")
+    emit(HEADER, run(**vars(parser.parse_args())))

@@ -19,17 +19,17 @@ HEADER = ("study", "arm", "target", "span", "region", "slice", "value", "baselin
           "before_coincident", "after_coincident", "excluded", "before", "after", "gain", "loss")
 
 
-def close(row, method):
+def close(row, method, width=12):
     """Maximum separation over the central half for two nearby linear tracks."""
     distance = (int(row[method+"_bin"])-int(row["primary_bin"])+FFT//2) % FFT-FFT//2
     drift = float(row[method+"_rate"])-float(row["primary_rate"])
-    return abs(distance)+abs(drift)*HALF/(2*WIDTH) <= 12
+    return abs(distance)+abs(drift)*HALF/(2*WIDTH) <= width
 
 
-def discount(row):
+def discount(row, width=12):
     adjusted = row.copy()
     for m in ("reach8", "reach12"):
-        if score(row, m) and close(row, m):
+        if score(row, m) and close(row, m, width):
             adjusted[m+"_score"] = score(row, m)/4
     return adjusted
 
@@ -38,13 +38,13 @@ def discount(row):
 class Rule:
     primary: float
     cuts: tuple
-    penalty: bool = False
+    penalty: int = 0
     veto: bool = False
 
     def reports(self, row):
         if score(row, "primary") <= self.primary:
             return ()
-        branch = select(discount(row) if self.penalty else row, self.cuts)
+        branch = select(discount(row, self.penalty) if self.penalty else row, self.cuts)
         chosen = ("primary", branch) if branch else ("primary",)
         if not self.veto:
             return chosen
@@ -58,9 +58,11 @@ def policies(controls):
     primary = threshold()
     original = rules["original"].cuts[0]
     adjusted = calibrate([discount(r) for r in controls])["pooled"].cuts[0]
+    narrow = calibrate([discount(r, 5) for r in controls])["pooled"].cuts[0]
     return {"shared": Rule(primary, original), "veto": Rule(primary, original, veto=True),
             "pooled": Rule(primary, rules["pooled"].cuts[0]),
-            "discount": Rule(primary, adjusted, penalty=True)}
+            "discount": Rule(primary, adjusted, penalty=12),
+            "narrow": Rule(primary, narrow, penalty=5)}
 
 
 def mixture():
@@ -72,7 +74,7 @@ def mixture():
 
 def cuts():
     _, train, rules = mixture()
-    for name in ("shared", "pooled", "discount"):
+    for name in ("shared", "pooled", "discount", "narrow"):
         rule = rules[name]
         counts = [m for r in train for m in rule.reports(r)]
         yield name, rule.primary, *rule.cuts, len(train), counts.count("reach8"), counts.count("reach12")

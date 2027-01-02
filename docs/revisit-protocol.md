@@ -131,3 +131,24 @@ rule on F58. This is a follow-up on new placements with reused
 recordings and a deliberately favourable drift model. It tests
 whether narrowing the penalty preserves resolved signals and
 whether any review savings survive.
+
+## F67 · Does the mask follow a second signal into a gap?
+
+Follow-up on the F66 result of 219/448 burst recoveries with a
+steady neighbour and 0/448 during its central gap at the pooled cuts.
+Reprocess exactly the F66 and F58 signs. For each workunit triggered
+by the primary, count the segments whose ±96-bin local maximum is
+within one bin of the primary after its drift correction and above
+power 12. With at least ten such segments, retain only local maxima
+within two bins of that primary when building both secondary masks.
+Leave all other searches unchanged. This decision has no access to
+the injected truth, burst timing or neighbour label.
+
+Compare masks on segments 7 and 8 (zero based), report changes in
+paired weak recoveries, missed targets and extra control reports.
+Keep F58 pooled cuts fixed for the direct comparison. Recalibrate on
+F58 training controls at the same 21 + 21 extra reports as a second
+check. Require unchanged primaries and identical secondary peaks
+where masks agree. Preserve disjoint controls for each placement.
+Check independent NumPy searches including a gap burst. These are
+exploratory replays on the cases that motivated the change.

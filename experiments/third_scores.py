@@ -6,7 +6,7 @@ import numpy as np
 
 from experiments.older_inputs import KEYS
 from experiments.refinement_scores import RESULTS, emit, read
-from experiments.third_visit import BLOCKS, CASES, FIELDS, LENGTH, METHODS, forecast, trajectory
+from experiments.third_visit import BLOCKS, CASES, FIELDS, LENGTH, METHODS, cases, forecast, trajectory
 
 GROUPS = {"all": slice(None), "TW1-3": slice(0, BLOCKS), "TW4-6": slice(BLOCKS, 2*BLOCKS)}
 HEADER = ("mode", "case", "method", "triple", "cut", "support_cut", "n", "alerts",
@@ -14,15 +14,15 @@ HEADER = ("mode", "case", "method", "triple", "cut", "support_cut", "n", "alerts
           "triple_hit", "false_support", "false_support_good_pair")
 
 
-def parse(rows):
+def parse(rows, guard=False):
     fg = sorted(read(RESULTS/"fg-sources.csv"), key=lambda r: float(r["jd"]))[:6]
     names = [r["source"] for r in fg]+list(KEYS)
     it = iter(rows)
     data = defaultdict(list)
     for i in range(4):
         split = "train" if i < 2 else "test"
-        for case in CASES[:1] if i < 2 else CASES:
-            a, d, _ = trajectory(i, case)
+        for case in cases(i, guard):
+            a, d, _ = trajectory(i, case, guard)
             for j in range(BLOCKS):
                 r = next(it, None)
                 if not r or (int(r["triple"]), r["first"], r["second"], r["third"], r["case"],
@@ -51,7 +51,7 @@ def parse(rows):
                     (m == "predict" and (score+1e-8 < base[0]+base[4]).any())):
                 raise ValueError("Inconsistent re-ranking")
         out[key] = x
-    for case in ("slip", "reverse", "missing"):
+    for case in ("slip", "reverse", "missing")+(("independent",) if guard else ()):
         if not np.array_equal(out["test", case, "pair"][:4], out["test", "moving", "pair"][:4]):
             raise ValueError("Third visit leaked into pair")
     return out

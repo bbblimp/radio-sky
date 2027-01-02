@@ -1,4 +1,4 @@
-"""Independent NumPy checks of GPU peaks for F50, F58 and F62."""
+"""Independent NumPy checks of GPU peaks for F50, F58, F62 and F66."""
 
 import argparse
 
@@ -10,7 +10,7 @@ from experiments.transfer_inputs import KEYS, N, ROOT, SAMPLE_RATE, expected, ti
 from experiments.transfer_scores import METHODS
 
 
-def verify(mixture=False, nearby=False):
+def verify(mixture=False, nearby=False, spacing=False):
     # One case per recording. Exercise each ratio on a continuous signal and a burst.
     cases = dict(zip(KEYS, ((4, "corner", "full", 16), (4, "centre", "centre", 2),
                             (16, "fade", "full", 16), (16, "start", "start", 4),
@@ -27,26 +27,31 @@ def verify(mixture=False, nearby=False):
         for j, k in enumerate(test):
             kind = (SHAPES[j], "full", 16) if j < 5 else ("centre", "centre", 2 if j % 2 else 4)
             cases[k] = (TEST_RATIOS[j % 5], *kind)
-    def label(c):
-        return c.source, c.placement, c.neighbour, c.target
-    if nearby:
+    if spacing:
+        from experiments.spacing_inputs import KEYS as FG, ROOT as SWEEP, expected as sweep
+
+        root, schedule = SWEEP, sweep
+        selected = {(k, j, 16, "gap" if j % 2 else "steady", target, span)
+                    for j, k in enumerate(FG)
+                    for target, span in [(("full", 16) if j % 4 < 2 else ("centre", 2))]}
+    elif nearby:
         from experiments.nearby_inputs import PEAKS, ROOT as LOCAL, expected as paired
 
         root, schedule = LOCAL, paired
-        selected = {(k, j, arm, target) for k in PEAKS
-                    for j, arm, target in ((0, "far", "full"), (4, "far", "centre"),
-                                           (15, "parallel", "full"), (29, "parallel", "centre"))}
+        selected = {(k, j, 16, arm, target, span) for k in PEAKS
+                    for j, arm, target, span in ((0, "far", "full", 16), (4, "far", "centre", 2),
+                                                 (15, "parallel", "full", 16),
+                                                 (29, "parallel", "centre", 2))}
     else:
-        selected = {(k, 0, arm, target) for k, (_, arm, target, _) in cases.items()}
+        selected = {(k, 0, *trial) for k, trial in cases.items()}
 
     gpu = {(int(r["id"]), r["method"]): r for r in read(root/(root.name+".csv"))}
     masks = {int(r["id"]): r for r in read(root/"estimates.csv")}
     with (root/"inputs.bin").open("rb") as f:
         for idx, c in enumerate(schedule()):
-            if label(c) not in selected or (not nearby and cases[c.source] != (
-                    c.ratio, c.neighbour, c.target, c.span)):
+            if c[:6] not in selected:
                 continue
-            selected.remove(label(c))
+            selected.remove(c[:6])
             f.seek(idx*N//4)
             raw = np.frombuffer(f.read(N//4), dtype=np.uint8)
             v = 2.*np.unpackbits(raw, bitorder="little")-1
@@ -81,5 +86,6 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mixture", action="store_true")
     group.add_argument("--nearby", action="store_true")
+    group.add_argument("--spacing", action="store_true")
     emit(("id", "source", "method", "stage", "tick", "bin", "numpy", "gpu"),
          verify(**vars(parser.parse_args())))
