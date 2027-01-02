@@ -320,6 +320,13 @@ how often the extra search would actually run. We deferred the
 catalogue design and recorded which identifiers and measurements
 to retain for later comparisons. No new observations were processed.
 
+## 2027-01-02 · Berkeley data enquiry drafted
+
+The [unsent email](berkeley-question.md) asks whether a small existing
+ALFA workunit sample is available. The [pilot](pilot.md) now separates
+file and timing checks on convenient examples from the sampling needed
+to measure how often the third search runs. No data were requested.
+
 ### Deferred ideas
 
 1. Measure how reliably a 6.7 s burst constrains drift. Compare

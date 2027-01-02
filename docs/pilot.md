@@ -5,6 +5,32 @@
 Start with a single question. How often do two bright peaks occupy
 both reports in real data, and what would it cost to look behind them?
 
+## First enquiry
+
+The [draft for Berkeley](berkeley-question.md) asks for an existing
+sample or the right contact. [Korpela et al.](https://arxiv.org/html/2506.14718v1)
+describe the raw archive at NERSC and the separate step that produced
+workunits. [Anderson et al., section XI.2](https://arxiv.org/html/2506.14737v1)
+discuss reprocessing the archived ALFA observations. We have yet
+to confirm whether split workunits were retained or how independent
+researchers can access them. The packed size below says little about
+the work required to retrieve or regenerate files.
+
+Use an existing convenience sample to check decoding, headers and
+timing. Ask which dates, receiver channels and processing versions
+it covers, how files were chosen and what reuse and credit terms apply.
+Files selected for strong signals are useful stress tests. They cannot
+tell us how often the extra search would run on ordinary observations.
+
+For the feasibility decision, draw from a defined set of available
+ALFA observations, independently of whether the old search reported
+anything. Spread the draw across dates, frequencies, beams and scan
+conditions. Record missing files and avoid counting overlapping samples
+or duplicate workunits as independent visits. The limits below apply
+to that planned sample only. A small hand-picked set cannot justify
+the decision to shelve the method. Survey-wide rates would require
+the separate [archive sampling plan](impact.md#a-first-archive-sample-for-workunit-comparisons).
+
 ## Why start with the third search?
 
 The [F74 comparison](switch.md) already tested the changes separately.
