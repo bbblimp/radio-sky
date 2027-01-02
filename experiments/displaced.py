@@ -52,12 +52,8 @@ def choose(metric, policy):
     return "original" if float(metric[policy]) >= 2 else "anchor"
 
 
-def inputs():
-    original, anchor, metrics = [read(RESULTS/f) for f in
-                                 ("switch-scores.csv", "anchor-switch-scores.csv", "displaced.csv")]
-    validate(original, anchor)
-    cases = expected()
-    if len(metrics) != len(cases):
+def validate_metrics(metrics, ncases):
+    if len(metrics) != ncases:
         raise ValueError("Incomplete powers")
     for i, r in enumerate(metrics):
         n, d = int(r["aligned"]), int(r["displaced"])
@@ -65,6 +61,14 @@ def inputs():
                 any((n >= 10) != bool(r[m]) or r[m] and not 0 <= float(r[m]) < np.inf
                     for m in ("peak", "five"))):
             raise ValueError("Invalid displacement")
+
+
+def inputs():
+    original, anchor, metrics = [read(RESULTS/f) for f in
+                                 ("switch-scores.csv", "anchor-switch-scores.csv", "displaced.csv")]
+    validate(original, anchor)
+    cases = expected()
+    validate_metrics(metrics, len(cases))
     return {m: index([a if choose(t, m) == "original" else b
                      for a, b, t in zip(original, anchor, metrics)], cases) for m in METHODS}
 

@@ -2,12 +2,13 @@
 
 import argparse
 from collections import defaultdict
+from itertools import chain
 from statistics import median
 
 import numpy as np
 
 from experiments.dispersion import K_DM
-from experiments.parkes_check import BANDS, observations
+from experiments.parkes_check import BANDS, observations, visits as selected_visits
 from experiments.parkes_headers import metadata
 from experiments.refinement_scores import RESULTS, emit, read
 
@@ -35,7 +36,12 @@ def align(profiles, delay):
     return np.fft.irfft(np.fft.rfft(centred, axis=1)*phase, n=n, axis=1)
 
 
-def scores(profiles, weights):
+CHANNELS = (*range(5), *range(123, 128))
+CHECKS = ("stored", "edges", "low", "high", *(f"omit{k}" for k in CHANNELS))
+DETAIL = (*HEADER[:6], "alternate", *(m+s for m in CHECKS for s in ("", "_shifted")))
+
+
+def scores(profiles, weights, detail=False):
     template, selection = masks()
     if (profiles.shape != (128, 1024) or weights.shape != (128,) or
             not np.isfinite(profiles).all() or not np.isfinite(weights).all() or (weights <= 0).any()):
@@ -49,16 +55,23 @@ def scores(profiles, weights):
         return mean/norm
 
     ref = unit(template, True)
-    for method, take in zip(METHODS, selection):
+    methods = METHODS
+    if detail:
+        k = np.arange(128)
+        all_data = selection[0]
+        selection = (all_data, selection[2], all_data & (k >= 5), all_data & (k < 123),
+                     *(all_data & (k != j) for j in CHANNELS))
+        methods = CHECKS
+    for method, take in zip(methods, selection):
         profile = unit(take, method != "uniform")
         yield round(float(profile@ref), 10)
         yield round(float(profile@np.roll(ref, 256)), 10)
 
 
-def measurements():
-    for info, rows, dt in observations():
+def measurements(detail=False, alternate=False):
+    for info, rows, dt in observations(alternate=alternate):
         dm = metadata(info["file"])[0]
-        for band in BANDS:
+        for band in ((14,) if detail else BANDS):
             use = slice(band*128, (band+1)*128)
             for j, row in enumerate(rows):
                 if row["TSUBINT"] < 10:
@@ -75,12 +88,13 @@ def measurements():
                 if np.ptp(w) != 0:
                     raise ValueError("F40 weight comparison changed")
                 yield (info["file"], info["source"], info["utc"][:10], band, j,
-                       round(float(row["TSUBINT"]), 6), *scores(align(profiles, delay), w))
+                       round(float(row["TSUBINT"]), 6), *((int(alternate),) if detail else ()),
+                       *scores(align(profiles, delay), w, detail))
 
 
 def study():
     rows = read(RESULTS/"parkes-average.csv")
-    visits = {r["file"]: (r["source"], r["utc"][:10]) for r in read(RESULTS/"parkes-visits.csv")[:10]}
+    visits = {r["file"]: (r["source"], r["utc"][:10]) for r in selected_visits()}
     sizes = {r["file"]: int(r["groups"])//26 for r in read(RESULTS/"parkes-weights.csv")}
     bands = defaultdict(dict)
     for r in rows:
@@ -131,10 +145,49 @@ def comparisons(data):
             yield f"{source} {date} interior vs edges", len(sample), other, b
 
 
+def detail_summary():
+    baseline = {(r["file"], r["row"]): r for r in read(RESULTS/"parkes-average.csv") if r["band"] == "14"}
+    weights = {r["file"]: r for r in read(RESULTS/"parkes-weights.csv")}
+    samples = defaultdict(dict)
+    for r in read(RESULTS/"parkes-band14.csv"):
+        key = r["file"], r["row"]
+        if (r["band"] != "14" or int(r["row"]) not in range(4) or r["row"] in samples[r["file"]]
+                or not float(r["seconds"]) >= 10
+                or any(not -1 <= float(r[k]) <= 1 for k in DETAIL[7:])):
+            raise ValueError("Invalid diagnostic row")
+        if r["alternate"] == "0":
+            original = baseline.pop(key)
+            if any(original[k] != r[k] for k in ("stored", "edges", "stored_shifted", "edges_shifted")):
+                raise ValueError("Changed baseline")
+        samples[r["file"]][r["row"]] = r
+    visits = [*selected_visits(), *selected_visits(True)]
+    if baseline or set(samples) != {v["file"] for v in visits}:
+        raise ValueError("Incomplete visits")
+    for v in visits:
+        rows = list(samples[v["file"]].values())
+        info = weights[v["file"]]
+        if len(rows)*26 != int(info["groups"]):
+            raise ValueError("Missing diagnostic subintegrations")
+        if any((r["source"], r["date"], r["alternate"]) !=
+               (v["source"], v["utc"][:10], info["alternate"]) for r in rows):
+            raise ValueError("Wrong observation")
+
+        def passed(m):
+            return int(sum(float(r[m]) >= .8 for r in rows)*2 > len(rows))
+        yield (v["file"], v["source"], v["utc"][:10], rows[0]["alternate"], len(rows),
+               *(passed(m) for m in CHECKS), sum(passed(m+"_shifted") for m in CHECKS))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--measure", action="store_true")
-    if parser.parse_args().measure:
+    parser.add_argument("--detail", action="store_true")
+    args = parser.parse_args()
+    if args.detail and args.measure:
+        emit(DETAIL, chain(measurements(True), measurements(True, True)))
+    elif args.detail:
+        emit(("file", "source", "date", "alternate", "rows", *CHECKS, "shifted"), detail_summary())
+    elif args.measure:
         emit(HEADER, measurements())
     else:
         emit(SUMMARY, summary(study()))

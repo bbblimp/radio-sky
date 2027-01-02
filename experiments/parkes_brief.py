@@ -1,4 +1,4 @@
-"""Render the one-page P595 question from the F39–40 tables. Requires ReportLab."""
+"""Render the one-page P595 question from F39–40 and F73. Requires ReportLab."""
 
 import csv
 from datetime import datetime, timezone
@@ -39,6 +39,12 @@ def render(path):
         raise ValueError("Revisit the weight and DM statements")
     example = {r["method"]: r["original"] for r in dm if r["file"] == "105088222"
                and r["side"] == "high" and r["steps_in"] == "0"}
+    from experiments.parkes_average import paired, study
+    data = study()
+    base, edge, shifted = paired({key: v for (src, date, mode), table in data.items()
+                                  if date == "all" and mode == "edges" for key, v in table.items()})
+    if (len(base), len(edge), base-edge, shifted, {k[1] for k in edge-base}) != (97, 103, set(), set(), {14}):
+        raise ValueError("Revisit the subband example")
     c = Canvas(str(path), pagesize=A4, invariant=True, pageCompression=1)
     c.setTitle("A question about subband edges in Parkes P595 profiles")
     c.setAuthor("Radio Sky | independent analysis")
@@ -65,7 +71,7 @@ def render(path):
             label(39, y+14*i, s, 10.3)
 
     label(39, 40, "RADIO SKY     /     INDEPENDENT ANALYSIS", 9, GREEN, True)
-    label(396, 40, "TECHNICAL QUESTION     /     29 DEC 2026", 8, SLATE, True)
+    label(396, 40, "TECHNICAL QUESTION     /     02 JAN 2027", 8, SLATE, True)
     line(39, 52, W-39, 52)
     label(39, 85, "Which edge channels should we keep?", 23, NAVY, True)
     paragraph(110, [
@@ -101,19 +107,19 @@ def render(path):
                   10, colour, True, centre=True)
     label(W/2, 460, "Horizontal axis in MHz inward from the outermost channel centre", 9.5, SLATE, centre=True)
     line(39, 477, W-39, 477)
-    label(39, 502, "What we checked", 14, NAVY, True)
+    label(39, 502, "Does this affect the average?", 14, NAVY, True)
     paragraph(522, [
-        "On every date the outermost channel matched less often than its interior partner, at both edges.",
-        f"Within each of {groups:,} usable row and subband combinations, all 128 channels had the same positive",
-        "weight. Using each file’s dispersion measure left the decisions unchanged in the selected checks.",
-        "These comparisons share observations. They do not establish the cause or a suitable mask width.",
+        f"DAT_WTS was constant across 128 channels in each of {groups:,} usable row and subband combinations.",
+        "After aligning with the file DM, we compared the mean of channels 56–71 to the other 112 at zero lag.",
+        f"Omitting five channels at each edge raised matches from {len(base)} to {len(edge)} of 210, all gains in 2496–2624 MHz.",
+        "Could you point us to the recommended calibration or interference masks for this band in P595?",
     ])
-    label(39, 596, "How to check one example", 14, NAVY, True)
+    label(39, 596, "How to check the figure", 14, NAVY, True)
     paragraph(616, [
         "In uwl_261209_044510.rf, compare channels 127 and 65 with channel 96 in each tested subband.",
         "Indices start at zero. Use subbands 0–2 and 8–25 from 704 MHz. Of the first four SUBINT rows,",
-        "keep those lasting at least 10 s. Restore and sum AA and BB. Require correlation of at least 0.8",
-        "and a peak lag within four of 1,024 phase bins of the prediction in a strict majority of eligible rows.",
+        "keep those lasting at least 10 s. Restore and sum AA and BB. For both tests require correlation",
+        "of 0.8 or higher in a strict majority of rows. For the figure, allow a lag error up to 4 of 1,024 bins.",
         f"Channel 127 matched in {example['edge']}/21 subbands and channel 65 in {example['interior']}/21. At d MHz inward the indices are",
         "127 minus d and 65 plus d. Dispersion measures in pc/cm³ are 67.7 for Vela and 478.8 for J1644-4559.",
     ])
@@ -131,5 +137,5 @@ def render(path):
 
 if __name__ == "__main__":
     # Keep PDF metadata reproducible with the date of the question.
-    os.environ["SOURCE_DATE_EPOCH"] = str(int(datetime(2026, 12, 29, tzinfo=timezone.utc).timestamp()))
+    os.environ["SOURCE_DATE_EPOCH"] = str(int(datetime(2027, 1, 2, tzinfo=timezone.utc).timestamp()))
     render("out/parkes-edge-question.pdf")

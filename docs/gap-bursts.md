@@ -145,6 +145,10 @@ mask. Test those failure modes before recommending deployment.
 [Baseline CPU](../results/gap-reference.csv) ·
 [Anchored CPU](../results/anchor-gap-reference.csv)
 
+The [follow-up](switch.md) shows what happens if a bright carrier
+jumps in frequency during the apparent gap. It also tests overlapping
+carriers and estimates the burst time from measured powers.
+
 ## Reproduce
 
 [Protocol](revisit-protocol.md) revisions `b95f6cf`, `4c6c34b` and

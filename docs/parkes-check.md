@@ -126,6 +126,10 @@ This covers the F31 distances plus the F39 pairs at steps 0, 4, 5, 8
 and 16. Many reuse the same channels. See the [design](track-protocol.md)
 and the [one-page question for technical review](parkes-edge-question.pdf).
 
+The [follow-up on averaging](parkes-average.md) tests the effect
+on integrated profiles and identifies the one subband where the
+choice changed the threshold decision.
+
 ## Reproduce and credit
 
 Follow the [P595 Python setup](p595.md#reproduce). The first two

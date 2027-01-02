@@ -27,6 +27,12 @@ number of paired trials. Counts below refer to their test conditions only.
 | F67 · restrict the mask, central FG gap | 448 | 448 | 151 | 297 | 0 |
 | F68 · transfer, TW gaps, midpoint | 864 | 864 | 412 | 452 | 0 |
 | F68 · early TW gap, midpoint to active centre | 432 | 218 | 54 | 164 | 0 |
+| F69 · TW two segments, jump, original to anchored | 48 | 20 | 48 | 0 | 28 |
+| F70 · TW four segments, gap, midpoint to estimated time | 48 | 43 | 13 | 30 | 0 |
+| F71 · TW four segments, slope, original to five-bin choice | 48 | 33 | 34 | 0 | 1 |
+| F72 · TW four segments, parallel lines, add third slot | 48 | 46 | 18 | 28 | 0 |
+| F73 · J1644−4559, omit both edges | 105 | 63 | 58 | 5 | 0 |
+| F74 · PG joint matches, original to combined | 448 | 384 | 326 | 58 | 0 |
 
 F04 pools the eight preset start times equally. Localisation requires the
 correct frequency above threshold and onset within 10 seconds. F09 measures independent
@@ -154,6 +160,16 @@ Never add overlapping effects from different rows.
   on FG and TW backgrounds. A matching control disqualifies a hit
   for both policies. F68's early active-centre comparison rescores
   the very same reports. Subgroups and pooled rows overlap.
+- [F69–72](switch.md) reuse placements. The burst rows above use
+  the true centre to score frequency and drift. F70 additionally
+  requires a time estimate within one segment of that centre.
+  [F74](switch.md) transfers that joint criterion to shorter PG
+  bursts. Extra control reports rose from 65 to 69 across 224
+  controls. Each control serves both burst lengths.
+- [F73](parkes-average.md) counts visits to a subband that fail a
+  pulse-profile comparison. Six gains across both pulsars share
+  the same frequency range. These are repeated measurements of
+  known sources. Archive source counts cannot be inferred.
 
 ## A first archive sample for workunit comparisons
 

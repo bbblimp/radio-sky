@@ -31,19 +31,23 @@ def score(source, utc, rows, dt):
                        int(2*ok[j] > len(use)), int(2*control[j] > len(use)))
 
 
-def observations(download=False, alternate=False):
+def visits(alternate=False):
     with open("results/parkes-visits.csv") as stream:
         for r in csv.DictReader(stream):
             # The listed Dec 3 file differs from the earliest eligible file that date.
-            if (r["file"] == "105062127") != alternate:
-                continue
-            path = Path("data/parkes-check")/(r["file"]+".prefix")
-            verified_prefix(path, int(r["collection"]), int(r["file"]), r["sha256"],
-                            int(r["prefix_bytes"]), download)
-            rows, dt, total = profiles(path, r["source"], r["utc"])
-            if total != 5:
-                raise ValueError("Expected five recorded rows")
-            yield r, rows, dt
+            if (r["file"] == "105062127") == alternate:
+                yield r
+
+
+def observations(download=False, alternate=False):
+    for r in visits(alternate):
+        path = Path("data/parkes-check")/(r["file"]+".prefix")
+        verified_prefix(path, int(r["collection"]), int(r["file"]), r["sha256"],
+                        int(r["prefix_bytes"]), download)
+        rows, dt, total = profiles(path, r["source"], r["utc"])
+        if total != 5:
+            raise ValueError("Expected five recorded rows")
+        yield r, rows, dt
 
 
 def study(download=False, alternate=False):

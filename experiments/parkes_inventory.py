@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 import warnings
 
-from experiments.refinement_scores import RESULTS, emit, read
+from experiments.parkes_check import visits as selected_visits
+from experiments.refinement_scores import emit
 
 ROOT = Path("out/parkes-index")
 BASE = "https://data.csiro.au/dap/ws/v2/collections"
@@ -32,7 +33,7 @@ def header(data):
 
 
 def inventory(download=False):
-    visits = read(RESULTS/"parkes-visits.csv")[:10]
+    visits = list(selected_visits())
     ROOT.mkdir(parents=True, exist_ok=True)
     for visit in visits:
         key = visit["collection"]
@@ -64,7 +65,7 @@ def inventory(download=False):
 
 
 def validate(rows):
-    visits = read(RESULTS/"parkes-visits.csv")[:10]
+    visits = list(selected_visits())
     if len({r["file"] for r in rows}) != len(rows) or {r["collection"] for r in rows} != {
             v["collection"] for v in visits}:
         raise ValueError("Repeated file or wrong collection")

@@ -1,6 +1,6 @@
 # Interpreting edge channels in Parkes P595 folded profiles
 
-**Draft for technical review · 29 December 2026 · Unsent**
+**Draft for technical review · 2 January 2027 · Unsent**
 
 [One-page PDF](parkes-edge-question.pdf) with a second comparison at equal
 reference distances and direct links to the CSIRO collections.
@@ -29,9 +29,16 @@ cannot establish the cause.
 
 [Hobbs et al., p. 17](https://arxiv.org/pdf/1911.00656#page=17)
 describe an earlier workflow that excluded 5 MHz on either side of
-boundaries. I would be grateful for a pointer to the appropriate
-processing notes or contact for these P595 products. That would help
-me decide how to handle the edge channels before averaging them.
+boundaries. I tried that exclusion when [averaging channels](parkes-average.md)
+after dispersion alignment. Using channels 56–71 as a separate
+reference, the mean of the other channels met a zero-lag correlation
+threshold of 0.8 in 103 of 210 subband visits, up from 97. All six
+gains were in 2496–2624 MHz, including all five J1644−4559 dates.
+Removing ten interior channels left the count at 97.
+
+Is there a recommended calibration or interference mask for this band
+before averaging these P595 files? A pointer to the relevant processing
+notes would help us interpret that result.
 
 For a concrete example, the [9 December J1644−4559 collection](https://doi.org/10.25919/9dc8-qb36)
 contains `uwl_261209_044510.rf`. The upper channels matched in 0/21

@@ -4,17 +4,19 @@ from collections import defaultdict
 
 from experiments.blind_inputs import draw, expected
 from experiments.blind_measure import MASKS, inputs
-from experiments.displaced import choose
+from experiments.displaced import choose, validate_metrics
 from experiments.interruption_analysis import matches
 from experiments.refinement_scores import RESULTS, emit, read
 from experiments.switch import rules
 from experiments.third_slot import trigger
+from experiments.track_inputs import WIDTH
 from experiments.transfer import index
 
 POLICIES = (*MASKS, "five")
 BASE = ("original", 2)
-COUNTS = ("n", "controls", "secondary_ctrl", "third_ctrl", "third_searches", "third_reports",
-          "excluded", "mid", "known", "joint")
+COUNTS = ("n", "controls", "secondary_ctrl", "third_ctrl", "control_searches",
+          "third_searches", "third_reports", "excluded", "reported", "frequency_only",
+          "mid", "known", "joint")
 HEADER = ("source", "arm", "span", "policy", "slots", *COUNTS, "gain", "loss")
 
 
@@ -48,11 +50,17 @@ def hits(row, selected, target, p):
     return mid, known, joint
 
 
+def near_frequency(row, method, target, time):
+    """Diagnostic only. Ignore drift tolerance but propagate both tracks to the true time."""
+    drift = float(row[method+"_rate"])-float(target["rate"])
+    offset = int(row[method+"_bin"])-float(target["centre"])
+    return abs(offset+time*drift/WIDTH) <= .5
+
+
 def study():
     pairs = inputs()
     times = read(RESULTS/"blind-times.csv")
-    if [t["id"] for t in times] != [a["id"] for a, b in pairs]:
-        raise ValueError("Missing or reordered timing")
+    validate_metrics(times, len(pairs))
     cases, rule = expected(), rules()
     for pair, t in zip(pairs, times):
         for r in pair:
@@ -73,6 +81,7 @@ def study():
                 for slots in (2, 3):
                     peaks = r["selected"][:slots-1]
                     mid, known, joint = hits(r, peaks, row, p)
+                    near = any(near_frequency(r, m, row, p.time) for m, _ in peaks)
                     for source in ("all", p.key):
                         for name in ("all", arm):
                             for duration in ("all", span):
@@ -83,6 +92,8 @@ def study():
                                     d["secondary_ctrl"].add(ctrl["id"])
                                 if slots == 3 and len(ctrl["selected"]) == 2:
                                     d["third_ctrl"].add(ctrl["id"])
+                                if slots == 3 and ctrl["third_score"]:
+                                    d["control_searches"].add(ctrl["id"])
                                 if slots == 3 and r["third_score"]:
                                     d["third_searches"].add(r["id"])
                                 if len(peaks) == 2:
@@ -90,7 +101,8 @@ def study():
                                 if exclude:
                                     d["excluded"].add(r["id"])
                                     continue
-                                for field, success in zip(("mid", "known", "joint"), (mid, known, joint)):
+                                for field, success in (("reported", peaks), ("frequency_only", near),
+                                                       ("mid", mid), ("known", known), ("joint", joint)):
                                     if success:
                                         d[field].add(r["id"])
     return results

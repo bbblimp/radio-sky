@@ -11,6 +11,24 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## What if a bright signal jumps in frequency?
+
+A filter that protects a weak burst during a gap can fail when the
+bright signal moves instead. We tested seven foregrounds on four
+Arecibo recordings. Choosing when to follow the bright peak and
+allowing a third search when two lines were strong raised recovery
+from **64 to 122 of 448 injected bursts**. A match required the
+right time, frequency and drift. Extra reports on 224 controls
+rose from 65 to 69.
+
+[![Where the search gained matches and where short bursts still failed](results/foreground-switch.svg)](docs/switch.md)
+
+The [experiment and controls](docs/switch.md) show why brief signals
+are still difficult. Of 224 bursts lasting 6.7 seconds, 66 had a
+reported peak close to the right frequency and only 14 also matched
+the drift. These tests measure our experimental search. The number
+of missed signals in the historical archive remains unknown.
+
 ## What if the bright signal goes quiet?
 
 Our experimental filter followed a weak burst into the gap left by
@@ -115,6 +133,9 @@ both edges gave fewer matches to the local pulse profile than channels
 We checked whether moving closer to the reference profile explained
 the result. The [difference persisted at equal reference distances](docs/parkes-check.md).
 Within each subband and usable row the stored weights were identical.
+When we [averaged channels](docs/parkes-average.md), omitting five
+at each end improved the match count from 97 to 103 of 210. All
+six gains came from the same band, 2496–2624 MHz.
 Our [one-page question about channel selection](docs/parkes-edge-question.pdf)
 includes a worked example and public data links. It remains unsent.
 
@@ -157,7 +178,7 @@ instrument context and open question for Parkes](docs/returns.md).
   peak recovered 62 of 120 weak targets hidden by a steady neighbour.
   [Closer targets remained difficult](docs/refined-search.md).
 
-[68 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+[74 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
 · [Latest experimental design](docs/revisit-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?

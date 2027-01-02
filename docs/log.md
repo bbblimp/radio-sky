@@ -277,17 +277,41 @@ We cleared reproducible packed inputs after verifying them byte for
 byte. The original recordings, derived results and reference checks
 remain available. No Parkes enquiry was sent.
 
+## 2027-01-02 · Moving foregrounds, burst times and Parkes averages
+
+F69–72 tested [changing foregrounds](switch.md) on ten FG and
+six TW recordings. Anchoring succeeded in gaps but exposed a
+displaced bright peak when the signal jumped. We used the power
+around each peak to choose the mask. When both reports were
+strong, an optional third CUDA search excluded both tracks.
+The estimator located bursts using only the reported segment powers.
+
+F74 kept those decisions fixed on four PG recordings and changed
+the target drift, separation and duration. Joint recovery rose
+from 64 to 122 in 448 injections. All 58 gains came without losing
+a baseline match here. Review load increased by four reports on
+224 controls. Of 224 short bursts, 66 had a peak near the right
+frequency and 14 also matched the drift. These tests cannot
+determine an archive miss count.
+
+F73 checked [Parkes averaging](parkes-average.md) and the available
+products. Omitting both ends improved six of 210 subband visits,
+all at 2496–2624 MHz. We kept the alternate scan separate and
+updated the [one-page question](parkes-edge-question.pdf). No
+enquiry was sent. Each new finding has a separate offline test.
+
 ### Next work, in order
 
-1. Test a cost of the narrower mask. Give the bright signal a real
-   frequency jump, two nearby components, or a changing slope.
-   Include bright-only controls and weak injections at unequal drifts.
-   Check how often the mask frees a peak from the same neighbour.
-2. Try inferring the burst time from the data. Evaluate localisation
-   on withheld placements using the inferred time, alongside the
-   original midpoint and the known active centre.
-3. Check the Parkes channel weighting against documentation or expert
-   guidance. Compare calibrated and uncalibrated profiles where available.
-4. Trace remaining interference filters and repeat-visit grouping.
-   Establish archive coverage and deployed configurations before
-   estimating the prevalence of any loss mechanism.
+1. Measure how reliably a 6.7 s burst constrains drift. Compare
+   a local time and drift fit with the current search on fresh
+   placements. Keep the original joint criterion and separate
+   absent peaks from frequency, drift and timing errors.
+2. Compare the combined search at equal review load. Vary the
+   bright line strengths, hop durations and crossing times. Check
+   independent backgrounds and report the extra GPU time.
+3. Repeat the Parkes comparison on independent dates with
+   particular attention to 2496–2624 MHz. Seek processing guidance
+   and a calibrated comparison when appropriate.
+4. Trace historical interference filters, reporting limits and
+   repeat-visit grouping. Establish archive coverage and deployed
+   configurations before extrapolating any measured effect.

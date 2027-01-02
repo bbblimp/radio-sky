@@ -84,6 +84,12 @@ replay. Neither the test suite nor the impact summary downloads data.
 | [F66 · parallel spacing](../tests/findings/test_f66_spacing.py) | [Varying separation](gap-bursts.md) showed the filter lost all 448 bursts inside gaps even without the duplicate penalty. | Sweep gap timing, drift mismatch and neighbour strength. |
 | [F67 · masking a gap](../tests/findings/test_f67_anchor.py) | [Restricting the mask](gap-bursts.md) to a persistent track restored 297 of those 448 bursts. | Count extra reports when bright tracks jump or fade. |
 | [F68 · other recordings](../tests/findings/test_f68_gap.py) | On [six TW backgrounds](gap-bursts.md), the fixed change recovered 452 of 864 gap bursts, up from zero. | Repeat across independent observations and measure losses at both reference times. |
+| [F69 · moving peak](../tests/findings/test_f69_switch.py) | [Anchoring](switch.md) recovered 59/96 TW gap bursts but lost all 63 original matches beside a jump. | Count bright-track changes on an independent sample. |
+| [F70 · burst timing](../tests/findings/test_f70_time.py) | [Window timing](switch.md) raised joint matches from 18 to 116 in 192 TW steady and gap trials. | Vary duration and test timing errors against shorter tolerances. |
+| [F71 · choosing a mask](../tests/findings/test_f71_displaced.py) | [Five-bin power](switch.md) retained the 63 jump matches. Seven of 48 slope controls still generated second reports. | Compare policies at equal review load. |
+| [F72 · third track](../tests/findings/test_f72_third.py) | [A third search](switch.md) raised known-centre matches from 16 to 86 of 192 TW bursts among two bright lines. | Vary both line strengths and crossing times. |
+| [F73 · profile averages](../tests/findings/test_f73_average.py) | [Omitting both edges](parkes-average.md) added six threshold matches in 210 Parkes subband visits, all in one band. | Check independent dates, processing guidance and calibrated products. |
+| [F74 · timing transfer](../tests/findings/test_f74_blind.py) | The [combined search](switch.md) located 122 of 448 PG bursts, up from 64. Only 14 of 224 short bursts matched. | Measure drift uncertainty and keep the same joint criterion. |
 
 The [standalone C++ selector test](../tests/test_retention.cpp) also checks
 the cap, spike reservation, ordering and malformed input. See [build commands](lab.md#reproduce).

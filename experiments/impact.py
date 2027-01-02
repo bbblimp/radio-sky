@@ -323,6 +323,7 @@ def validation():
 
     from experiments import anchor, background_audit, gap, mixture, nearby, order_scores, peak_shapes
     from experiments import spacing, third_scores, uncertain_scores, visit_guard
+    from experiments import blind, burst_time, displaced, parkes_average, switch, third_slot
 
     for finding, name, n, a, b in uncertain_scores.comparisons(uncertain_scores.results()):
         yield row(finding, name, "paired TW blocks", n, len(a), len(b), len(b-a), len(a-b))
@@ -344,6 +345,12 @@ def validation():
             ("F66", "FG injections", spacing.comparisons(spacing.study())),
             ("F67", "FG injections", anchor.comparisons(anchor.study())),
             ("F68", "TW injections", gap.comparisons(gap.study())),
+            ("F69", "FG or TW injections", switch.comparisons(switch.study())),
+            ("F70", "FG or TW bursts", burst_time.comparisons(burst_time.study())),
+            ("F71", "FG or TW injections", displaced.comparisons(displaced.study())),
+            ("F72", "FG or TW injections", third_slot.comparisons(third_slot.study())),
+            ("F73", "P595 visit subbands", parkes_average.comparisons(parkes_average.study())),
+            ("F74", "PG bursts", blind.comparisons(blind.study())),
     ):
         for name, n, a, b in pairs:
             yield row(finding, name, population, n, len(a), len(b), len(b-a), len(a-b))
