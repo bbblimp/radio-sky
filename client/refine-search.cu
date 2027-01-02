@@ -69,8 +69,12 @@ struct TwoPass {
     // The primary's coarse spectra survive refinement. Re-score them for
     // each guard, then recompute fine spectra around that guard's own winner.
     void secondary(const Winner& first, Mask mode, Winner& result, Curve curve = {},
-                   Positions positions = {}) {
+                   Positions positions = {}, const Winner* other = nullptr) {
         Guard guard{mode, first.refined.bin, first.final_tick, curve, positions};
+        if (other) {
+            guard.other_bin = other->refined.bin;
+            guard.other_tick = other->final_tick;
+        }
         masked_max<<<dim3(tiles,trials),threads>>>(coarse.data,coarse.partial,guard,nullptr);
         check(cudaGetLastError());
         best<<<trials,threads>>>(coarse.partial,coarse.peaks);
@@ -153,7 +157,7 @@ struct SharedCuts { double first, second; };
 // Each device call ends in a synchronous host copy. Keep I/O outside the timers.
 void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
               std::ostream& estimates, int i, double cut, const SharedCuts* shared,
-              bool anchor) {
+              bool anchor, const SharedCuts* third) {
     using Clock = std::chrono::steady_clock;
     auto elapsed = [](Clock::time_point start) {
         return std::chrono::duration<double,std::milli>(Clock::now()-start).count();
@@ -207,6 +211,16 @@ void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
     estimates << i << ',' << loose.active << ',' << strict.active << ',' << measure << '\n';
     save(log, i, "reach8", a, time8);
     save(log, i, "reach12", b, time12);
+    if (third && first.refined.power > 200) {
+        const Winner& second = a.refined.power > third->first ? a : b;
+        if (second.refined.power > 200 && (a.refined.power > third->first ||
+                                            b.refined.power > third->second)) {
+            Winner next;
+            start = Clock::now();
+            device.secondary(first, Mask::pair, next, {}, {}, &second);
+            save(log, i, "third", next, elapsed(start));
+        }
+    }
 }
 
 bool uses_transfer_search(const std::string& mode) {
@@ -215,7 +229,7 @@ bool uses_transfer_search(const std::string& mode) {
 }
 
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
-            const std::string& root, const std::string& mode, bool anchor) {
+            const std::string& root, const std::string& mode, bool anchor, bool third) {
     const bool transfer_run = uses_transfer_search(mode);
     const int noise_checks = (mode == "curves" || mode == "reserve" || transfer_run) ? 0 : 4096;
     const bool reach = mode == "reach" || mode == "reserve";
@@ -229,17 +243,19 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
     std::vector<unsigned char> packed(N/4);
     std::ofstream estimates;
     SharedCuts cuts{};
-    if (mode == "shared") {
+    if (mode == "shared" || third) {
         std::ifstream settings(root+"cuts.txt");
         if (!(settings >> cuts.first >> cuts.second) || !(cuts.first > 0 && cuts.second >= cuts.first)
             || !std::isfinite(cuts.second)) throw std::runtime_error("Invalid shared cuts");
+    }
+    if (mode == "shared") {
         estimates.exceptions(std::ios::badbit | std::ios::failbit);
         estimates.open(root+"branches.csv");
         estimates.precision(10);
         estimates << "id,branch,secondary_ms\n";
     } else if (transfer_run) {
         estimates.exceptions(std::ios::badbit | std::ios::failbit);
-        estimates.open(root+(anchor ? "anchor-estimates.csv" : "estimates.csv"));
+        estimates.open(root+(third ? "third-estimates.csv" : anchor ? "anchor-estimates.csv" : "estimates.csv"));
         estimates.precision(10);
         estimates << "id,active8,active12,ms\n";
     }
@@ -272,7 +288,8 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             noise(gen,x);
         }
         if (transfer_run) {
-            transfer(device, x, log, estimates, i, cut, mode == "shared" ? &cuts : nullptr, anchor);
+            transfer(device, x, log, estimates, i, cut, mode == "shared" ? &cuts : nullptr,
+                     anchor, third ? &cuts : nullptr);
             continue;
         }
         Winner first, next;
@@ -324,7 +341,8 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 
 int main(int argc, char** argv) try {
     const std::string mode = argc >= 2 ? argv[1] : "";
-    const bool anchor = argc == 3 && std::string(argv[2]) == "anchor";
+    const bool third = argc == 3 && mode == "switch" && std::string(argv[2]) == "third";
+    const bool anchor = third || (argc == 3 && std::string(argv[2]) == "anchor");
     if (argc > 2 && (!anchor || (mode != "spacing" && mode != "mixture" &&
                                  mode != "gap" && mode != "switch")))
         throw std::runtime_error("Only spacing, mixture, gap and switch support the anchor option");
@@ -349,12 +367,12 @@ int main(int argc, char** argv) try {
     std::vector<char2> x(N);
     Winner a, b;
     const std::string root=mode == "shared" ? "out/transfer/" : masked ? "out/"+mode+"/" : "out/refine/";
-    std::ofstream log(root+(anchor ? "anchor" : mode)+".csv");
+    std::ofstream log(root+(third ? "third" : anchor ? "anchor" : mode)+".csv");
     log.exceptions(std::ios::badbit | std::ios::failbit);
     log.precision(10);
     log << "id,method,coarse_tick,coarse_bin,coarse_score,fine_tick,fine_bin,fine_score,ms\n";
     if (masked) {
-        tracks(device, x, log, root, mode, anchor);
+        tracks(device, x, log, root, mode, anchor, third);
     } else if (mode == "backup") {
         backup(device, x, log, root);
     } else if (mode == "noise") {

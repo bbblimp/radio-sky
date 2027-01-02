@@ -107,3 +107,28 @@ reference and repeat a quarter rotation away. Count bands exceeding
 correlation by date. Also compare uniform weights as a check.
 Treat these tests as sensitivity to a processing choice. Audit the
 available observation types before claiming a calibration comparison.
+
+## F74 · Transfer to different backgrounds and untrained durations
+
+After F69–73, freeze a final test on PG0009, PG0395, PG0444 and
+PG1327, which are separate from FG and TW. Use eight new placements
+per workunit with all seven foregrounds, the four-segment interval
+and same energies as F69. Draw a new uniform main drift in ±0.06,
+random relative drift sign and magnitude 0.02–0.065 Hz/s, and
+target separation 6–18 bins. Test one- and three-segment bursts.
+The estimator still searches only widths two and four.
+
+Compare original, always anchored and five-bin power choice. For
+each mask also try the F72 third slot when both reported scores
+exceed 200. The five-bin policy uses the corresponding fixed-mask
+run, including the third slot if enabled. No changes to cuts.
+Recover per-segment powers for all secondary and third reports.
+Require a frequency and drift match at the true centre AND estimated
+time within one segment for the primary endpoint. Count frequency
+matches at the midpoint and known centre separately. Credit only
+secondary and third reports, and exclude coincident control matches
+across all methods. Count secondary and third review load on the
+224 unique controls. The first two slots must remain unchanged by
+adding the third. Report every arm, both durations and workunits.
+These PG samples have appeared in earlier work. This is a transfer
+check for the present methods, with no claim of survey prevalence.

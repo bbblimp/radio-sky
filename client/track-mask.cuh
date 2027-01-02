@@ -1,7 +1,7 @@
 // F37–38. Predict the residual path of a reported peak in a trial spectrum.
 #pragma once
 
-enum class Mask { fixed, narrow, sweep, track, wide, fit, local3, local5, reach12, reach8 };
+enum class Mask { fixed, narrow, sweep, track, wide, fit, local3, local5, reach12, reach8, pair };
 struct Curve { double a, b, c; };
 struct Positions {
     unsigned active;
@@ -14,7 +14,7 @@ struct Positions {
         ++count;
     }
 };
-struct Guard { Mask mode; int bin, tick; Curve curve; Positions positions; };
+struct Guard { Mask mode; int bin, tick; Curve curve; Positions positions; int other_bin = 0, other_tick = 0; };
 
 const char* mask_name(Mask mode) {
     switch (mode) {
@@ -28,6 +28,7 @@ const char* mask_name(Mask mode) {
         case Mask::local5: return "local5";
         case Mask::reach12: return "reach12";
         case Mask::reach8: return "reach8";
+        case Mask::pair: return "pair";
     }
     throw std::invalid_argument("Unknown mask");
 }
@@ -39,6 +40,24 @@ __device__ Peak masked_sum(const float2* data, int bin, Guard guard, int trial) 
         return abs(delta) <= (guard.mode == Mask::fixed ? 160 : 3) ? empty : sum_bin(data,bin);
     // A tick is 0.00125 Hz/s. Express travel in FFT bins per half segment.
     const double step = (guard.tick-trial)*.00125*(L/rate)*(L/rate)/2;
+    if (guard.mode == Mask::pair) {
+        // F72. Keep only segments clear of both measured straight tracks.
+        const int other = (bin-guard.other_bin+L+L/2)%L-L/2;
+        const double step2 = (guard.other_tick-trial)*.00125*(L/rate)*(L/rate)/2;
+        if (abs(delta) > 3+segments*fabs(step) && abs(other) > 3+segments*fabs(step2))
+            return sum_bin(data, bin);
+        float total = 0;
+        int used = 0;
+        for (int s=0; s<segments; ++s) {
+            const double u = 2*s+1-segments;
+            if (fabs(delta-u*step) <= 3+fabs(step) || fabs(other-u*step2) <= 3+fabs(step2))
+                continue;
+            float2 z = data[s*L+bin];
+            total += z.x*z.x+z.y*z.y;
+            ++used;
+        }
+        return used ? Peak{total/L,bin} : empty;
+    }
     const Curve p = guard.curve;
     const bool reach = guard.mode == Mask::reach12 || guard.mode == Mask::reach8;
     const bool local = guard.mode == Mask::local3 || guard.mode == Mask::local5 || reach;
