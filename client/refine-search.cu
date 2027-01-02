@@ -203,7 +203,7 @@ void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
             const std::string& root, const std::string& mode) {
-    const bool transfer_run = mode == "transfer" || mode == "shared" || mode == "mixture";
+    const bool transfer_run = mode == "transfer" || mode == "shared" || mode == "mixture" || mode == "nearby";
     const int noise_checks = (mode == "curves" || mode == "reserve" || transfer_run) ? 0 : 4096;
     const bool reach = mode == "reach" || mode == "reserve";
     const bool local = mode == "interruptions" || reach;
@@ -313,9 +313,9 @@ int main(int argc, char** argv) try {
     std::string mode = argc == 2 ? argv[1] : "";
     bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
                   mode == "interruptions" || mode == "reach" || mode == "reserve" ||
-                  mode == "transfer" || mode == "shared" || mode == "mixture";
+                  mode == "transfer" || mode == "shared" || mode == "mixture" || mode == "nearby";
     if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
-        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve, transfer, shared or mixture");
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve, transfer, shared, mixture or nearby");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)

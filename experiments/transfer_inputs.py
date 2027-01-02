@@ -82,10 +82,10 @@ def fixtures(recordings=streams, schedule=cases, seed=50001):
                 yield c, signs(base+weak*gates.get((c.target, c.span), 1.))
 
 
-def prepare(verify, root=ROOT, **options):
+def prepare(verify, root=ROOT, builder=fixtures, **options):
     root.mkdir(parents=True, exist_ok=True)
     with (root/"inputs.bin").open("rb" if verify else "wb") as f:
-        for case, samples in fixtures(**options):
+        for case, samples in builder(**options):
             data = np.packbits(samples > 0, bitorder="little").tobytes()
             if verify:
                 if f.read(N//4) != data:

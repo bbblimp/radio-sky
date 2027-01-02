@@ -108,3 +108,26 @@ clock slip and an independent third displacement uniform in ±8 bins.
 The latter can put power at a misleading location even though the
 third signal is present. Retain both pulse controls. The backgrounds
 are reused, so this challenges the rule with new injections only.
+
+## F66 · How wide is the parallel-track loss?
+
+After F63 lost every pooled parallel recovery at a separation of
+eight bins, freeze a new test. Use the eight F58 evaluation recordings
+outside F62. Draw eight fresh placements per recording, including
+fractional bins and random drift in ±0.16 Hz/s. Place the weak track
+3, 5, 6, 8, 12, 13 or 16 bins to one side of a steady 16× neighbour.
+Alternate sides. Repeat with a neighbour silent for the central
+four segments. Keep its total energy fixed. Use matched bright-only
+controls, a steady weak signal and a two-segment central burst, each
+weak injection at energy 128. Share the background and phases across
+distances and arms.
+
+Compare pooled reporting with the F63 12-bin penalty and with the
+same penalty restricted to five bins, the nominal reach mask margin.
+Calibrate on the same F58 training controls. Count a target-free
+match under any of the three as ambiguous for all. Measure additional
+reports on unique controls separately. Also report the five-bin
+rule on F58. This is a follow-up on new placements with reused
+recordings and a deliberately favourable drift model. It tests
+whether narrowing the penalty preserves resolved signals and
+whether any review savings survive.
