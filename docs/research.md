@@ -1,5 +1,10 @@
 # Research plan
 
+Start with the [phase review after F74](checkpoint.md). It proposes
+a stopping point and one bounded validation option. The ideas below
+remain available for future phases. See [Doppler and sky motion](motion.md)
+for what the existing recordings can tell us about a moving source.
+
 ## Evidence required for each finding
 
 Use the [finding register](findings.md) to link one independently runnable

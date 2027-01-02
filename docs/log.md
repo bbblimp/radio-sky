@@ -300,7 +300,16 @@ all at 2496–2624 MHz. We kept the alternate scan separate and
 updated the [one-page question](parkes-edge-question.pdf). No
 enquiry was sent. Each new finding has a separate offline test.
 
-### Next work, in order
+## 2027-01-02 · First checkpoint proposed
+
+The [phase review](checkpoint.md) recommends closing exploration
+at F74. The optional next comparison would test the existing
+methods at equal review workload before developing new ones.
+The [pointing check](motion.md) found no shared stellar field
+in the four PG recordings. The earlier repeat-visit tests used
+simulated frequency changes. No new search or outreach was initiated.
+
+### Deferred ideas
 
 1. Measure how reliably a 6.7 s burst constrains drift. Compare
    a local time and drift fit with the current search on fresh

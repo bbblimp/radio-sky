@@ -11,6 +11,11 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+**[First checkpoint · F01–F74](docs/checkpoint.md)** — What we can
+conclude now, where we could stop and one optional validation test.
+The [motion guide](docs/motion.md) explains which changes we can
+measure in frequency and which would need repeat sky observations.
+
 ## What if a bright signal jumps in frequency?
 
 A filter that protects a weak burst during a gap can fail when the
@@ -402,7 +407,10 @@ uses Astropy and downloads about 550 MB of selected Parkes data. The
 [two-pulsar replication](docs/parkes-check.md) uses about 1.2 GB of
 additional public data. All observation files stay local.
 
-## Where this leads
+## Longer-term options
+
+The [first checkpoint](docs/checkpoint.md) separates completed work
+from the options below. Each future phase needs its own decision.
 
 1. **Check what we can recover.** Validate timing on real observations and
    establish a reproducible SETI@home baseline. Record what gets lost from
