@@ -22,6 +22,11 @@ number of paired trials. Counts below refer to their test conditions only.
 | F09 · continuous, whole to combined | 30,000 | 2,220 | 2,996 | 12 | 788 |
 | F10 · remove added steady tone | 6 | 6 | 2 | 4 | 0 |
 | F11 · near placements, grouped to spread | 18 | 6 | 1 | 5 | 0 |
+| F64 · third visit, continued motion | 256 | 126 | 88 | 58 | 20 |
+| F65 · require improvement, reversed motion | 256 | 128 | 151 | 3 | 26 |
+| F67 · restrict the mask, central FG gap | 448 | 448 | 151 | 297 | 0 |
+| F68 · transfer, TW gaps, midpoint | 864 | 864 | 412 | 452 | 0 |
+| F68 · early TW gap, midpoint to active centre | 432 | 218 | 54 | 164 | 0 |
 
 F04 pools the eight preset start times equally. Localisation requires the
 correct frequency above threshold and onset within 10 seconds. F09 measures independent
@@ -136,6 +141,19 @@ Never add overlapping effects from different rows.
   when setting aside matches to original peaks depend on where the
   targets were placed. Review costs appear in the separate control
   counts, outside the target-miss columns.
+- [F61–63](peak-neighbours.md) distinguish numerical agreement
+  at an existing winner (F61 threshold misses have no injected
+  truth) from new detections near that winner. F62 uses the same
+  16 draws across positions and shares controls. F63 compares the
+  measured duplicate penalty on crossing and parallel tracks.
+- [F64–65](third-visit.md) use 256 triples per case on six
+  backgrounds. The pair endpoint requires two correct frequencies.
+  A supported triple also requires the third position and power.
+  An absent third carrier has no triple endpoint.
+- [F66–68](gap-bursts.md) compare injections across separations
+  on FG and TW backgrounds. A matching control disqualifies a hit
+  for both policies. F68's early active-centre comparison rescores
+  the very same reports. Subgroups and pooled rows overlap.
 
 ## A first archive sample for workunit comparisons
 

@@ -112,7 +112,7 @@ def comparisons(data):
         for ref in (("pair", "hold") if method == "predict" else ("pair",)):
             before = data[mode, case, ref][2]
             for name in (("pair",) if case == "missing" else ("pair", "triple_hit")):
-                yield (f"{mode} {case} {name} {ref} vs {method}", 2*BLOCKS,
+                yield (f"{mode} {case} {name} recovery, {ref} vs {method}", 2*BLOCKS,
                        set(np.flatnonzero(before[name])), set(np.flatnonzero(values[name])))
 
 

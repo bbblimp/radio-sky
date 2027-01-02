@@ -2381,3 +2381,680 @@ F60,32x conditional vs setting aside background matches,FG placements across sha
 F60,64x original vs setting aside background matches,FG placements across shapes,280,176,176,0,0,0,0.0,unestimated
 F60,64x pooled vs setting aside background matches,FG placements across shapes,280,218,218,0,0,0,0.0,unestimated
 F60,64x conditional vs setting aside background matches,FG placements across shapes,280,176,176,0,0,0,0.0,unestimated
+F61,FG original GPU vs direct at winning coordinate,peak threshold checks,10,10,10,0,0,0,0.0,unestimated
+F61,noise 46-52 GPU vs direct at winning coordinate,peak threshold checks,1155,1133,1133,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak combined pooled vs discount,FG injections,432,71,71,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak distance 0 pooled vs discount,FG injections,48,8,8,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak drift 0.0 pooled vs discount,FG injections,144,1,1,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak combined shared vs veto,FG injections,432,71,112,0,41,-41,-9.491,unestimated
+F62,nearby none full 16 peak distance 0 shared vs veto,FG injections,48,8,24,0,16,-16,-33.333,unestimated
+F62,nearby none full 16 peak drift 0.0 shared vs veto,FG injections,144,1,42,0,41,-41,-28.472,unestimated
+F63,nearby none full 16 peak drift -0.02 pooled vs discount,FG injections,144,64,64,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak drift -0.02 shared vs veto,FG injections,144,64,64,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak drift 0.02 pooled vs discount,FG injections,144,6,6,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak drift 0.02 shared vs veto,FG injections,144,6,6,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak distance 0.5 pooled vs discount,FG injections,96,25,25,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak distance 0.5 shared vs veto,FG injections,96,25,50,0,25,-25,-26.042,unestimated
+F63,nearby none full 16 peak distance 1 pooled vs discount,FG injections,96,11,11,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak distance 1 shared vs veto,FG injections,96,11,11,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak distance 2 pooled vs discount,FG injections,96,11,11,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak distance 2 shared vs veto,FG injections,96,11,11,0,0,0,0.0,unestimated
+F63,nearby none full 16 peak distance 8 pooled vs discount,FG injections,96,16,16,0,0,0,0.0,unestimated
+F62,nearby none full 16 peak distance 8 shared vs veto,FG injections,96,16,16,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated combined pooled vs discount,FG injections,432,73,73,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated distance 0 pooled vs discount,FG injections,48,8,8,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated drift 0.0 pooled vs discount,FG injections,144,6,6,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated combined shared vs veto,FG injections,432,73,73,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated distance 0 shared vs veto,FG injections,48,8,8,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated drift 0.0 shared vs veto,FG injections,144,6,6,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated drift -0.02 pooled vs discount,FG injections,144,65,65,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated drift -0.02 shared vs veto,FG injections,144,65,65,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated drift 0.02 pooled vs discount,FG injections,144,2,2,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated drift 0.02 shared vs veto,FG injections,144,2,2,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated distance 0.5 pooled vs discount,FG injections,96,24,24,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated distance 0.5 shared vs veto,FG injections,96,24,24,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated distance 1 pooled vs discount,FG injections,96,13,13,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated distance 1 shared vs veto,FG injections,96,13,13,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated distance 2 pooled vs discount,FG injections,96,12,12,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated distance 2 shared vs veto,FG injections,96,12,12,0,0,0,0.0,unestimated
+F63,nearby none full 16 translated distance 8 pooled vs discount,FG injections,96,16,16,0,0,0,0.0,unestimated
+F62,nearby none full 16 translated distance 8 shared vs veto,FG injections,96,16,16,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak combined pooled vs discount,FG injections,432,74,74,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak distance 0 pooled vs discount,FG injections,48,5,5,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak drift 0.0 pooled vs discount,FG injections,144,9,9,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak combined shared vs veto,FG injections,432,74,110,0,36,-36,-8.333,unestimated
+F62,nearby none centre 2 peak distance 0 shared vs veto,FG injections,48,5,21,0,16,-16,-33.333,unestimated
+F62,nearby none centre 2 peak drift 0.0 shared vs veto,FG injections,144,9,45,0,36,-36,-25.0,unestimated
+F63,nearby none centre 2 peak drift -0.02 pooled vs discount,FG injections,144,31,31,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak drift -0.02 shared vs veto,FG injections,144,31,31,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak drift 0.02 pooled vs discount,FG injections,144,34,34,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak drift 0.02 shared vs veto,FG injections,144,34,34,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak distance 0.5 pooled vs discount,FG injections,96,61,61,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak distance 0.5 shared vs veto,FG injections,96,61,81,0,20,-20,-20.833,unestimated
+F63,nearby none centre 2 peak distance 1 pooled vs discount,FG injections,96,1,1,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak distance 1 shared vs veto,FG injections,96,1,1,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak distance 2 pooled vs discount,FG injections,96,7,7,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak distance 2 shared vs veto,FG injections,96,7,7,0,0,0,0.0,unestimated
+F63,nearby none centre 2 peak distance 8 pooled vs discount,FG injections,96,0,0,0,0,0,0.0,unestimated
+F62,nearby none centre 2 peak distance 8 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated combined pooled vs discount,FG injections,432,91,91,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated distance 0 pooled vs discount,FG injections,48,0,0,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated drift 0.0 pooled vs discount,FG injections,144,31,31,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated combined shared vs veto,FG injections,432,91,91,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated distance 0 shared vs veto,FG injections,48,0,0,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated drift 0.0 shared vs veto,FG injections,144,31,31,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated drift -0.02 pooled vs discount,FG injections,144,29,29,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated drift -0.02 shared vs veto,FG injections,144,29,29,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated drift 0.02 pooled vs discount,FG injections,144,31,31,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated drift 0.02 shared vs veto,FG injections,144,31,31,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated distance 0.5 pooled vs discount,FG injections,96,89,89,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated distance 0.5 shared vs veto,FG injections,96,89,89,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated distance 1 pooled vs discount,FG injections,96,2,2,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated distance 1 shared vs veto,FG injections,96,2,2,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated distance 2 pooled vs discount,FG injections,96,0,0,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated distance 2 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby none centre 2 translated distance 8 pooled vs discount,FG injections,96,0,0,0,0,0,0.0,unestimated
+F62,nearby none centre 2 translated distance 8 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak combined pooled vs discount,FG injections,432,114,114,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak distance 0 pooled vs discount,FG injections,48,5,5,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak drift 0.0 pooled vs discount,FG injections,144,6,6,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak combined shared vs veto,FG injections,432,83,110,0,27,-27,-6.25,unestimated
+F62,nearby far full 16 peak distance 0 shared vs veto,FG injections,48,12,21,0,9,-9,-18.75,unestimated
+F62,nearby far full 16 peak drift 0.0 shared vs veto,FG injections,144,22,49,0,27,-27,-18.75,unestimated
+F63,nearby far full 16 peak drift -0.02 pooled vs discount,FG injections,144,73,73,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak drift -0.02 shared vs veto,FG injections,144,55,55,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak drift 0.02 pooled vs discount,FG injections,144,35,35,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak drift 0.02 shared vs veto,FG injections,144,6,6,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak distance 0.5 pooled vs discount,FG injections,96,65,65,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak distance 0.5 shared vs veto,FG injections,96,37,55,0,18,-18,-18.75,unestimated
+F63,nearby far full 16 peak distance 1 pooled vs discount,FG injections,96,12,12,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak distance 1 shared vs veto,FG injections,96,7,7,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak distance 2 pooled vs discount,FG injections,96,14,14,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak distance 2 shared vs veto,FG injections,96,11,11,0,0,0,0.0,unestimated
+F63,nearby far full 16 peak distance 8 pooled vs discount,FG injections,96,18,18,0,0,0,0.0,unestimated
+F62,nearby far full 16 peak distance 8 shared vs veto,FG injections,96,16,16,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated combined pooled vs discount,FG injections,432,150,150,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated distance 0 pooled vs discount,FG injections,48,10,10,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated drift 0.0 pooled vs discount,FG injections,144,39,39,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated combined shared vs veto,FG injections,432,71,71,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated distance 0 shared vs veto,FG injections,48,10,10,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated drift 0.0 shared vs veto,FG injections,144,7,7,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated drift -0.02 pooled vs discount,FG injections,144,71,71,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated drift -0.02 shared vs veto,FG injections,144,62,62,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated drift 0.02 pooled vs discount,FG injections,144,40,40,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated drift 0.02 shared vs veto,FG injections,144,2,2,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated distance 0.5 pooled vs discount,FG injections,96,87,87,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated distance 0.5 shared vs veto,FG injections,96,21,21,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated distance 1 pooled vs discount,FG injections,96,19,19,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated distance 1 shared vs veto,FG injections,96,14,14,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated distance 2 pooled vs discount,FG injections,96,15,15,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated distance 2 shared vs veto,FG injections,96,12,12,0,0,0,0.0,unestimated
+F63,nearby far full 16 translated distance 8 pooled vs discount,FG injections,96,19,19,0,0,0,0.0,unestimated
+F62,nearby far full 16 translated distance 8 shared vs veto,FG injections,96,14,14,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak combined pooled vs discount,FG injections,432,88,88,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak distance 0 pooled vs discount,FG injections,48,7,7,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak drift 0.0 pooled vs discount,FG injections,144,19,19,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak combined shared vs veto,FG injections,432,96,115,0,19,-19,-4.398,unestimated
+F62,nearby far centre 2 peak distance 0 shared vs veto,FG injections,48,12,21,0,9,-9,-18.75,unestimated
+F62,nearby far centre 2 peak drift 0.0 shared vs veto,FG injections,144,30,49,0,19,-19,-13.194,unestimated
+F63,nearby far centre 2 peak drift -0.02 pooled vs discount,FG injections,144,37,37,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak drift -0.02 shared vs veto,FG injections,144,34,34,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak drift 0.02 pooled vs discount,FG injections,144,32,32,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak drift 0.02 shared vs veto,FG injections,144,32,32,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak distance 0.5 pooled vs discount,FG injections,96,73,73,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak distance 0.5 shared vs veto,FG injections,96,77,87,0,10,-10,-10.417,unestimated
+F63,nearby far centre 2 peak distance 1 pooled vs discount,FG injections,96,0,0,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak distance 1 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak distance 2 pooled vs discount,FG injections,96,7,7,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak distance 2 shared vs veto,FG injections,96,7,7,0,0,0,0.0,unestimated
+F63,nearby far centre 2 peak distance 8 pooled vs discount,FG injections,96,1,1,0,0,0,0.0,unestimated
+F62,nearby far centre 2 peak distance 8 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated combined pooled vs discount,FG injections,432,101,101,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated distance 0 pooled vs discount,FG injections,48,1,1,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated drift 0.0 pooled vs discount,FG injections,144,35,35,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated combined shared vs veto,FG injections,432,88,88,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated distance 0 shared vs veto,FG injections,48,0,0,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated drift 0.0 shared vs veto,FG injections,144,32,32,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated drift -0.02 pooled vs discount,FG injections,144,33,33,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated drift -0.02 shared vs veto,FG injections,144,28,28,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated drift 0.02 pooled vs discount,FG injections,144,33,33,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated drift 0.02 shared vs veto,FG injections,144,28,28,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated distance 0.5 pooled vs discount,FG injections,96,96,96,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated distance 0.5 shared vs veto,FG injections,96,86,86,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated distance 1 pooled vs discount,FG injections,96,2,2,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated distance 1 shared vs veto,FG injections,96,2,2,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated distance 2 pooled vs discount,FG injections,96,0,0,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated distance 2 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby far centre 2 translated distance 8 pooled vs discount,FG injections,96,2,2,0,0,0,0.0,unestimated
+F62,nearby far centre 2 translated distance 8 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 peak combined pooled vs discount,FG injections,432,106,432,0,326,-326,-75.463,unestimated
+F63,nearby parallel full 16 peak distance 0 pooled vs discount,FG injections,48,5,48,0,43,-43,-89.583,unestimated
+F63,nearby parallel full 16 peak drift 0.0 pooled vs discount,FG injections,144,6,144,0,138,-138,-95.833,unestimated
+F62,nearby parallel full 16 peak combined shared vs veto,FG injections,432,71,96,0,25,-25,-5.787,unestimated
+F62,nearby parallel full 16 peak distance 0 shared vs veto,FG injections,48,11,21,0,10,-10,-20.833,unestimated
+F62,nearby parallel full 16 peak drift 0.0 shared vs veto,FG injections,144,23,48,0,25,-25,-17.361,unestimated
+F63,nearby parallel full 16 peak drift -0.02 pooled vs discount,FG injections,144,64,144,0,80,-80,-55.556,unestimated
+F62,nearby parallel full 16 peak drift -0.02 shared vs veto,FG injections,144,48,48,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 peak drift 0.02 pooled vs discount,FG injections,144,36,144,0,108,-108,-75.0,unestimated
+F62,nearby parallel full 16 peak drift 0.02 shared vs veto,FG injections,144,0,0,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 peak distance 0.5 pooled vs discount,FG injections,96,56,96,0,40,-40,-41.667,unestimated
+F62,nearby parallel full 16 peak distance 0.5 shared vs veto,FG injections,96,27,42,0,15,-15,-15.625,unestimated
+F63,nearby parallel full 16 peak distance 1 pooled vs discount,FG injections,96,13,96,0,83,-83,-86.458,unestimated
+F62,nearby parallel full 16 peak distance 1 shared vs veto,FG injections,96,7,7,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 peak distance 2 pooled vs discount,FG injections,96,13,96,0,83,-83,-86.458,unestimated
+F62,nearby parallel full 16 peak distance 2 shared vs veto,FG injections,96,11,11,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 peak distance 8 pooled vs discount,FG injections,96,19,96,0,77,-77,-80.208,unestimated
+F62,nearby parallel full 16 peak distance 8 shared vs veto,FG injections,96,15,15,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated combined pooled vs discount,FG injections,432,143,432,0,289,-289,-66.898,unestimated
+F63,nearby parallel full 16 translated distance 0 pooled vs discount,FG injections,48,11,48,0,37,-37,-77.083,unestimated
+F63,nearby parallel full 16 translated drift 0.0 pooled vs discount,FG injections,144,35,144,0,109,-109,-75.694,unestimated
+F62,nearby parallel full 16 translated combined shared vs veto,FG injections,432,69,69,0,0,0,0.0,unestimated
+F62,nearby parallel full 16 translated distance 0 shared vs veto,FG injections,48,10,10,0,0,0,0.0,unestimated
+F62,nearby parallel full 16 translated drift 0.0 shared vs veto,FG injections,144,4,4,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated drift -0.02 pooled vs discount,FG injections,144,70,144,0,74,-74,-51.389,unestimated
+F62,nearby parallel full 16 translated drift -0.02 shared vs veto,FG injections,144,63,63,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated drift 0.02 pooled vs discount,FG injections,144,38,144,0,106,-106,-73.611,unestimated
+F62,nearby parallel full 16 translated drift 0.02 shared vs veto,FG injections,144,2,2,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated distance 0.5 pooled vs discount,FG injections,96,80,96,0,16,-16,-16.667,unestimated
+F62,nearby parallel full 16 translated distance 0.5 shared vs veto,FG injections,96,17,17,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated distance 1 pooled vs discount,FG injections,96,17,96,0,79,-79,-82.292,unestimated
+F62,nearby parallel full 16 translated distance 1 shared vs veto,FG injections,96,14,14,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated distance 2 pooled vs discount,FG injections,96,15,96,0,81,-81,-84.375,unestimated
+F62,nearby parallel full 16 translated distance 2 shared vs veto,FG injections,96,12,12,0,0,0,0.0,unestimated
+F63,nearby parallel full 16 translated distance 8 pooled vs discount,FG injections,96,20,96,0,76,-76,-79.167,unestimated
+F62,nearby parallel full 16 translated distance 8 shared vs veto,FG injections,96,16,16,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 peak combined pooled vs discount,FG injections,432,83,432,0,349,-349,-80.787,unestimated
+F63,nearby parallel centre 2 peak distance 0 pooled vs discount,FG injections,48,5,48,0,43,-43,-89.583,unestimated
+F63,nearby parallel centre 2 peak drift 0.0 pooled vs discount,FG injections,144,19,144,0,125,-125,-86.806,unestimated
+F62,nearby parallel centre 2 peak combined shared vs veto,FG injections,432,81,97,0,16,-16,-3.704,unestimated
+F62,nearby parallel centre 2 peak distance 0 shared vs veto,FG injections,48,10,19,0,9,-9,-18.75,unestimated
+F62,nearby parallel centre 2 peak drift 0.0 shared vs veto,FG injections,144,27,43,0,16,-16,-11.111,unestimated
+F63,nearby parallel centre 2 peak drift -0.02 pooled vs discount,FG injections,144,32,144,0,112,-112,-77.778,unestimated
+F62,nearby parallel centre 2 peak drift -0.02 shared vs veto,FG injections,144,27,27,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 peak drift 0.02 pooled vs discount,FG injections,144,32,144,0,112,-112,-77.778,unestimated
+F62,nearby parallel centre 2 peak drift 0.02 shared vs veto,FG injections,144,27,27,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 peak distance 0.5 pooled vs discount,FG injections,96,75,96,0,21,-21,-21.875,unestimated
+F62,nearby parallel centre 2 peak distance 0.5 shared vs veto,FG injections,96,70,77,0,7,-7,-7.292,unestimated
+F63,nearby parallel centre 2 peak distance 1 pooled vs discount,FG injections,96,2,96,0,94,-94,-97.917,unestimated
+F62,nearby parallel centre 2 peak distance 1 shared vs veto,FG injections,96,1,1,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 peak distance 2 pooled vs discount,FG injections,96,0,96,0,96,-96,-100.0,unestimated
+F62,nearby parallel centre 2 peak distance 2 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 peak distance 8 pooled vs discount,FG injections,96,1,96,0,95,-95,-98.958,unestimated
+F62,nearby parallel centre 2 peak distance 8 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated combined pooled vs discount,FG injections,432,97,432,0,335,-335,-77.546,unestimated
+F63,nearby parallel centre 2 translated distance 0 pooled vs discount,FG injections,48,1,48,0,47,-47,-97.917,unestimated
+F63,nearby parallel centre 2 translated drift 0.0 pooled vs discount,FG injections,144,33,144,0,111,-111,-77.083,unestimated
+F62,nearby parallel centre 2 translated combined shared vs veto,FG injections,432,51,51,0,0,0,0.0,unestimated
+F62,nearby parallel centre 2 translated distance 0 shared vs veto,FG injections,48,1,1,0,0,0,0.0,unestimated
+F62,nearby parallel centre 2 translated drift 0.0 shared vs veto,FG injections,144,17,17,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated drift -0.02 pooled vs discount,FG injections,144,32,144,0,112,-112,-77.778,unestimated
+F62,nearby parallel centre 2 translated drift -0.02 shared vs veto,FG injections,144,19,19,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated drift 0.02 pooled vs discount,FG injections,144,32,144,0,112,-112,-77.778,unestimated
+F62,nearby parallel centre 2 translated drift 0.02 shared vs veto,FG injections,144,15,15,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated distance 0.5 pooled vs discount,FG injections,96,91,96,0,5,-5,-5.208,unestimated
+F62,nearby parallel centre 2 translated distance 0.5 shared vs veto,FG injections,96,49,49,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated distance 1 pooled vs discount,FG injections,96,1,96,0,95,-95,-98.958,unestimated
+F62,nearby parallel centre 2 translated distance 1 shared vs veto,FG injections,96,1,1,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated distance 2 pooled vs discount,FG injections,96,0,96,0,96,-96,-100.0,unestimated
+F62,nearby parallel centre 2 translated distance 2 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,nearby parallel centre 2 translated distance 8 pooled vs discount,FG injections,96,4,96,0,92,-92,-95.833,unestimated
+F62,nearby parallel centre 2 translated distance 8 shared vs veto,FG injections,96,0,0,0,0,0,0.0,unestimated
+F63,mixture all full 16 crossing combined pooled vs discount,FG injections,1400,1093,1093,0,0,0,0.0,unestimated
+F63,mixture all full 16 crossing ratio 4 pooled vs discount,FG injections,280,218,218,0,0,0,0.0,unestimated
+F63,mixture all centre 2 crossing combined pooled vs discount,FG injections,200,200,200,0,0,0,0.0,unestimated
+F63,mixture all centre 2 crossing ratio 4 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all centre 4 crossing combined pooled vs discount,FG injections,200,168,168,0,0,0,0.0,unestimated
+F63,mixture all centre 4 crossing ratio 4 pooled vs discount,FG injections,40,33,33,0,0,0,0.0,unestimated
+F63,mixture all start 2 crossing combined pooled vs discount,FG injections,200,200,200,0,0,0,0.0,unestimated
+F63,mixture all start 2 crossing ratio 4 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all start 4 crossing combined pooled vs discount,FG injections,200,184,184,0,0,0,0.0,unestimated
+F63,mixture all start 4 crossing ratio 4 pooled vs discount,FG injections,40,38,38,0,0,0,0.0,unestimated
+F63,mixture all full 16 crossing ratio 8 pooled vs discount,FG injections,280,216,216,0,0,0,0.0,unestimated
+F63,mixture all centre 2 crossing ratio 8 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all centre 4 crossing ratio 8 pooled vs discount,FG injections,40,33,33,0,0,0,0.0,unestimated
+F63,mixture all start 2 crossing ratio 8 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all start 4 crossing ratio 8 pooled vs discount,FG injections,40,36,36,0,0,0,0.0,unestimated
+F63,mixture all full 16 crossing ratio 16 pooled vs discount,FG injections,280,220,220,0,0,0,0.0,unestimated
+F63,mixture all centre 2 crossing ratio 16 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all centre 4 crossing ratio 16 pooled vs discount,FG injections,40,36,36,0,0,0,0.0,unestimated
+F63,mixture all start 2 crossing ratio 16 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all start 4 crossing ratio 16 pooled vs discount,FG injections,40,37,37,0,0,0,0.0,unestimated
+F63,mixture all full 16 crossing ratio 32 pooled vs discount,FG injections,280,221,221,0,0,0,0.0,unestimated
+F63,mixture all centre 2 crossing ratio 32 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all centre 4 crossing ratio 32 pooled vs discount,FG injections,40,33,33,0,0,0,0.0,unestimated
+F63,mixture all start 2 crossing ratio 32 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all start 4 crossing ratio 32 pooled vs discount,FG injections,40,37,37,0,0,0,0.0,unestimated
+F63,mixture all full 16 crossing ratio 64 pooled vs discount,FG injections,280,218,218,0,0,0,0.0,unestimated
+F63,mixture all centre 2 crossing ratio 64 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all centre 4 crossing ratio 64 pooled vs discount,FG injections,40,33,33,0,0,0,0.0,unestimated
+F63,mixture all start 2 crossing ratio 64 pooled vs discount,FG injections,40,40,40,0,0,0,0.0,unestimated
+F63,mixture all start 4 crossing ratio 64 pooled vs discount,FG injections,40,36,36,0,0,0,0.0,unestimated
+F64,"frozen stationary pair recovery, pair vs hold",TW triples,256,92,89,29,26,3,1.172,unestimated
+F64,"frozen stationary triple_hit recovery, pair vs hold",TW triples,256,100,107,27,34,-7,-2.734,unestimated
+F64,"frozen stationary pair recovery, pair vs predict",TW triples,256,92,88,29,25,4,1.562,unestimated
+F64,"frozen stationary triple_hit recovery, pair vs predict",TW triples,256,100,106,28,34,-6,-2.344,unestimated
+F64,"frozen stationary pair recovery, hold vs predict",TW triples,256,89,88,7,6,1,0.391,unestimated
+F64,"frozen stationary triple_hit recovery, hold vs predict",TW triples,256,107,106,7,6,1,0.391,unestimated
+F64,"frozen moving pair recovery, pair vs hold",TW triples,256,126,139,15,28,-13,-5.078,unestimated
+F64,"frozen moving triple_hit recovery, pair vs hold",TW triples,256,129,241,4,116,-112,-43.75,unestimated
+F64,"frozen moving pair recovery, pair vs predict",TW triples,256,126,88,58,20,38,14.844,unestimated
+F64,"frozen moving triple_hit recovery, pair vs predict",TW triples,256,129,98,55,24,31,12.109,unestimated
+F64,"frozen moving pair recovery, hold vs predict",TW triples,256,139,88,69,18,51,19.922,unestimated
+F64,"frozen moving triple_hit recovery, hold vs predict",TW triples,256,241,98,148,5,143,55.859,unestimated
+F64,"frozen reverse pair recovery, pair vs hold",TW triples,256,126,127,19,20,-1,-0.391,unestimated
+F64,"frozen reverse triple_hit recovery, pair vs hold",TW triples,256,245,232,16,3,13,5.078,unestimated
+F64,"frozen reverse pair recovery, pair vs predict",TW triples,256,126,181,10,65,-55,-21.484,unestimated
+F64,"frozen reverse triple_hit recovery, pair vs predict",TW triples,256,245,247,2,4,-2,-0.781,unestimated
+F64,"frozen reverse pair recovery, hold vs predict",TW triples,256,127,181,14,68,-54,-21.094,unestimated
+F64,"frozen reverse triple_hit recovery, hold vs predict",TW triples,256,232,247,1,16,-15,-5.859,unestimated
+F64,"frozen missing pair recovery, pair vs hold",TW triples,256,126,130,12,16,-4,-1.562,unestimated
+F64,"frozen missing pair recovery, pair vs predict",TW triples,256,126,144,15,33,-18,-7.031,unestimated
+F64,"frozen missing pair recovery, hold vs predict",TW triples,256,130,144,21,35,-14,-5.469,unestimated
+F64,"frozen slip pair recovery, pair vs hold",TW triples,256,126,134,17,25,-8,-3.125,unestimated
+F64,"frozen slip triple_hit recovery, pair vs hold",TW triples,256,128,238,6,116,-110,-42.969,unestimated
+F64,"frozen slip pair recovery, pair vs predict",TW triples,256,126,92,54,20,34,13.281,unestimated
+F64,"frozen slip triple_hit recovery, pair vs predict",TW triples,256,128,107,48,27,21,8.203,unestimated
+F64,"frozen slip pair recovery, hold vs predict",TW triples,256,134,92,62,20,42,16.406,unestimated
+F64,"frozen slip triple_hit recovery, hold vs predict",TW triples,256,238,107,136,5,131,51.172,unestimated
+F64,"equal stationary pair recovery, pair vs hold",TW triples,256,92,89,29,26,3,1.172,unestimated
+F64,"equal stationary triple_hit recovery, pair vs hold",TW triples,256,101,101,28,28,0,0.0,unestimated
+F64,"equal stationary pair recovery, pair vs predict",TW triples,256,92,88,29,25,4,1.562,unestimated
+F64,"equal stationary triple_hit recovery, pair vs predict",TW triples,256,101,108,27,34,-7,-2.734,unestimated
+F64,"equal stationary pair recovery, hold vs predict",TW triples,256,89,88,7,6,1,0.391,unestimated
+F64,"equal stationary triple_hit recovery, hold vs predict",TW triples,256,101,108,7,14,-7,-2.734,unestimated
+F64,"equal moving pair recovery, pair vs hold",TW triples,256,126,139,15,28,-13,-5.078,unestimated
+F64,"equal moving triple_hit recovery, pair vs hold",TW triples,256,131,239,4,112,-108,-42.188,unestimated
+F64,"equal moving pair recovery, pair vs predict",TW triples,256,126,88,58,20,38,14.844,unestimated
+F64,"equal moving triple_hit recovery, pair vs predict",TW triples,256,131,102,55,26,29,11.328,unestimated
+F64,"equal moving pair recovery, hold vs predict",TW triples,256,139,88,69,18,51,19.922,unestimated
+F64,"equal moving triple_hit recovery, hold vs predict",TW triples,256,239,102,143,6,137,53.516,unestimated
+F64,"equal reverse pair recovery, pair vs hold",TW triples,256,126,127,19,20,-1,-0.391,unestimated
+F64,"equal reverse triple_hit recovery, pair vs hold",TW triples,256,246,227,22,3,19,7.422,unestimated
+F64,"equal reverse pair recovery, pair vs predict",TW triples,256,126,181,10,65,-55,-21.484,unestimated
+F64,"equal reverse triple_hit recovery, pair vs predict",TW triples,256,246,247,3,4,-1,-0.391,unestimated
+F64,"equal reverse pair recovery, hold vs predict",TW triples,256,127,181,14,68,-54,-21.094,unestimated
+F64,"equal reverse triple_hit recovery, hold vs predict",TW triples,256,227,247,1,21,-20,-7.812,unestimated
+F64,"equal missing pair recovery, pair vs hold",TW triples,256,126,130,12,16,-4,-1.562,unestimated
+F64,"equal missing pair recovery, pair vs predict",TW triples,256,126,144,15,33,-18,-7.031,unestimated
+F64,"equal missing pair recovery, hold vs predict",TW triples,256,130,144,21,35,-14,-5.469,unestimated
+F64,"equal slip pair recovery, pair vs hold",TW triples,256,126,134,17,25,-8,-3.125,unestimated
+F64,"equal slip triple_hit recovery, pair vs hold",TW triples,256,130,233,6,109,-103,-40.234,unestimated
+F64,"equal slip pair recovery, pair vs predict",TW triples,256,126,92,54,20,34,13.281,unestimated
+F64,"equal slip triple_hit recovery, pair vs predict",TW triples,256,130,111,48,29,19,7.422,unestimated
+F64,"equal slip pair recovery, hold vs predict",TW triples,256,134,92,62,20,42,16.406,unestimated
+F64,"equal slip triple_hit recovery, hold vs predict",TW triples,256,233,111,130,8,122,47.656,unestimated
+F65,"stationary pair recovery, pair vs always",TW triples,256,78,86,19,27,-8,-3.125,unestimated
+F65,"stationary triple_hit recovery, pair vs always",TW triples,256,96,95,25,24,1,0.391,unestimated
+F65,"stationary pair recovery, pair vs power",TW triples,256,78,86,19,27,-8,-3.125,unestimated
+F65,"stationary triple_hit recovery, pair vs power",TW triples,256,96,95,25,24,1,0.391,unestimated
+F65,"stationary pair recovery, always vs power",TW triples,256,86,86,0,0,0,0.0,unestimated
+F65,"stationary triple_hit recovery, always vs power",TW triples,256,95,95,0,0,0,0.0,unestimated
+F65,"stationary pair recovery, pair vs improvement",TW triples,256,78,77,8,7,1,0.391,unestimated
+F65,"stationary triple_hit recovery, pair vs improvement",TW triples,256,96,90,12,6,6,2.344,unestimated
+F65,"stationary pair recovery, always vs improvement",TW triples,256,86,77,20,11,9,3.516,unestimated
+F65,"stationary triple_hit recovery, always vs improvement",TW triples,256,95,90,18,13,5,1.953,unestimated
+F65,"moving pair recovery, pair vs always",TW triples,256,128,106,49,27,22,8.594,unestimated
+F65,"moving triple_hit recovery, pair vs always",TW triples,256,136,116,47,27,20,7.812,unestimated
+F65,"moving pair recovery, pair vs power",TW triples,256,128,109,46,27,19,7.422,unestimated
+F65,"moving triple_hit recovery, pair vs power",TW triples,256,136,116,47,27,20,7.812,unestimated
+F65,"moving pair recovery, always vs power",TW triples,256,106,109,0,3,-3,-1.172,unestimated
+F65,"moving triple_hit recovery, always vs power",TW triples,256,116,116,0,0,0,0.0,unestimated
+F65,"moving pair recovery, pair vs improvement",TW triples,256,128,96,38,6,32,12.5,unestimated
+F65,"moving triple_hit recovery, pair vs improvement",TW triples,256,136,106,36,6,30,11.719,unestimated
+F65,"moving pair recovery, always vs improvement",TW triples,256,106,96,21,11,10,3.906,unestimated
+F65,"moving triple_hit recovery, always vs improvement",TW triples,256,116,106,21,11,10,3.906,unestimated
+F65,"reverse pair recovery, pair vs always",TW triples,256,128,173,17,62,-45,-17.578,unestimated
+F65,"reverse triple_hit recovery, pair vs always",TW triples,256,249,244,7,2,5,1.953,unestimated
+F65,"reverse pair recovery, pair vs power",TW triples,256,128,156,3,31,-28,-10.938,unestimated
+F65,"reverse triple_hit recovery, pair vs power",TW triples,256,249,244,7,2,5,1.953,unestimated
+F65,"reverse pair recovery, always vs power",TW triples,256,173,156,31,14,17,6.641,unestimated
+F65,"reverse triple_hit recovery, always vs power",TW triples,256,244,244,0,0,0,0.0,unestimated
+F65,"reverse pair recovery, pair vs improvement",TW triples,256,128,151,3,26,-23,-8.984,unestimated
+F65,"reverse triple_hit recovery, pair vs improvement",TW triples,256,249,246,4,1,3,1.172,unestimated
+F65,"reverse pair recovery, always vs improvement",TW triples,256,173,151,36,14,22,8.594,unestimated
+F65,"reverse triple_hit recovery, always vs improvement",TW triples,256,244,246,1,3,-2,-0.781,unestimated
+F65,"missing pair recovery, pair vs always",TW triples,256,128,137,24,33,-9,-3.516,unestimated
+F65,"missing pair recovery, pair vs power",TW triples,256,128,127,3,2,1,0.391,unestimated
+F65,"missing pair recovery, always vs power",TW triples,256,137,127,31,21,10,3.906,unestimated
+F65,"missing pair recovery, pair vs improvement",TW triples,256,128,128,3,3,0,0.0,unestimated
+F65,"missing pair recovery, always vs improvement",TW triples,256,137,128,30,21,9,3.516,unestimated
+F65,"slip pair recovery, pair vs always",TW triples,256,128,84,61,17,44,17.188,unestimated
+F65,"slip triple_hit recovery, pair vs always",TW triples,256,142,96,63,17,46,17.969,unestimated
+F65,"slip pair recovery, pair vs power",TW triples,256,128,87,58,17,41,16.016,unestimated
+F65,"slip triple_hit recovery, pair vs power",TW triples,256,142,96,63,17,46,17.969,unestimated
+F65,"slip pair recovery, always vs power",TW triples,256,84,87,0,3,-3,-1.172,unestimated
+F65,"slip triple_hit recovery, always vs power",TW triples,256,96,96,0,0,0,0.0,unestimated
+F65,"slip pair recovery, pair vs improvement",TW triples,256,128,87,42,1,41,16.016,unestimated
+F65,"slip triple_hit recovery, pair vs improvement",TW triples,256,142,99,44,1,43,16.797,unestimated
+F65,"slip pair recovery, always vs improvement",TW triples,256,84,87,16,19,-3,-1.172,unestimated
+F65,"slip triple_hit recovery, always vs improvement",TW triples,256,96,99,16,19,-3,-1.172,unestimated
+F65,"independent pair recovery, pair vs always",TW triples,256,128,147,25,44,-19,-7.422,unestimated
+F65,"independent triple_hit recovery, pair vs always",TW triples,256,251,242,9,0,9,3.516,unestimated
+F65,"independent pair recovery, pair vs power",TW triples,256,128,134,15,21,-6,-2.344,unestimated
+F65,"independent triple_hit recovery, pair vs power",TW triples,256,251,242,9,0,9,3.516,unestimated
+F65,"independent pair recovery, always vs power",TW triples,256,147,134,23,10,13,5.078,unestimated
+F65,"independent triple_hit recovery, always vs power",TW triples,256,242,242,0,0,0,0.0,unestimated
+F65,"independent pair recovery, pair vs improvement",TW triples,256,128,134,15,21,-6,-2.344,unestimated
+F65,"independent triple_hit recovery, pair vs improvement",TW triples,256,251,242,9,0,9,3.516,unestimated
+F65,"independent pair recovery, always vs improvement",TW triples,256,147,134,23,10,13,5.078,unestimated
+F65,"independent triple_hit recovery, always vs improvement",TW triples,256,242,242,0,0,0,0.0,unestimated
+F66,crossing full 16 all bins pooled vs discount,FG injections,1400,1093,1093,0,0,0,0.0,unestimated
+F66,crossing full 16 all bins pooled vs narrow,FG injections,1400,1093,1093,0,0,0,0.0,unestimated
+F66,crossing full 16 all bins discount vs narrow,FG injections,1400,1093,1093,0,0,0,0.0,unestimated
+F66,crossing centre 2 all bins pooled vs discount,FG injections,200,200,200,0,0,0,0.0,unestimated
+F66,crossing centre 2 all bins pooled vs narrow,FG injections,200,200,200,0,0,0,0.0,unestimated
+F66,crossing centre 2 all bins discount vs narrow,FG injections,200,200,200,0,0,0,0.0,unestimated
+F66,crossing centre 4 all bins pooled vs discount,FG injections,200,168,168,0,0,0,0.0,unestimated
+F66,crossing centre 4 all bins pooled vs narrow,FG injections,200,168,168,0,0,0,0.0,unestimated
+F66,crossing centre 4 all bins discount vs narrow,FG injections,200,168,168,0,0,0,0.0,unestimated
+F66,crossing start 2 all bins pooled vs discount,FG injections,200,200,200,0,0,0,0.0,unestimated
+F66,crossing start 2 all bins pooled vs narrow,FG injections,200,200,200,0,0,0,0.0,unestimated
+F66,crossing start 2 all bins discount vs narrow,FG injections,200,200,200,0,0,0,0.0,unestimated
+F66,crossing start 4 all bins pooled vs discount,FG injections,200,184,184,0,0,0,0.0,unestimated
+F66,crossing start 4 all bins pooled vs narrow,FG injections,200,184,184,0,0,0,0.0,unestimated
+F66,crossing start 4 all bins discount vs narrow,FG injections,200,184,184,0,0,0,0.0,unestimated
+F66,steady full 16 3 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady full 16 3 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady full 16 3 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady full 16 all bins pooled vs discount,FG injections,448,311,392,0,81,-81,-18.08,unestimated
+F66,steady full 16 all bins pooled vs narrow,FG injections,448,311,311,0,0,0,0.0,unestimated
+F66,steady full 16 all bins discount vs narrow,FG injections,448,392,311,81,0,81,18.08,unestimated
+F66,steady full 16 5 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady full 16 5 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady full 16 5 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady full 16 6 bins pooled vs discount,FG injections,64,43,64,0,21,-21,-32.812,unestimated
+F66,steady full 16 6 bins pooled vs narrow,FG injections,64,43,43,0,0,0,0.0,unestimated
+F66,steady full 16 6 bins discount vs narrow,FG injections,64,64,43,21,0,21,32.812,unestimated
+F66,steady full 16 8 bins pooled vs discount,FG injections,64,33,64,0,31,-31,-48.438,unestimated
+F66,steady full 16 8 bins pooled vs narrow,FG injections,64,33,33,0,0,0,0.0,unestimated
+F66,steady full 16 8 bins discount vs narrow,FG injections,64,64,33,31,0,31,48.438,unestimated
+F66,steady full 16 12 bins pooled vs discount,FG injections,64,35,64,0,29,-29,-45.312,unestimated
+F66,steady full 16 12 bins pooled vs narrow,FG injections,64,35,35,0,0,0,0.0,unestimated
+F66,steady full 16 12 bins discount vs narrow,FG injections,64,64,35,29,0,29,45.312,unestimated
+F66,steady full 16 13 bins pooled vs discount,FG injections,64,31,31,0,0,0,0.0,unestimated
+F66,steady full 16 13 bins pooled vs narrow,FG injections,64,31,31,0,0,0,0.0,unestimated
+F66,steady full 16 13 bins discount vs narrow,FG injections,64,31,31,0,0,0,0.0,unestimated
+F66,steady full 16 16 bins pooled vs discount,FG injections,64,41,41,0,0,0,0.0,unestimated
+F66,steady full 16 16 bins pooled vs narrow,FG injections,64,41,41,0,0,0,0.0,unestimated
+F66,steady full 16 16 bins discount vs narrow,FG injections,64,41,41,0,0,0,0.0,unestimated
+F66,steady centre 2 3 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady centre 2 3 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady centre 2 3 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady centre 2 all bins pooled vs discount,FG injections,448,229,323,0,94,-94,-20.982,unestimated
+F66,steady centre 2 all bins pooled vs narrow,FG injections,448,229,229,0,0,0,0.0,unestimated
+F66,steady centre 2 all bins discount vs narrow,FG injections,448,323,229,94,0,94,20.982,unestimated
+F66,steady centre 2 5 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady centre 2 5 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady centre 2 5 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,steady centre 2 6 bins pooled vs discount,FG injections,64,22,64,0,42,-42,-65.625,unestimated
+F66,steady centre 2 6 bins pooled vs narrow,FG injections,64,22,22,0,0,0,0.0,unestimated
+F66,steady centre 2 6 bins discount vs narrow,FG injections,64,64,22,42,0,42,65.625,unestimated
+F66,steady centre 2 8 bins pooled vs discount,FG injections,64,14,64,0,50,-50,-78.125,unestimated
+F66,steady centre 2 8 bins pooled vs narrow,FG injections,64,14,14,0,0,0,0.0,unestimated
+F66,steady centre 2 8 bins discount vs narrow,FG injections,64,64,14,50,0,50,78.125,unestimated
+F66,steady centre 2 12 bins pooled vs discount,FG injections,64,24,26,0,2,-2,-3.125,unestimated
+F66,steady centre 2 12 bins pooled vs narrow,FG injections,64,24,24,0,0,0,0.0,unestimated
+F66,steady centre 2 12 bins discount vs narrow,FG injections,64,26,24,2,0,2,3.125,unestimated
+F66,steady centre 2 13 bins pooled vs discount,FG injections,64,20,20,0,0,0,0.0,unestimated
+F66,steady centre 2 13 bins pooled vs narrow,FG injections,64,20,20,0,0,0,0.0,unestimated
+F66,steady centre 2 13 bins discount vs narrow,FG injections,64,20,20,0,0,0,0.0,unestimated
+F66,steady centre 2 16 bins pooled vs discount,FG injections,64,21,21,0,0,0,0.0,unestimated
+F66,steady centre 2 16 bins pooled vs narrow,FG injections,64,21,21,0,0,0,0.0,unestimated
+F66,steady centre 2 16 bins discount vs narrow,FG injections,64,21,21,0,0,0,0.0,unestimated
+F66,gap full 16 3 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap full 16 3 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap full 16 3 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap full 16 all bins pooled vs discount,FG injections,448,347,408,0,61,-61,-13.616,unestimated
+F66,gap full 16 all bins pooled vs narrow,FG injections,448,347,347,0,0,0,0.0,unestimated
+F66,gap full 16 all bins discount vs narrow,FG injections,448,408,347,61,0,61,13.616,unestimated
+F66,gap full 16 5 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap full 16 5 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap full 16 5 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap full 16 6 bins pooled vs discount,FG injections,64,45,64,0,19,-19,-29.688,unestimated
+F66,gap full 16 6 bins pooled vs narrow,FG injections,64,45,45,0,0,0,0.0,unestimated
+F66,gap full 16 6 bins discount vs narrow,FG injections,64,64,45,19,0,19,29.688,unestimated
+F66,gap full 16 8 bins pooled vs discount,FG injections,64,41,64,0,23,-23,-35.938,unestimated
+F66,gap full 16 8 bins pooled vs narrow,FG injections,64,41,41,0,0,0,0.0,unestimated
+F66,gap full 16 8 bins discount vs narrow,FG injections,64,64,41,23,0,23,35.938,unestimated
+F66,gap full 16 12 bins pooled vs discount,FG injections,64,44,63,0,19,-19,-29.688,unestimated
+F66,gap full 16 12 bins pooled vs narrow,FG injections,64,44,44,0,0,0,0.0,unestimated
+F66,gap full 16 12 bins discount vs narrow,FG injections,64,63,44,19,0,19,29.688,unestimated
+F66,gap full 16 13 bins pooled vs discount,FG injections,64,46,46,0,0,0,0.0,unestimated
+F66,gap full 16 13 bins pooled vs narrow,FG injections,64,46,46,0,0,0,0.0,unestimated
+F66,gap full 16 13 bins discount vs narrow,FG injections,64,46,46,0,0,0,0.0,unestimated
+F66,gap full 16 16 bins pooled vs discount,FG injections,64,43,43,0,0,0,0.0,unestimated
+F66,gap full 16 16 bins pooled vs narrow,FG injections,64,43,43,0,0,0,0.0,unestimated
+F66,gap full 16 16 bins discount vs narrow,FG injections,64,43,43,0,0,0,0.0,unestimated
+F66,gap centre 2 3 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 3 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 3 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 all bins pooled vs discount,FG injections,448,448,448,0,0,0,0.0,unestimated
+F66,gap centre 2 all bins pooled vs narrow,FG injections,448,448,448,0,0,0,0.0,unestimated
+F66,gap centre 2 all bins discount vs narrow,FG injections,448,448,448,0,0,0,0.0,unestimated
+F66,gap centre 2 5 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 5 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 5 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 6 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 6 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 6 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 8 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 8 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 8 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 12 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 12 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 12 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 13 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 13 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 13 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 16 bins pooled vs discount,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 16 bins pooled vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F66,gap centre 2 16 bins discount vs narrow,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,mixture all full 16 combined original vs anchor fixed,FG injections,1400,1093,1093,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 4 original vs anchor fixed,FG injections,280,218,218,0,0,0,0.0,unestimated
+F67,mixture all full 16 combined original vs anchor refit,FG injections,1400,1093,1093,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 4 original vs anchor refit,FG injections,280,218,218,0,0,0,0.0,unestimated
+F67,mixture all centre 2 combined original vs anchor fixed,FG injections,200,200,200,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 4 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 2 combined original vs anchor refit,FG injections,200,200,200,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 4 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 4 combined original vs anchor fixed,FG injections,200,168,168,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 4 original vs anchor fixed,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all centre 4 combined original vs anchor refit,FG injections,200,168,168,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 4 original vs anchor refit,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all start 2 combined original vs anchor fixed,FG injections,200,200,200,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 4 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 2 combined original vs anchor refit,FG injections,200,200,200,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 4 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 4 combined original vs anchor fixed,FG injections,200,184,184,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 4 original vs anchor fixed,FG injections,40,38,38,0,0,0,0.0,unestimated
+F67,mixture all start 4 combined original vs anchor refit,FG injections,200,184,184,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 4 original vs anchor refit,FG injections,40,38,38,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 8 original vs anchor fixed,FG injections,280,216,216,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 8 original vs anchor refit,FG injections,280,216,216,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 8 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 8 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 8 original vs anchor fixed,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 8 original vs anchor refit,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 8 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 8 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 8 original vs anchor fixed,FG injections,40,36,36,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 8 original vs anchor refit,FG injections,40,36,36,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 16 original vs anchor fixed,FG injections,280,220,220,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 16 original vs anchor refit,FG injections,280,220,220,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 16 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 16 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 16 original vs anchor fixed,FG injections,40,36,36,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 16 original vs anchor refit,FG injections,40,36,36,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 16 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 16 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 16 original vs anchor fixed,FG injections,40,37,37,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 16 original vs anchor refit,FG injections,40,37,37,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 32 original vs anchor fixed,FG injections,280,221,221,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 32 original vs anchor refit,FG injections,280,221,221,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 32 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 32 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 32 original vs anchor fixed,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 32 original vs anchor refit,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 32 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 32 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 32 original vs anchor fixed,FG injections,40,37,37,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 32 original vs anchor refit,FG injections,40,37,37,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 64 original vs anchor fixed,FG injections,280,218,218,0,0,0,0.0,unestimated
+F67,mixture all full 16 ratio 64 original vs anchor refit,FG injections,280,218,218,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 64 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 2 ratio 64 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 64 original vs anchor fixed,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all centre 4 ratio 64 original vs anchor refit,FG injections,40,33,33,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 64 original vs anchor fixed,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 2 ratio 64 original vs anchor refit,FG injections,40,40,40,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 64 original vs anchor fixed,FG injections,40,36,36,0,0,0,0.0,unestimated
+F67,mixture all start 4 ratio 64 original vs anchor refit,FG injections,40,36,36,0,0,0,0.0,unestimated
+F67,spacing steady full 16 combined original vs anchor fixed,FG injections,448,311,311,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 3 original vs anchor fixed,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady full 16 combined original vs anchor refit,FG injections,448,311,311,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 3 original vs anchor refit,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 5 original vs anchor fixed,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 5 original vs anchor refit,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 6 original vs anchor fixed,FG injections,64,43,43,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 6 original vs anchor refit,FG injections,64,43,43,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 8 original vs anchor fixed,FG injections,64,33,33,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 8 original vs anchor refit,FG injections,64,33,33,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 12 original vs anchor fixed,FG injections,64,35,35,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 12 original vs anchor refit,FG injections,64,35,35,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 13 original vs anchor fixed,FG injections,64,31,31,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 13 original vs anchor refit,FG injections,64,31,31,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 16 original vs anchor fixed,FG injections,64,41,41,0,0,0,0.0,unestimated
+F67,spacing steady full 16 distance 16 original vs anchor refit,FG injections,64,41,41,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 combined original vs anchor fixed,FG injections,448,229,223,6,0,6,1.339,unestimated
+F67,spacing steady centre 2 distance 3 original vs anchor fixed,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 combined original vs anchor refit,FG injections,448,229,223,6,0,6,1.339,unestimated
+F67,spacing steady centre 2 distance 3 original vs anchor refit,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 distance 5 original vs anchor fixed,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 distance 5 original vs anchor refit,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 distance 6 original vs anchor fixed,FG injections,64,22,21,1,0,1,1.562,unestimated
+F67,spacing steady centre 2 distance 6 original vs anchor refit,FG injections,64,22,21,1,0,1,1.562,unestimated
+F67,spacing steady centre 2 distance 8 original vs anchor fixed,FG injections,64,14,12,2,0,2,3.125,unestimated
+F67,spacing steady centre 2 distance 8 original vs anchor refit,FG injections,64,14,12,2,0,2,3.125,unestimated
+F67,spacing steady centre 2 distance 12 original vs anchor fixed,FG injections,64,24,24,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 distance 12 original vs anchor refit,FG injections,64,24,24,0,0,0,0.0,unestimated
+F67,spacing steady centre 2 distance 13 original vs anchor fixed,FG injections,64,20,19,1,0,1,1.562,unestimated
+F67,spacing steady centre 2 distance 13 original vs anchor refit,FG injections,64,20,19,1,0,1,1.562,unestimated
+F67,spacing steady centre 2 distance 16 original vs anchor fixed,FG injections,64,21,19,2,0,2,3.125,unestimated
+F67,spacing steady centre 2 distance 16 original vs anchor refit,FG injections,64,21,19,2,0,2,3.125,unestimated
+F67,spacing gap full 16 combined original vs anchor fixed,FG injections,448,347,304,43,0,43,9.598,unestimated
+F67,spacing gap full 16 distance 3 original vs anchor fixed,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing gap full 16 combined original vs anchor refit,FG injections,448,347,304,43,0,43,9.598,unestimated
+F67,spacing gap full 16 distance 3 original vs anchor refit,FG injections,64,64,64,0,0,0,0.0,unestimated
+F67,spacing gap full 16 distance 5 original vs anchor fixed,FG injections,64,64,62,2,0,2,3.125,unestimated
+F67,spacing gap full 16 distance 5 original vs anchor refit,FG injections,64,64,62,2,0,2,3.125,unestimated
+F67,spacing gap full 16 distance 6 original vs anchor fixed,FG injections,64,45,41,4,0,4,6.25,unestimated
+F67,spacing gap full 16 distance 6 original vs anchor refit,FG injections,64,45,41,4,0,4,6.25,unestimated
+F67,spacing gap full 16 distance 8 original vs anchor fixed,FG injections,64,41,30,11,0,11,17.188,unestimated
+F67,spacing gap full 16 distance 8 original vs anchor refit,FG injections,64,41,30,11,0,11,17.188,unestimated
+F67,spacing gap full 16 distance 12 original vs anchor fixed,FG injections,64,44,32,12,0,12,18.75,unestimated
+F67,spacing gap full 16 distance 12 original vs anchor refit,FG injections,64,44,32,12,0,12,18.75,unestimated
+F67,spacing gap full 16 distance 13 original vs anchor fixed,FG injections,64,46,35,11,0,11,17.188,unestimated
+F67,spacing gap full 16 distance 13 original vs anchor refit,FG injections,64,46,35,11,0,11,17.188,unestimated
+F67,spacing gap full 16 distance 16 original vs anchor fixed,FG injections,64,43,40,3,0,3,4.688,unestimated
+F67,spacing gap full 16 distance 16 original vs anchor refit,FG injections,64,43,40,3,0,3,4.688,unestimated
+F67,spacing gap centre 2 combined original vs anchor fixed,FG injections,448,448,151,297,0,297,66.295,unestimated
+F67,spacing gap centre 2 distance 3 original vs anchor fixed,FG injections,64,64,39,25,0,25,39.062,unestimated
+F67,spacing gap centre 2 combined original vs anchor refit,FG injections,448,448,151,297,0,297,66.295,unestimated
+F67,spacing gap centre 2 distance 3 original vs anchor refit,FG injections,64,64,39,25,0,25,39.062,unestimated
+F67,spacing gap centre 2 distance 5 original vs anchor fixed,FG injections,64,64,24,40,0,40,62.5,unestimated
+F67,spacing gap centre 2 distance 5 original vs anchor refit,FG injections,64,64,24,40,0,40,62.5,unestimated
+F67,spacing gap centre 2 distance 6 original vs anchor fixed,FG injections,64,64,19,45,0,45,70.312,unestimated
+F67,spacing gap centre 2 distance 6 original vs anchor refit,FG injections,64,64,19,45,0,45,70.312,unestimated
+F67,spacing gap centre 2 distance 8 original vs anchor fixed,FG injections,64,64,12,52,0,52,81.25,unestimated
+F67,spacing gap centre 2 distance 8 original vs anchor refit,FG injections,64,64,12,52,0,52,81.25,unestimated
+F67,spacing gap centre 2 distance 12 original vs anchor fixed,FG injections,64,64,18,46,0,46,71.875,unestimated
+F67,spacing gap centre 2 distance 12 original vs anchor refit,FG injections,64,64,18,46,0,46,71.875,unestimated
+F67,spacing gap centre 2 distance 13 original vs anchor fixed,FG injections,64,64,21,43,0,43,67.188,unestimated
+F67,spacing gap centre 2 distance 13 original vs anchor refit,FG injections,64,64,21,43,0,43,67.188,unestimated
+F67,spacing gap centre 2 distance 16 original vs anchor fixed,FG injections,64,64,18,46,0,46,71.875,unestimated
+F67,spacing gap centre 2 distance 16 original vs anchor refit,FG injections,64,64,18,46,0,46,71.875,unestimated
+F68,early 4 anchor midpoint vs active centre,TW injections,144,63,20,43,0,43,29.861,unestimated
+F68,early 16 anchor midpoint vs active centre,TW injections,144,71,18,53,0,53,36.806,unestimated
+F68,early 64 anchor midpoint vs active centre,TW injections,144,84,16,68,0,68,47.222,unestimated
+F68,early all anchor midpoint vs active centre,TW injections,432,218,54,164,0,164,37.963,unestimated
+F68,steady 4 mid pooled original vs anchor,TW injections,144,144,86,58,0,58,40.278,unestimated
+F68,steady all mid pooled original vs anchor,TW injections,432,302,243,59,0,59,13.657,unestimated
+F68,steady 4 mid distance 3 original vs anchor,TW injections,48,48,39,9,0,9,18.75,unestimated
+F68,steady all mid distance 3 original vs anchor,TW injections,144,144,135,9,0,9,6.25,unestimated
+F68,steady 4 mid omit TW4 original vs anchor,TW injections,120,120,67,53,0,53,44.167,unestimated
+F68,steady all mid omit TW4 original vs anchor,TW injections,360,253,199,54,0,54,15.0,unestimated
+F68,steady 4 mid distance 8 original vs anchor,TW injections,48,48,24,24,0,24,50.0,unestimated
+F68,steady all mid distance 8 original vs anchor,TW injections,144,77,52,25,0,25,17.361,unestimated
+F68,steady 4 mid distance 16 original vs anchor,TW injections,48,48,23,25,0,25,52.083,unestimated
+F68,steady all mid distance 16 original vs anchor,TW injections,144,81,56,25,0,25,17.361,unestimated
+F68,both_gaps all mid pooled original vs anchor,TW injections,864,864,412,452,0,452,52.315,unestimated
+F68,central 4 mid pooled original vs anchor,TW injections,144,144,74,70,0,70,48.611,unestimated
+F68,central all mid pooled original vs anchor,TW injections,432,432,194,238,0,238,55.093,unestimated
+F68,central 4 mid distance 3 original vs anchor,TW injections,48,48,35,13,0,13,27.083,unestimated
+F68,central all mid distance 3 original vs anchor,TW injections,144,144,103,41,0,41,28.472,unestimated
+F68,central 4 mid omit TW4 original vs anchor,TW injections,120,120,62,58,0,58,48.333,unestimated
+F68,central all mid omit TW4 original vs anchor,TW injections,360,360,162,198,0,198,55.0,unestimated
+F68,central 4 mid distance 8 original vs anchor,TW injections,48,48,20,28,0,28,58.333,unestimated
+F68,central all mid distance 8 original vs anchor,TW injections,144,144,45,99,0,99,68.75,unestimated
+F68,central 4 mid distance 16 original vs anchor,TW injections,48,48,19,29,0,29,60.417,unestimated
+F68,central all mid distance 16 original vs anchor,TW injections,144,144,46,98,0,98,68.056,unestimated
+F68,early 4 mid pooled original vs anchor,TW injections,144,144,63,81,0,81,56.25,unestimated
+F68,early all mid pooled original vs anchor,TW injections,432,432,218,214,0,214,49.537,unestimated
+F68,early 4 mid distance 3 original vs anchor,TW injections,48,48,26,22,0,22,45.833,unestimated
+F68,early all mid distance 3 original vs anchor,TW injections,144,144,94,50,0,50,34.722,unestimated
+F68,early 4 mid omit TW4 original vs anchor,TW injections,120,120,50,70,0,70,58.333,unestimated
+F68,early all mid omit TW4 original vs anchor,TW injections,360,360,172,188,0,188,52.222,unestimated
+F68,early 4 active pooled original vs anchor,TW injections,144,144,20,124,0,124,86.111,unestimated
+F68,early all active pooled original vs anchor,TW injections,432,432,54,378,0,378,87.5,unestimated
+F68,early 4 active distance 3 original vs anchor,TW injections,48,48,16,32,0,32,66.667,unestimated
+F68,early all active distance 3 original vs anchor,TW injections,144,144,45,99,0,99,68.75,unestimated
+F68,early 4 active omit TW4 original vs anchor,TW injections,120,120,15,105,0,105,87.5,unestimated
+F68,early all active omit TW4 original vs anchor,TW injections,360,360,40,320,0,320,88.889,unestimated
+F68,early 4 mid distance 8 original vs anchor,TW injections,48,48,16,32,0,32,66.667,unestimated
+F68,early all mid distance 8 original vs anchor,TW injections,144,144,60,84,0,84,58.333,unestimated
+F68,early 4 active distance 8 original vs anchor,TW injections,48,48,2,46,0,46,95.833,unestimated
+F68,early all active distance 8 original vs anchor,TW injections,144,144,2,142,0,142,98.611,unestimated
+F68,early 4 mid distance 16 original vs anchor,TW injections,48,48,21,27,0,27,56.25,unestimated
+F68,early all mid distance 16 original vs anchor,TW injections,144,144,64,80,0,80,55.556,unestimated
+F68,early 4 active distance 16 original vs anchor,TW injections,48,48,2,46,0,46,95.833,unestimated
+F68,early all active distance 16 original vs anchor,TW injections,144,144,7,137,0,137,95.139,unestimated
+F68,steady 16 mid pooled original vs anchor,TW injections,144,79,78,1,0,1,0.694,unestimated
+F68,steady 16 mid distance 3 original vs anchor,TW injections,48,48,48,0,0,0,0.0,unestimated
+F68,steady 16 mid omit TW4 original vs anchor,TW injections,120,67,66,1,0,1,0.833,unestimated
+F68,steady 16 mid distance 8 original vs anchor,TW injections,48,15,14,1,0,1,2.083,unestimated
+F68,steady 16 mid distance 16 original vs anchor,TW injections,48,16,16,0,0,0,0.0,unestimated
+F68,central 16 mid pooled original vs anchor,TW injections,144,144,62,82,0,82,56.944,unestimated
+F68,central 16 mid distance 3 original vs anchor,TW injections,48,48,33,15,0,15,31.25,unestimated
+F68,central 16 mid omit TW4 original vs anchor,TW injections,120,120,52,68,0,68,56.667,unestimated
+F68,central 16 mid distance 8 original vs anchor,TW injections,48,48,14,34,0,34,70.833,unestimated
+F68,central 16 mid distance 16 original vs anchor,TW injections,48,48,15,33,0,33,68.75,unestimated
+F68,early 16 mid pooled original vs anchor,TW injections,144,144,71,73,0,73,50.694,unestimated
+F68,early 16 mid distance 3 original vs anchor,TW injections,48,48,31,17,0,17,35.417,unestimated
+F68,early 16 mid omit TW4 original vs anchor,TW injections,120,120,57,63,0,63,52.5,unestimated
+F68,early 16 active pooled original vs anchor,TW injections,144,144,18,126,0,126,87.5,unestimated
+F68,early 16 active distance 3 original vs anchor,TW injections,48,48,15,33,0,33,68.75,unestimated
+F68,early 16 active omit TW4 original vs anchor,TW injections,120,120,13,107,0,107,89.167,unestimated
+F68,early 16 mid distance 8 original vs anchor,TW injections,48,48,19,29,0,29,60.417,unestimated
+F68,early 16 active distance 8 original vs anchor,TW injections,48,48,0,48,0,48,100.0,unestimated
+F68,early 16 mid distance 16 original vs anchor,TW injections,48,48,21,27,0,27,56.25,unestimated
+F68,early 16 active distance 16 original vs anchor,TW injections,48,48,3,45,0,45,93.75,unestimated
+F68,steady 64 mid pooled original vs anchor,TW injections,144,79,79,0,0,0,0.0,unestimated
+F68,steady 64 mid distance 3 original vs anchor,TW injections,48,48,48,0,0,0,0.0,unestimated
+F68,steady 64 mid omit TW4 original vs anchor,TW injections,120,66,66,0,0,0,0.0,unestimated
+F68,steady 64 mid distance 8 original vs anchor,TW injections,48,14,14,0,0,0,0.0,unestimated
+F68,steady 64 mid distance 16 original vs anchor,TW injections,48,17,17,0,0,0,0.0,unestimated
+F68,central 64 mid pooled original vs anchor,TW injections,144,144,58,86,0,86,59.722,unestimated
+F68,central 64 mid distance 3 original vs anchor,TW injections,48,48,35,13,0,13,27.083,unestimated
+F68,central 64 mid omit TW4 original vs anchor,TW injections,120,120,48,72,0,72,60.0,unestimated
+F68,central 64 mid distance 8 original vs anchor,TW injections,48,48,11,37,0,37,77.083,unestimated
+F68,central 64 mid distance 16 original vs anchor,TW injections,48,48,12,36,0,36,75.0,unestimated
+F68,early 64 mid pooled original vs anchor,TW injections,144,144,84,60,0,60,41.667,unestimated
+F68,early 64 mid distance 3 original vs anchor,TW injections,48,48,37,11,0,11,22.917,unestimated
+F68,early 64 mid omit TW4 original vs anchor,TW injections,120,120,65,55,0,55,45.833,unestimated
+F68,early 64 active pooled original vs anchor,TW injections,144,144,16,128,0,128,88.889,unestimated
+F68,early 64 active distance 3 original vs anchor,TW injections,48,48,14,34,0,34,70.833,unestimated
+F68,early 64 active omit TW4 original vs anchor,TW injections,120,120,12,108,0,108,90.0,unestimated
+F68,early 64 mid distance 8 original vs anchor,TW injections,48,48,25,23,0,23,47.917,unestimated
+F68,early 64 active distance 8 original vs anchor,TW injections,48,48,0,48,0,48,100.0,unestimated
+F68,early 64 mid distance 16 original vs anchor,TW injections,48,48,22,26,0,26,54.167,unestimated
+F68,early 64 active distance 16 original vs anchor,TW injections,48,48,2,46,0,46,95.833,unestimated

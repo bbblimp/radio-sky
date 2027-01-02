@@ -147,6 +147,10 @@ specified motion prediction can reject these ambiguous pairings.
 [New peaks](../results/order-scores.csv) · [Order selection and counts](../results/order-summary.csv)
 · [Paired gains and losses](../results/impact.csv)
 
+The [third-visit experiment](third-visit.md) predicts where each
+candidate pair should appear next. It tests continued motion,
+reversal and disappearance with independent carrier phases.
+
 ## Scope and reproduction
 
 The [protocol](uncertainty-protocol.md) was committed as `1b826b6`

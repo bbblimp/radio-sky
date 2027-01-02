@@ -93,7 +93,7 @@ def comparisons(data):
         for ref in (("pair",) if method == "always" else ("pair", "always")):
             before = data[case, ref][1]
             for name in (("pair",) if case == "missing" else ("pair", "triple_hit")):
-                yield (f"{case} {name} {ref} vs {method}", 2*BLOCKS,
+                yield (f"{case} {name} recovery, {ref} vs {method}", 2*BLOCKS,
                        set(np.flatnonzero(before[name])), set(np.flatnonzero(metrics[name])))
 
 

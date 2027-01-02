@@ -3,8 +3,11 @@
 import argparse
 from collections import defaultdict
 
-from experiments import mixture_inputs as mix, spacing_inputs as sweep
-from experiments.nearby import Comparison, Rule, calibrate, evaluate, index, threshold, training
+from experiments import gap_inputs, mixture_inputs as mix, spacing_inputs as sweep
+from experiments.mixture import calibrate, training
+from experiments.nearby import Comparison, Rule, evaluate
+from experiments.neighbours import threshold
+from experiments.transfer import index
 from experiments.refinement_scores import RESULTS, emit, read
 from experiments.transfer_scores import FIELDS, extract
 
@@ -12,7 +15,7 @@ HEADER = ("sample", "arm", "target", "span", "slice", "value", "policy", "cut8",
           "n", "controls", "before_extras", "after_extras", "before_raw", "after_raw",
           "before_coincident", "after_coincident", "excluded", "before", "after", "gain", "loss",
           "both8_before", "both8_after", "both12_before", "both12_after")
-INPUTS = {"spacing": sweep, "mixture": mix}
+INPUTS = {"spacing": sweep, "mixture": mix, "gap": gap_inputs}
 CENTRAL = (1 << 7) | (1 << 8)
 
 
@@ -97,7 +100,8 @@ def comparisons(data):
         sample, arm, target, span, kind, value, method, _, _ = key
         if kind not in ("all", "distance", "ratio"):
             continue
-        yield (f"{sample} {arm} {target} {span} {kind} {value} original vs anchor {method}",
+        group = "combined" if kind == "all" else f"{kind} {value}"
+        yield (f"{sample} {arm} {target} {span} {group} original vs anchor {method}",
                len(trial.ids), *trial.paired())
 
 

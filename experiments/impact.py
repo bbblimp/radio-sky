@@ -321,7 +321,8 @@ def validation():
             yield row(finding, description, "paired TW blocks", n, len(before), len(after),
                       len(after-before), len(before-after))
 
-    from experiments import background_audit, mixture, order_scores, uncertain_scores
+    from experiments import anchor, background_audit, gap, mixture, nearby, order_scores, peak_shapes
+    from experiments import spacing, third_scores, uncertain_scores, visit_guard
 
     for finding, name, n, a, b in uncertain_scores.comparisons(uncertain_scores.results()):
         yield row(finding, name, "paired TW blocks", n, len(a), len(b), len(b-a), len(a-b))
@@ -329,6 +330,20 @@ def validation():
             ("F58", "FG placements", mixture.comparisons(mixture.study()[2])),
             ("F59", "paired TW blocks", order_scores.comparisons(order_scores.results())),
             ("F60", "FG placements across shapes", background_audit.comparisons(background_audit.study())),
+            ("F61", "peak threshold checks", peak_shapes.comparisons()),
+    ):
+        for name, n, a, b in pairs:
+            yield row(finding, name, population, n, len(a), len(b), len(b-a), len(a-b))
+
+    for local in (True, False):
+        for finding, name, n, a, b in nearby.comparisons(nearby.study(local)):
+            yield row(finding, name, "FG injections", n, len(a), len(b), len(b-a), len(a-b))
+    for finding, population, pairs in (
+            ("F64", "TW triples", third_scores.comparisons(third_scores.results())),
+            ("F65", "TW triples", visit_guard.comparisons(visit_guard.results())),
+            ("F66", "FG injections", spacing.comparisons(spacing.study())),
+            ("F67", "FG injections", anchor.comparisons(anchor.study())),
+            ("F68", "TW injections", gap.comparisons(gap.study())),
     ):
         for name, n, a, b in pairs:
             yield row(finding, name, population, n, len(a), len(b), len(b-a), len(a-b))

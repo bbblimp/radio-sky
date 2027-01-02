@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 460" role="img">
+<title>When the bright signal pauses</title>
+<desc>Measured filter activity on a two-segment injection and burst recoveries on six separate backgrounds. Each bar has a maximum of 432.</desc>
+<rect width="1140" height="460" rx="14" fill="#102438"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="45" font-size="29" font-weight="700" fill="#f5faff">When the bright signal pauses</text>
+<text x="32" y="77" font-size="18" font-weight="400" fill="#bed5e8">A filter can switch to the weak burst in the gap and remove the very signal we want to keep.</text>
+<rect x="565" y="108" width="1" height="307" rx="2" fill="#426078"/>
+<text x="32" y="133" font-size="21" font-weight="700" fill="#f5faff">One injection on FG00091</text>
+<text x="32" y="163" font-size="16" font-weight="400" fill="#bed5e8">Each column is 6.71 seconds. Colour marks activity.</text>
+<text x="32" y="213" font-size="16" font-weight="400" fill="#f5faff">Bright signal</text>
+<rect x="178" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="200" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="222" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="244" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="266" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="288" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="310" y="196" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="332" y="196" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="354" y="196" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="376" y="196" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="398" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="420" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="442" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="464" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="486" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<rect x="508" y="196" width="19" height="22" rx="2" fill="#8ebeff"/>
+<text x="32" y="251" font-size="16" font-weight="400" fill="#f5faff">Weak burst</text>
+<rect x="178" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="200" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="222" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="244" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="266" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="288" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="310" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="332" y="234" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="354" y="234" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="376" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="398" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="420" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="442" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="464" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="486" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="508" y="234" width="19" height="22" rx="2" fill="#25425b"/>
+<text x="32" y="289" font-size="16" font-weight="400" fill="#f5faff">Original mask</text>
+<rect x="178" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="200" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="222" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="244" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="266" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="288" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="310" y="272" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="332" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="354" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="376" y="272" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="398" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="420" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="442" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="464" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="486" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<rect x="508" y="272" width="19" height="22" rx="2" fill="#ffb878"/>
+<text x="32" y="327" font-size="16" font-weight="400" fill="#f5faff">Revised mask</text>
+<rect x="178" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="200" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="222" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="244" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="266" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="288" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="310" y="310" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="332" y="310" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="354" y="310" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="376" y="310" width="19" height="22" rx="2" fill="#25425b"/>
+<rect x="398" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="420" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="442" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="464" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="486" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<rect x="508" y="310" width="19" height="22" rx="2" fill="#5de2c7"/>
+<text x="32" y="379" font-size="16" font-weight="400" fill="#bed5e8">The original mask switched on in both burst</text>
+<text x="32" y="404" font-size="16" font-weight="400" fill="#bed5e8">segments. The revised mask stayed off.</text>
+<text x="598" y="133" font-size="21" font-weight="700" fill="#f5faff">Burst recoveries on six other recordings</text>
+<text x="598" y="163" font-size="16" font-weight="400" fill="#bed5e8">432 injections per row, scored at the midpoint</text>
+<rect x="598" y="184" width="14" height="14" rx="2" fill="#ffb878"/>
+<text x="620" y="197" font-size="16" font-weight="700" fill="#ffb878">Original</text>
+<rect x="726" y="184" width="14" height="14" rx="2" fill="#5de2c7"/>
+<text x="748" y="197" font-size="16" font-weight="700" fill="#5de2c7">Revised</text>
+<text x="598" y="244" font-size="16" font-weight="400" fill="#f5faff">No gap</text>
+<rect x="722" y="220" width="345.6" height="14" rx="2" fill="#25425b"/>
+<rect x="722" y="220" width="104.0" height="14" rx="2" fill="#ffb878"/>
+<text x="834.0" y="233" font-size="16" font-weight="700" fill="#ffb878">130</text>
+<rect x="722" y="241" width="345.6" height="14" rx="2" fill="#25425b"/>
+<rect x="722" y="241" width="151.20000000000002" height="14" rx="2" fill="#5de2c7"/>
+<text x="881.2" y="254" font-size="16" font-weight="700" fill="#5de2c7">189</text>
+<text x="598" y="300" font-size="16" font-weight="400" fill="#f5faff">Central gap</text>
+<rect x="722" y="276" width="345.6" height="14" rx="2" fill="#25425b"/>
+<rect x="722" y="276" width="0.0" height="14" rx="2" fill="#ffb878"/>
+<text x="730.0" y="289" font-size="16" font-weight="700" fill="#ffb878">0</text>
+<rect x="722" y="297" width="345.6" height="14" rx="2" fill="#25425b"/>
+<rect x="722" y="297" width="190.4" height="14" rx="2" fill="#5de2c7"/>
+<text x="920.4" y="310" font-size="16" font-weight="700" fill="#5de2c7">238</text>
+<text x="598" y="356" font-size="16" font-weight="400" fill="#f5faff">Early gap</text>
+<rect x="722" y="332" width="345.6" height="14" rx="2" fill="#25425b"/>
+<rect x="722" y="332" width="0.0" height="14" rx="2" fill="#ffb878"/>
+<text x="730.0" y="345" font-size="16" font-weight="700" fill="#ffb878">0</text>
+<rect x="722" y="353" width="345.6" height="14" rx="2" fill="#25425b"/>
+<rect x="722" y="353" width="171.20000000000002" height="14" rx="2" fill="#5de2c7"/>
+<text x="901.2" y="366" font-size="16" font-weight="700" fill="#5de2c7">214</text>
+<text x="598" y="404" font-size="15" font-weight="400" fill="#bed5e8">Neither rule added a report on 432 bright-only controls.</text>
+</g></svg>

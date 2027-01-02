@@ -11,9 +11,32 @@ characterising an unusual natural source, measuring a search's blind spots and
 designing a better observation are all worthwhile outcomes. Technosignatures
 are one part of that search.
 
+## What if the bright signal goes quiet?
+
+Our experimental filter followed a weak burst into the gap left by
+a brighter signal and removed the burst itself. We changed the filter
+to stay close to the bright track when most of the recording supports
+that choice. On six other Arecibo backgrounds, recovery rose from
+zero to **452 of 864 injected bursts**. Neither version produced an
+extra report on the 288 matching bright-only controls.
+
+[![What the mask followed and how many gap bursts survived](results/gap-bursts.svg)](docs/gap-bursts.md)
+
+The [gap study](docs/gap-bursts.md) shows where this works and
+where it still fails. The [original peak audit](docs/peak-neighbours.md)
+also shows why simply excluding a familiar peak can lose targets.
+These are controlled tests of our own search. The number of missed
+objects in historical observations remains unknown.
+
 ## What if a signal changes between visits?
 
-We put a repeating carrier into pairs of Arecibo recordings and changed
+A [third simulated visit](docs/third-visit.md) helped correct
+ambiguous frequencies. Requiring a score improvement before revising
+a pair raised correct matches from 128 to 160 out of 256 when the
+motion continued. When it reversed, the same rule fell to 105.
+
+In the earlier experiment we put a repeating carrier into pairs of
+Arecibo recordings and changed
 its frequency on the second simulated visit. Searching a wider range
 of motion and checking each visit's clock offsets separately recovered
 **203 of 384 pairs**, up from 121, when the change varied uniformly
@@ -134,8 +157,8 @@ instrument context and open question for Parkes](docs/returns.md).
   peak recovered 62 of 120 weak targets hidden by a steady neighbour.
   [Closer targets remained difficult](docs/refined-search.md).
 
-[60 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
-· [Latest experimental design](docs/uncertainty-protocol.md)
+[68 findings and individual checks](docs/findings.md) · [Paired gains and losses](docs/impact.md)
+· [Latest experimental design](docs/revisit-protocol.md)
 
 ## Can we add an FM search without losing ordinary tones?
 

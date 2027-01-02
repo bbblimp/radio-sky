@@ -252,13 +252,40 @@ with peaks on two original backgrounds. This provides no physical
 identification. The historical client remains unchanged. The Parkes
 question remains unsent.
 
+## 2026-12-30 to 2027-01-02 · Revisits, exclusions and interrupted neighbours
+
+We set [F61–64](revisit-protocol.md) at `286adf1`. Both
+[recorded peaks](peak-neighbours.md) survived independent numerical
+checks. The control comparisons do not establish their origin.
+Discarding reports nearby lost 164 new recoveries. Penalising close
+tracks helped slightly on crossings but eliminated parallel targets.
+
+A [third observation](third-visit.md) helped when motion followed
+the forecast. Reversal and disappearance motivated F65 at `0c079a8`.
+A minimum score improvement protected many pairs on fresh injections.
+Reversal still caused a net loss of 23 in 256.
+
+F66 at `b95f6cf` tested different spacings. All 448 short bursts in
+gaps were missed. At `4c6c34b` we defined F67. The [mask trace](gap-bursts.md)
+showed the filter following the weak signal. The experimental GPU
+option recovered 297 of those bursts. F68 at `8c5acf5` transferred
+the same rule to TW signs, recovering 452 of 864 midpoint placements
+inside gaps. The historical client and default search are unchanged.
+
+All eight findings have separate tests and paired counts.
+We cleared reproducible packed inputs after verifying them byte for
+byte. The original recordings, derived results and reference checks
+remain available. No Parkes enquiry was sent.
+
 ### Next work, in order
 
-1. Follow synthetic carriers through a third visit with a motion
-   prediction fixed before scoring. Keep missing visits and changing
-   period controls. Quantify both false associations and missed pairs.
-2. Inject near the two pre-existing peaks from F60. Vary frequency
-   separation and drift to test the risk of excluding those regions.
+1. Test a cost of the narrower mask. Give the bright signal a real
+   frequency jump, two nearby components, or a changing slope.
+   Include bright-only controls and weak injections at unequal drifts.
+   Check how often the mask frees a peak from the same neighbour.
+2. Try inferring the burst time from the data. Evaluate localisation
+   on withheld placements using the inferred time, alongside the
+   original midpoint and the known active centre.
 3. Check the Parkes channel weighting against documentation or expert
    guidance. Compare calibrated and uncalibrated profiles where available.
 4. Trace remaining interference filters and repeat-visit grouping.

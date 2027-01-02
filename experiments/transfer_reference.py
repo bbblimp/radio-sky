@@ -1,4 +1,4 @@
-"""Independent NumPy checks of GPU peaks for F50, F58, F62 and F66."""
+"""Independent NumPy checks of GPU peaks for transfer, peak, spacing and gap searches."""
 
 import argparse
 
@@ -10,7 +10,7 @@ from experiments.transfer_inputs import KEYS, N, ROOT, SAMPLE_RATE, expected, ti
 from experiments.transfer_scores import METHODS
 
 
-def verify(mixture=False, nearby=False, spacing=False, anchor=False):
+def verify(mixture=False, nearby=False, spacing=False, gap=False, anchor=False):
     # One case per recording. Exercise each ratio on a continuous signal and a burst.
     cases = dict(zip(KEYS, ((4, "corner", "full", 16), (4, "centre", "centre", 2),
                             (16, "fade", "full", 16), (16, "start", "start", 4),
@@ -27,13 +27,19 @@ def verify(mixture=False, nearby=False, spacing=False, anchor=False):
         for j, k in enumerate(test):
             kind = (SHAPES[j], "full", 16) if j < 5 else ("centre", "centre", 2 if j % 2 else 4)
             cases[k] = (TEST_RATIOS[j % 5], *kind)
-    if spacing:
+    if gap:
+        from experiments.gap_inputs import ARMS, KEYS as TW, RATIOS, ROOT as GAP, expected as gaps
+
+        root, schedule = GAP, gaps
+        selected = {(k, j, RATIOS[j % 3], ARMS[(j+j//3) % 3], "burst", 2) for j, k in enumerate(TW)}
+    elif spacing:
         from experiments.spacing_inputs import KEYS as FG, ROOT as SWEEP, expected as sweep
 
         root, schedule = SWEEP, sweep
-        selected = {(k, j, 16, "gap" if j % 2 else "steady", target, span)
-                    for j, k in enumerate(FG)
-                    for target, span in [(("full", 16) if j % 4 < 2 else ("centre", 2))]}
+        selected = set()
+        for j, k in enumerate(FG):
+            target, span = ("full", 16) if j % 4 < 2 else ("centre", 2)
+            selected.add((k, j, 16, "gap" if j % 2 else "steady", target, span))
     elif nearby:
         from experiments.nearby_inputs import PEAKS, ROOT as LOCAL, expected as paired
 
@@ -90,5 +96,6 @@ if __name__ == "__main__":
     group.add_argument("--mixture", action="store_true")
     group.add_argument("--nearby", action="store_true")
     group.add_argument("--spacing", action="store_true")
+    group.add_argument("--gap", action="store_true")
     emit(("id", "source", "method", "stage", "tick", "bin", "numpy", "gpu"),
          verify(**vars(parser.parse_args())))

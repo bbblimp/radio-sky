@@ -46,7 +46,7 @@ def extract(root=ROOT, expected_cases=expected, anchor=False):
                 if powers[method][-1] <= primary:
                     break
                 p = next(positions, None)
-                if not p or int(p["id"]) != i:
+                if not p or not p.get("ms") or int(p["id"]) != i:
                     raise ValueError("Missing measurement")
                 masks = int(p["active8"]), int(p["active12"])
                 if not 0 <= masks[1] <= masks[0] < 65536 or masks[1] & ~masks[0]:

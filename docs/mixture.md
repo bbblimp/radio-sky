@@ -130,9 +130,10 @@ Setting aside matching extra reports on both arms changed no continuous
 target decisions in this replay. Both original peaks fell outside
 the injected frequency range of bins 8,000–24,000. This deliberately
 limited test therefore cannot justify rejecting such peaks blindly.
-Real observations do not arrive with an uninjected copy. A useful
-follow-up is to place targets close to those pre-existing peaks and
-measure the loss directly.
+Real observations do not arrive with an uninjected copy. The
+[direct follow-up](peak-neighbours.md) measured 164 lost recoveries
+near those two peaks. A [second test](gap-bursts.md) traced burst
+losses to the earlier step that chooses which peaks to mask.
 
 [Retrospective audit for all three rules](../results/background-audit.csv)
 

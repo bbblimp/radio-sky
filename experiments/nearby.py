@@ -112,11 +112,11 @@ class Comparison:
                 len(a), len(b), len(b-a), len(a-b))
 
 
-def evaluate(r, ctrl, rule):
+def evaluate(r, ctrl, rule, time=0.):
     reports = rule.reports(ctrl)
 
     def found(row, peaks):
-        return any(matches(row, r, m, 0., 0.) for m in peaks)
+        return any(matches(row, r, m, 0., time) for m in peaks)
     return any(m != "primary" for m in reports), found(r, rule.reports(r)), found(ctrl, reports)
 
 
@@ -164,7 +164,8 @@ def comparisons(data):
         study_name, arm, target, span, region, kind, value, before, after = key
         if kind not in ("all", "ratio", "distance", "drift"):
             continue
-        name = f"{study_name} {arm} {target} {span} {region} {kind} {value} {before} vs {after}"
+        group = "combined" if kind == "all" else f"{kind} {value}"
+        name = f"{study_name} {arm} {target} {span} {region} {group} {before} vs {after}"
         yield "F62" if after == "veto" else "F63", name, len(trial.ids), *trial.paired()
 
 
