@@ -132,3 +132,12 @@ across all methods. Count secondary and third review load on the
 adding the third. Report every arm, both durations and workunits.
 These PG samples have appeared in earlier work. This is a transfer
 check for the present methods, with no claim of survey prevalence.
+
+### F73 follow-up · Which end matters in subband 14?
+
+All six threshold gains occurred in subband 14. On this selected band,
+repeat the same calculation omitting only the bottom five channels,
+only the top five, and each of those ten channels individually.
+Keep the original ten visits and check the alternate 3 December
+observation separately. Report all choices. Treat this as diagnosis
+of a selected result. It cannot establish the cause or the best mask.

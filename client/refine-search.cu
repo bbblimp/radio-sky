@@ -225,7 +225,8 @@ void transfer(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 
 bool uses_transfer_search(const std::string& mode) {
     return mode == "transfer" || mode == "shared" || mode == "mixture" ||
-           mode == "nearby" || mode == "spacing" || mode == "gap" || mode == "switch";
+           mode == "nearby" || mode == "spacing" || mode == "gap" || mode == "switch" ||
+           mode == "blind";
 }
 
 void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
@@ -255,7 +256,8 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
         estimates << "id,branch,secondary_ms\n";
     } else if (transfer_run) {
         estimates.exceptions(std::ios::badbit | std::ios::failbit);
-        estimates.open(root+(third ? "third-estimates.csv" : anchor ? "anchor-estimates.csv" : "estimates.csv"));
+        const std::string prefix = third ? (anchor ? "third-" : "plain-third-") : anchor ? "anchor-" : "";
+        estimates.open(root+prefix+"estimates.csv");
         estimates.precision(10);
         estimates << "id,active8,active12,ms\n";
     }
@@ -341,16 +343,19 @@ void tracks(TwoPass& device, std::vector<char2>& x, std::ostream& log,
 
 int main(int argc, char** argv) try {
     const std::string mode = argc >= 2 ? argv[1] : "";
-    const bool third = argc == 3 && mode == "switch" && std::string(argv[2]) == "third";
-    const bool anchor = third || (argc == 3 && std::string(argv[2]) == "anchor");
-    if (argc > 2 && (!anchor || (mode != "spacing" && mode != "mixture" &&
-                                 mode != "gap" && mode != "switch")))
-        throw std::runtime_error("Only spacing, mixture, gap and switch support the anchor option");
+    const std::string option = argc == 3 ? argv[2] : "";
+    const bool anchor = option == "anchor" || option == "third";
+    const bool third = option == "third" || option == "plain-third";
+    if (argc > 3 || (argc == 3 && !anchor && !third) ||
+        (anchor && mode != "spacing" && mode != "mixture" && mode != "gap" &&
+         mode != "switch" && mode != "blind") ||
+        (third && mode != "blind" && (mode != "switch" || !anchor)))
+        throw std::runtime_error("Invalid search option for this mode");
     bool masked = mode == "tracks" || mode == "curves" || mode == "fit" ||
                   mode == "interruptions" || mode == "reach" || mode == "reserve" ||
                   uses_transfer_search(mode);
     if (mode != "parity" && mode != "noise" && mode != "fg" && mode != "backup" && !masked)
-        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve, transfer, shared, mixture, nearby, spacing, gap or switch");
+        throw std::runtime_error("Specify parity, noise, fg, backup, tracks, curves, fit, interruptions, reach, reserve, transfer, shared, mixture, nearby, spacing, gap, switch or blind");
     omp_set_dynamic(0);
     int nt = 0;
     #pragma omp parallel num_threads(6)
@@ -367,7 +372,7 @@ int main(int argc, char** argv) try {
     std::vector<char2> x(N);
     Winner a, b;
     const std::string root=mode == "shared" ? "out/transfer/" : masked ? "out/"+mode+"/" : "out/refine/";
-    std::ofstream log(root+(third ? "third" : anchor ? "anchor" : mode)+".csv");
+    std::ofstream log(root+(option.empty() ? mode : option)+".csv");
     log.exceptions(std::ios::badbit | std::ios::failbit);
     log.precision(10);
     log << "id,method,coarse_tick,coarse_bin,coarse_score,fine_tick,fine_bin,fine_score,ms\n";

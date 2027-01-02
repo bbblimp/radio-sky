@@ -26,13 +26,15 @@ def trigger(row, rule):
     return None
 
 
-def extract():
+def extract(root=ROOT, rows=None, name="third"):
     rule = rules()
-    if list(map(float, (ROOT/"cuts.txt").read_text().split())) != list(rule.cuts):
+    if list(map(float, (root/"cuts.txt").read_text().split())) != list(rule.cuts):
         raise ValueError("Changed cuts")
-    scan = iter(read(ROOT/"third.csv"))
-    masks = iter(read(ROOT/"third-estimates.csv"))
-    for r in read(RESULTS/"anchor-switch-scores.csv"):
+    scan = iter(read(root/(name+".csv")))
+    masks = iter(read(root/(name+"-estimates.csv")))
+    if rows is None:
+        rows = read(RESULTS/"anchor-switch-scores.csv")
+    for r in rows:
         branch = trigger(r, rule)
         for m in METHODS:
             if not r[m+"_score"]:
