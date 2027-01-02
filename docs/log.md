@@ -309,6 +309,17 @@ The [pointing check](motion.md) found no shared stellar field
 in the four PG recordings. The earlier repeat-visit tests used
 simulated frequency changes. No new search or outreach was initiated.
 
+## 2027-01-02 · Scope a selective rerun
+
+The [pilot proposal](pilot.md) separates the two improvements in
+F74. Each added 29 distinct matches. Existing timers put the
+conditional third search at 1.286 s on top of 22.140 s of timed
+stages. None of the 25 unmodified FG, PG or TW workunits cleared
+the primary threshold. A first check on fresh data would measure
+how often the extra search would actually run. We deferred the
+catalogue design and recorded which identifiers and measurements
+to retain for later comparisons. No new observations were processed.
+
 ### Deferred ideas
 
 1. Measure how reliably a 6.7 s burst constrains drift. Compare

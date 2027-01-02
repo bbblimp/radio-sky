@@ -21,9 +21,17 @@ those conditions occurred in the survey.
 is a decision about what deserves further work. A failed method with
 a reproducible counterexample can be a finished result.
 
+## Decision before validation
+
+The [selective rerun proposal](pilot.md) uses the existing comparisons
+to nominate the conditional third search first. It asks how often the
+method would run on fresh, unmodified observations. The adaptive mask
+can wait. This narrower proposal follows the F74 results and requires
+independent evaluation. No validation sample has been opened.
+
 ## Optional phase 2 · One validation decision
 
-**Does the F74 combination locate more bursts than the original
+**Does the selected F74 improvement locate more bursts than the original
 two-report experimental search when both get the same review budget?**
 This comparison concerns our prototype. The historical v8 client
 would need a separate comparison.

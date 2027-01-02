@@ -13,6 +13,8 @@ are one part of that search.
 
 **[First checkpoint · F01–F74](docs/checkpoint.md)** — What we can
 conclude now, where we could stop and one optional validation test.
+The [selective rerun proposal](docs/pilot.md) compares the measured
+costs and potential gains of looking for a third signal in crowded data.
 The [motion guide](docs/motion.md) explains which changes we can
 measure in frequency and which would need repeat sky observations.
 
